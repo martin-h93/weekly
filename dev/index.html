@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="dev6.7">
+<meta name="build" content="dev6.8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -852,7 +852,10 @@ html[data-theme] .err{background:#f1dccd;border-color:#d8a183;color:#73260f}
 .note{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 main>.note,main .note{background:var(--panel)}
 html[data-theme] .cnav{background:var(--panel);border-color:var(--line);box-shadow:none}
-.pc:hover .pf,.pc:focus-visible .pf{box-shadow:0 0 0 2px var(--gold)}
+.pc:is(:hover,:focus-visible) .pf{box-shadow:none}
+.pc:focus-visible{outline:none}
+.pc .pf::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--gold);opacity:0;transition:opacity .2s;pointer-events:none}
+.pc:is(:hover,:focus-visible) .pf::after{opacity:1}
 .overlay{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 @media(min-width:800px){.overlay{background:color-mix(in srgb,var(--bg) 66%,transparent)}body.ov>:is(#view,.top,#online,.foot,#fx,.devp){filter:blur(6px)}.sheetbox{border:1px solid var(--line)}}
 .avatar{box-shadow:none}
@@ -881,6 +884,9 @@ html[data-retro] .kb.back{--back:var(--panel2)!important}
 .hf>span{display:block;font-size:.84rem;color:var(--gm);white-space:nowrap}
 button.hf{cursor:pointer}
 button.hf:hover b{color:var(--gold)}
+.hf i{font-style:normal;transition:color .15s}
+button.hf-av:hover b{color:inherit}
+button.hf-av:is(:hover,:focus-visible) i{color:var(--gold)}
 .hf-hi,.hf-lo{flex-shrink:1.4;max-width:17rem}
 .hprog{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gl)}
 .hprog::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:calc(var(--p)*100%);border-radius:2px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
@@ -944,6 +950,10 @@ html[data-theme=light] .wartb img.in{opacity:.26}
 html[data-theme=light] .wday.now{color:var(--text)}
 .wrun .pw{position:absolute;top:1.7rem;width:3.75rem;margin-left:-1.875rem}
 .wrun .vote.none{border-style:dashed;background:var(--panel)}
+.wrun .pw>.mute{transition:color .2s}
+.wrun .pw:hover>.mute{color:var(--text)}
+.vat{position:absolute;top:100%;left:50%;transform:translateX(calc(-50% + var(--dx,0px)));padding-top:2px;font-size:.78rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
+.wrun .pw:is(:hover,:focus-visible)>.vat{opacity:1}
 .wmis{position:absolute;top:2.65rem;padding:0 10px;background:linear-gradient(90deg,transparent,var(--panel) 14%,var(--panel) 86%,transparent);font-size:.84rem;line-height:1.1;color:var(--mute);white-space:nowrap}
 .wsoon{font-size:1.06rem}
 .wact{align-self:end}
@@ -1176,7 +1186,16 @@ footer.foot{padding:0 14px 24px}
 }
 @media(max-width:640px),(max-width:940px) and (min-height:560px){html[data-theme] .nav{background:color-mix(in srgb,var(--bg) 98%,transparent);border-top-color:var(--gl)}}
 @media(prefers-reduced-motion:reduce){.kb{transition:none}.dkopen .kc{animation:none}}
-.pw .sec .c{opacity:1}
+.pw .sec .c,.pw.peek .sec .c{display:block;opacity:1}
+.pw .sec .o,.pw.peek .sec .o{display:block;visibility:hidden;opacity:0}
+.pw.flip .sec .c{animation:coinc 1s both}
+.pw.flip .sec .o{animation:coino .52s cubic-bezier(.3,.5,.35,1) .74s both}
+.pw.peek .sec .c{opacity:0}
+.pw.peek .sec .o{visibility:visible;opacity:1}
+@keyframes coinc{0%,68%{opacity:1}76%,to{opacity:0}}
+@keyframes coino{from{visibility:visible;opacity:0;scale:.7}to{visibility:visible;opacity:1;scale:1}}
+:is(.peek,.sec.show):not(.pw) .o,td.sec:is(.peek,.show) .o{animation:fadein .5s ease}
+td.sec{transition:background .4s,color .4s}
 .wsoon{align-self:end}
 @media(max-width:760px){
 .wkh{flex-wrap:nowrap;gap:8px}
@@ -1197,7 +1216,21 @@ table.sheet td.sc{height:auto;margin:0;border-radius:0;background:none}
 .kb.back>span.tx{padding:0 7px;font-size:.84rem;line-height:1.25;letter-spacing:0;text-align:center;hyphens:auto;overflow-wrap:anywhere}
 .arh{margin-bottom:14px}
 .kgrid .kc{justify-content:flex-start}
-@media(min-width:1001px){.filters:has(>.wide){grid-template-columns:minmax(0,1fr) 200px 200px 170px}.filters .wide{grid-column:auto}}
+@media(min-width:1001px){.filters:has(>.wide){grid-template-columns:minmax(0,1fr) 200px 200px 190px}.filters .wide{grid-column:auto}}
+.xfil{display:grid;grid-template-rows:0fr;clip-path:inset(0 -8px);opacity:0;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.22,.8,.24,1),margin-top .3s cubic-bezier(.22,.8,.24,1),clip-path .3s,opacity .2s,visibility 0s .3s}
+.xfil.open{margin-top:-4px;grid-template-rows:1fr;clip-path:inset(-8px);opacity:1;visibility:visible;transition-delay:0s}
+.xfil>div{min-height:0}
+html.vts::view-transition{pointer-events:none}
+html.vts::view-transition-old(root){animation:vtout .34s ease both;mix-blend-mode:plus-lighter}
+html.vts::view-transition-new(root){animation:fadein .34s ease both;mix-blend-mode:plus-lighter}
+@keyframes vtout{to{opacity:0}}
+html.vts #fq:focus{view-transition-name:fq}
+#view.enter.vt{animation:none}
+html.vts::view-transition-old(fq){display:none}
+html.vts::view-transition-new(fq){animation:none;mix-blend-mode:normal}
+#view .fdl{transition:opacity .25s}
+#view.busy .fdl{opacity:.5;transition-delay:.18s}
+details.picks.shut>summary::after{transform:rotate(-90deg)}
 @media(max-width:1000px){#view[data-r=seasons] .list{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1001px){.nv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
@@ -1213,6 +1246,10 @@ html[data-theme][data-fx=halloween] .top{border-bottom-color:#ff8a1f}
 html[data-theme][data-fx=valentine] .top{border-bottom-color:#ff4d6d}
 html[data-theme][data-fx=may4] .top{border-bottom-color:#4db8ff}
 html[data-theme][data-fx=may4] .wm{text-shadow:1px 1px 0 #1c5bd8,2px 2px 0 #4db8ff}
+.pkp .kc:focus-visible{outline-offset:-2px}
+.filters>[data-act=morefilters]{white-space:nowrap;padding-left:10px;padding-right:10px}
+@media(max-width:700px){.filters>[data-act=morefilters]{grid-column:1/-1}}
+@media(min-width:1001px){.enter .tile:nth-child(n+41):nth-child(-n+90){animation:rise .5s cubic-bezier(.2,.8,.2,1) .6s backwards}}
 </style>
 </head>
 <body>
@@ -1276,6 +1313,7 @@ const RATED = new Map();
 const SCENE = { map: null, off: false, miss: new Set(), run: new Map(), pre: new Map(), ahead: 0, t0: 0, hero: "" };
 const HF = { raw: null, ev: null, t: 0, busy: false, err: false, strip: "" };
 const ROLL = { list: [], raf: 0 };
+const SOFT = { vt: null, wait: false, fn: null, h: null, hard: 0, top: false, then: null, t: 0, in: 0 };
 const NAVI = {
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.5V19a1.3 1.3 0 0 0 1.3 1.3h9.8a1.3 1.3 0 0 0 1.3-1.3V9.5"/><path d="M10.3 11.6v5.2l4.3-2.6z" fill="currentColor" stroke-width="1"/>',
   feed: '<path d="M2.8 12.5h4L9.5 5l4.7 14 2.6-6.5h4.4"/>',
@@ -3195,26 +3233,34 @@ function wirePosters(list) {
 }
 function setBox(box, h) {
   if (!box || box.shownHtml === h) return;
+  const late = !!box.querySelector(".sk") && !box.classList.contains("extr");
   box.shownHtml = h;
   box.innerHTML = h;
+  if (late) fadeIn([...box.children]);
 }
 function rawData(d) { return JSON.stringify(d, (k, v) => (k === "version" ? undefined : v)); }
-function refreshMain() {
+function refreshMain(ready) {
   if (!S.data) return;
   const view = $("#view"), r = S.route;
-  if (viewKey() !== S.viewKey || typeof S.viewHtml !== "string") return render();
-  const h = viewNow();
+  if (viewKey() !== S.viewKey || typeof S.viewHtml !== "string") { render(); return; }
+  const h = typeof ready === "string" ? ready : viewNow();
   markNav();
+  if (SOFT.wait) { SOFT.h = h; SOFT.fn = SOFT.fn || refreshMain; return; }
   if (h !== S.viewHtml) {
-    if (r === "member" || r === "profile") return render();
-    const fk = view.contains(document.activeElement) ? focusKey(document.activeElement) : null;
-    const was = r === "home" ? homeSnap() : null;
-    wirePosters(patchHtml(view, S.viewHtml, h));
+    if (r === "member" || r === "profile") { render(); return; }
+    if (softOk()) { SOFT.h = h; softRun(refreshMain); return; }
+    const fk = view.contains(document.activeElement) ? focusKey(document.activeElement) : null, was = r === "home" ? homeSnap() : null, neu = patchHtml(view, S.viewHtml, h);
+    wirePosters(neu);
     S.viewHtml = h;
+    if (NAV.rec) Object.assign(NAV.rec, navView());
+    if (r === "archive") archSave();
     if (r === "home") { homeCast(); homeMove(was); artSync(); }
+    else if (!SOFT.hard && !stack.length) fadeIn(neu);
     if (fk && !view.contains(document.activeElement)) focusBack(fk, null, view);
     ariaSync();
+    if (!SOFT.hard) softDone();
   }
+  view.classList.toggle("busy", feedHold());
   view.querySelectorAll(".extr").forEach((bx) => loadExt(+bx.dataset.fid, bx));
   applyPresence();
 }
@@ -3426,8 +3472,9 @@ function paintFilm(el, f) {
   if (el.dataset.shown === String(f.id) && typeof el.html === "string") {
     if (h === el.html) return;
     const fk = body.contains(document.activeElement) ? focusKey(document.activeElement) : null;
-    const roll = filmRoll(body);
-    wirePosters(patchHtml(body, el.html, h));
+    const roll = filmRoll(body), late = !!body.querySelector(".sk"), neu = patchHtml(body, el.html, h);
+    wirePosters(neu);
+    if (late) fadeIn(neu);
     roll();
     if (fk && !body.contains(document.activeElement)) focusBack(fk, null, body);
     ariaSync();
@@ -4225,8 +4272,11 @@ function rateTimes(f) {
   return out;
 }
 function wideHome() { return innerWidth > 1000; }
-function voteDot(f, m, sc, extra) {
-  return '<div title="' + esc(m.name) + '" class="link pw" data-act="member" data-id="' + m.id + '" data-t="m' + m.id + '"' + (extra || "") + '><div class="vote' + (sc ? "" : " none") + '" style="' + (sc ? "background:" + esc(m.color) + ";color:" + textOn(m.color) : "border-color:" + esc(m.color)) + '">' + (sc ? (f.hid && m.id !== S.me.id ? '<span class="sec"><span class="c">?</span><span class="o">' + sc + "</span></span>" : sc) : "") + '</div><div class="mute">' + esc(m.name) + "</div></div>";
+function voteDot(f, m, sc, extra, at) {
+  return "<div" + (at ? "" : ' title="' + esc(m.name) + '"') + ' class="link pw" data-act="member" data-id="' + m.id + '" data-t="m' + m.id + '"' + (extra || "") + '><div class="vote' + (sc ? "" : " none") + '" style="' + (sc ? "background:" + esc(m.color) + ";color:" + textOn(m.color) : "border-color:" + esc(m.color)) + '">' + (sc ? (f.hid && m.id !== S.me.id ? '<span class="sec"><span class="c">?</span><span class="o">' + sc + "</span></span>" : sc) : "") + '</div><div class="mute">' + esc(m.name) + "</div>" + (at ? '<div class="vat">' + stampText(at, "Europe/Berlin") + "</div>" : "") + "</div>";
+}
+function stampText(at, zone) {
+  return new Date(at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", ...(zone ? { timeZone: zone } : {}) });
 }
 function weekLine(f, all, r) {
   const [a, z] = weekSpan(f), now = clubNow(), wide = wideHome(), view = document.getElementById("view"), fs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, W = Math.max(280, view.clientWidth - (wide ? 110 : 60)), C = 3.75 * fs;
@@ -4245,7 +4295,8 @@ function weekLine(f, all, r) {
   const end = W - miss.length * C, xs = [];
   seen.forEach((x, i) => xs.push(Math.max(X(x.t), i ? xs[i - 1] + C : C / 2)));
   for (let i = xs.length - 1, lim = (miss.length ? end - C * 0.2 : W) - C / 2; i >= 0; i--, lim -= C) xs[i] = Math.min(xs[i], lim);
-  seen.forEach((x, i) => { h += voteDot(f, x.m, r.get(x.m.id), ' style="left:' + pc(xs[i]) + '"'); });
+  const half = 5.4 * fs, shift = (x) => Math.round(Math.max(0, half - 20 - x) - Math.max(0, x + half - 20 - W));
+  seen.forEach((x, i) => { h += voteDot(f, x.m, r.get(x.m.id), ' style="left:' + pc(xs[i]) + (shift(xs[i]) ? ";--dx:" + shift(xs[i]) + "px" : "") + '"', times.get(x.m.id)); });
   miss.forEach((m, i) => { h += voteDot(f, m, 0, ' style="left:' + pc(end + C * (i + 0.5)) + '"'); });
   if (miss.length && end - (xs.length ? xs[xs.length - 1] + C / 2 : 0) > 6 * fs) h += '<span class="wmis" data-t="wm" style="right:' + pc(W - end) + '">' + (miss.length === 1 ? "Fehlt noch:" : "Fehlen noch:") + "</span>";
   return h;
@@ -4304,8 +4355,9 @@ function seasonFacts(season, weeks, cur) {
     if (e > clubNow()) add("cd", '<span data-cd="' + e + '">' + cdText(e - clubNow()) + "</span>", "zum Bewerten", film(cur));
     else if (day) add("cd", day <= addDays(S.data.today, 1) ? "Mitternacht" : fmtDay(day), "neuer Film", nx.f ? film(nx.f) : ' data-act="week" data-n="' + nx.k + '"');
   }
-  if (mean !== null) add("av", "Ø " + fmtNum(mean), pm === null ? "" : Math.abs(mean - pm) < 0.05 ? "wie " + esc(prev.name) : fmtNum(Math.abs(mean - pm)) + (mean > pm ? " über " : " unter ") + esc(prev.name));
-  else if (pm !== null) add("av", "Ø " + fmtNum(pm), "in " + esc(prev.name));
+  const to = pm === null ? "" : ' data-act="gotoseason" data-s="' + prev.id + '" title="Zu ' + esc(seasonTitle(prev)) + '"', pn = pm === null ? "" : "<i>" + esc(prev.name) + "</i>";
+  if (mean !== null) add("av", "Ø " + fmtNum(mean), pm === null ? "" : Math.abs(mean - pm) < 0.05 ? "wie " + pn : fmtNum(Math.abs(mean - pm)) + (mean > pm ? " über " : " unter ") + pn, to);
+  else if (pm !== null) add("av", "Ø " + fmtNum(pm), "in " + pn, to);
   if (done.length) add("hi", "<span>" + esc(done[0].title) + "</span> " + fmtNum(done[0].avg), "bester Film", film(done[0]));
   if (done.length > 1) { const w = done[done.length - 1]; add("lo", "<span>" + esc(w.title) + "</span> " + fmtNum(w.avg), "schlechtester Film", film(w)); }
   const who = (S.sm.get(season.id) || []).map((id) => { const l = done.map((f) => (S.r.get(f.id) || new Map()).get(id)).filter(Boolean); return { m: S.m.get(id), n: l.length, v: l.reduce((a, b) => a + b, 0) / (l.length || 1) }; }).filter((x) => x.m && x.n >= 3).sort((a, b) => a.v - b.v);
@@ -4348,7 +4400,7 @@ function archDecks() {
   return h;
 }
 function feedSlim(e) { return !e.n && (e.k === "rate" || e.k === "pick" || e.k === "reveal"); }
-function feedTime(at) { return '<time class="fdw" datetime="' + esc(at) + '" data-x="' + esc(new Date(at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })) + '"><span>' + feedWhen(at) + "</span></time>"; }
+function feedTime(at) { return '<time class="fdw" datetime="' + esc(at) + '" data-x="' + esc(stampText(at)) + '"><span>' + feedWhen(at) + "</span></time>"; }
 function feedLine(e, v) {
   const slim = feedSlim(e), who = e.k === "rate" ? v.m : e.k === "pick" ? v.pk : null;
   const when = feedTime(e.at) + (S.admin ? '<button class="fdx" type="button" data-act="feededit" data-id="' + e.id + '" aria-label="Eintrag bearbeiten"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "");
@@ -4379,6 +4431,91 @@ function onlinePlace() {
   const o = document.getElementById("online"), box = document.querySelector(".mebox"), slim = innerWidth <= 640;
   if (slim && o.parentNode === box) document.getElementById("view").before(o);
   else if (!slim && o.parentNode !== box) box.prepend(o);
+}
+function moreCount(f) { return [f.picker, f.decade, f.genre, f.country, f.min].filter(Boolean).length + (f.fmt !== "reg" ? 1 : 0); }
+function archSave() { LS.set("wk_f", { season: S.f.season, decade: S.f.decade, genre: S.f.genre, country: S.f.country, picker: S.f.picker, min: S.f.min, unrated: S.f.unrated, fmt: S.f.fmt, sort: S.f.sort, view: S.f.view }); }
+function softOk(go) {
+  if (SOFT.hard || fxOff() || document.hidden || SAVER.on || typeof document.startViewTransition !== "function") return false;
+  if (go) return typeof S.viewHtml === "string" && !!S.viewKey;
+  return !stack.length && S.route !== "home" && (!SOFT.vt || SOFT.wait || !!window.event) && (Date.now() - SOFT.in > 480 || $("#view").classList.contains("vt"));
+}
+function softRun(fn) {
+  if (SOFT.wait) { if (fn === render) SOFT.fn = fn; return; }
+  const de = document.documentElement, q = $("#fq"), v = q ? q.value : "";
+  const paint = () => {
+    if (!SOFT.wait) return;
+    const { fn, h } = SOFT, late = q && q.value !== v ? [q.value, q.selectionStart] : null;
+    Object.assign(SOFT, { wait: false, fn: null, h: null });
+    SOFT.hard++;
+    try {
+      if (fn === render) render();
+      else if (fn) refreshMain(h);
+      if (late && q.isConnected) { q.value = late[0]; q.setSelectionRange(late[1], late[1]); }
+      softDone();
+    } finally { SOFT.hard--; }
+  };
+  let vt;
+  SOFT.wait = true;
+  SOFT.fn = fn;
+  de.classList.add("vts");
+  try { vt = document.startViewTransition(paint); } catch (e) { de.classList.remove("vts"); paint(); return; }
+  SOFT.vt = vt;
+  const end = () => { if (SOFT.vt === vt) { SOFT.vt = null; de.classList.remove("vts"); } };
+  vt.ready.catch(() => {});
+  vt.finished.then(end, end);
+  setTimeout(() => { if (SOFT.vt === vt && SOFT.wait) { paint(); vt.skipTransition(); } }, 600);
+}
+function fadeIn(list) {
+  if (fxOff() || document.hidden) return;
+  list.forEach((n) => { if (n.nodeType === 1 && !n.classList.contains("sk")) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: "ease" }); });
+}
+function softDone() {
+  const { top, then } = SOFT;
+  SOFT.top = false;
+  SOFT.then = null;
+  if (top) window.scrollTo(0, 0);
+  if (then) then();
+}
+function softNow(fn) {
+  SOFT.hard++;
+  try { fn(); } finally { SOFT.hard--; }
+}
+function softThen(fn) { if (SOFT.wait) SOFT.then = fn; else fn(); }
+function renderTop() {
+  const soft = softOk(viewKey() !== S.viewKey);
+  SOFT.top = false;
+  SOFT.then = null;
+  if (!soft) window.scrollTo(0, 0);
+  render();
+  if (!soft) return;
+  if (SOFT.wait || feedHold()) SOFT.top = true;
+  else window.scrollTo(0, 0);
+}
+function feedHold() { return S.route === "feed" && S.viewKey === viewKey() && !!FD.ev && !FD.err && FD.k !== FD.cur && typeof S.viewHtml === "string" && S.viewHtml.includes('class="fdl"'); }
+function rowSpots() { return new Map([...document.querySelectorAll("#view .ststable tr[data-n]")].map((n) => [n.dataset.n, n.getBoundingClientRect().top])); }
+function rowGlide(was) {
+  if (fxOff()) return;
+  rowSpots().forEach((y, k) => { const a = was.get(k); if (a !== undefined && Math.abs(a - y) > 1) glide(document.querySelector('#view .ststable tr[data-n="' + k + '"]'), { translate: "0 " + (a - y) + "px" }, { translate: "0 0" }); });
+}
+function foldMove(det) {
+  const run = det.getAnimations().find((a) => a.id === "fold"), from = det.getBoundingClientRect().height, show = !det.open || det.classList.contains("shut"), sm = det.querySelector(":scope>summary"), cs = getComputedStyle(det);
+  if (run) run.cancel();
+  det.open = true;
+  det.classList.toggle("shut", !show);
+  const to = show ? det.getBoundingClientRect().height : sm.offsetHeight + ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((a, k) => a + (parseFloat(cs[k]) || 0), 0);
+  const a = det.animate([{ height: from + "px", overflow: "clip" }, { height: to + "px", overflow: "clip" }], { duration: Math.min(460, 240 + Math.abs(to - from) * 0.25), easing: "cubic-bezier(.22,.8,.24,1)", fill: "forwards" });
+  a.id = "fold";
+  a.onfinish = () => {
+    if (!show) { det.open = false; det.classList.remove("shut"); }
+    a.cancel();
+  };
+}
+function coinStop(host) { [host, ...host.querySelectorAll(".vote,.c,.o")].forEach((n) => n.getAnimations().forEach((a) => { if (a.id === "coin") a.cancel(); })); }
+function coinBack(host) {
+  const v = host.classList.contains("flip") && !fxOff() ? host.querySelector(".vote") : null, l = v ? [v, ...v.querySelectorAll(".c,.o")] : [];
+  const pose = (n) => { const s = getComputedStyle(n); return { transform: s.transform, opacity: s.opacity, scale: s.scale, visibility: "visible" }; }, was = l.map(pose);
+  host.classList.remove("flip", "peek");
+  l.forEach((n, i) => { n.animate([was[i], pose(n)], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" }).id = "coin"; });
 }
 
 function uniq(arr) { return [...new Set(arr)].filter(Boolean); }
@@ -4451,20 +4588,17 @@ function viewArchive() {
   h += '<input class="wide" type="search" id="fq" aria-label="Filme durchsuchen" placeholder="Suchen: Titel, Regie, Schauspieler …" value="' + esc(f.q) + '">';
   h += '<select data-filter="season" aria-label="Staffel">' + opt("", "Alle Staffeln", f.season) + d.seasons.slice().reverse().map((s) => opt(s.id, s.name, f.season)).join("") + "</select>";
   h += '<select data-filter="sort" aria-label="Sortierung">' + opt("new", "Neueste zuerst", f.sort) + opt("old", "Älteste zuerst", f.sort) + opt("best", "Beste Ø", f.sort) + opt("worst", "Schlechteste Ø", f.sort) + opt("split", "Meist umstritten", f.sort) + opt("title", "Titel A–Z", f.sort) + opt("year", "Erscheinungsjahr", f.sort) + "</select>";
-  const nMore = [f.picker, f.decade, f.genre, f.country, f.min].filter(Boolean).length + (f.fmt !== "reg" ? 1 : 0);
-  const moreOpen = f.more === undefined ? nMore > 0 : f.more;
-  h += '<button class="btn alt" data-act="morefilters" style="justify-content:center">' + (moreOpen ? "Weniger Filter" : "Mehr Filter") + (nMore ? " (" + nMore + ")" : "") + "</button>";
+  const nMore = moreCount(f), moreOpen = nMore > 0 || !!f.more;
+  h += '<button class="btn alt" data-act="morefilters" aria-expanded="' + moreOpen + '" style="justify-content:center">' + (nMore ? "Filter aufheben (" + nMore + ")" : moreOpen ? "Weniger Filter" : "Mehr Filter") + "</button>";
   h += "</div>";
-  if (moreOpen) {
-    h += '<div class="filters" style="margin-top:-4px">';
+  h += '<div class="xfil' + (moreOpen ? ' open">' : '" inert>') + '<div><div class="filters">';
   h += '<select data-filter="fmt" aria-label="Format">' + opt("reg", "Reguläre Staffeln", f.fmt) + opt("sp", "Sonderformate", f.fmt) + opt("all", "Alles", f.fmt) + "</select>";
   h += '<select data-filter="picker" aria-label="Ausgesucht von">' + opt("", "Alle Picker", f.picker) + fixedMembers(f.picker).map((m) => opt(m.id, m.name, f.picker)).join("") + "</select>";
   h += '<select data-filter="decade" aria-label="Jahrzehnt">' + opt("", "Alle Jahrzehnte", f.decade) + decades.map((x) => opt(x, x + "er", f.decade)).join("") + "</select>";
   h += '<select data-filter="genre" aria-label="Genre">' + opt("", "Alle Genres", f.genre) + genres.map((x) => opt(x, x, f.genre)).join("") + "</select>";
   h += '<select data-filter="country" aria-label="Land">' + opt("", "Alle Länder", f.country) + countries.map((x) => opt(x, flag(x) + " " + countryName(x), f.country)).join("") + "</select>";
   h += '<select data-filter="min" aria-label="Mindest-Durchschnitt">' + opt("", "Beliebige Ø", f.min) + [5, 6, 7, 8].map((x) => opt(x, "Ø ab " + x, f.min)).join("") + "</select>";
-    h += "</div>";
-  }
+  h += "</div></div></div>";
   h += '<div class="row" style="margin-bottom:12px"><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="funr"' + (f.unrated ? " checked" : "") + '> Nur Filme, die ich noch nicht bewertet habe</label><span class="spacer"></span><div class="seg"><button data-act="view" data-v="wall" class="' + (wall ? "on" : "") + '">Poster</button><button data-act="view" data-v="deck" class="' + (deck ? "on" : "") + '">Stapel</button><button data-act="view" data-v="list" class="' + (f.view === "list" ? "on" : "") + '">Liste</button></div><button class="btn alt sm" data-act="resetf">Zurücksetzen</button></div>';
   if (deck) return h + archDecks();
   if (!list.length) h += emptyArt("search", "Keine Filme gefunden.");
@@ -4629,6 +4763,7 @@ function feedRow(e, v) {
 }
 function viewFeed() {
   const ready = FD.ev && FD.k === FD.cur;
+  if (!ready && feedHold()) return S.viewHtml;
   const head = '<div class="fdj"><h1>Aktivität</h1>' + (FD.first ? '<form id="fdForm" novalidate><input type="date" id="fdDay" aria-label="Datum" min="' + feedDay(FD.first) + '" max="' + feedDay(clubNow()) + '" value="' + esc(FD.day) + '"><button class="btn alt sm" type="submit">Zum Datum</button></form>' : "") + "</div>";
   if (!ready) return head + (FD.err ? '<div class="err">Die Aktivität konnte nicht geladen werden. <button class="btn alt sm" type="button" data-act="feedretry" style="margin-left:8px">Erneut versuchen</button></div>' : '<div class="skel" aria-hidden="true">' + '<div class="sk" style="height:62px;margin-bottom:10px"></div>'.repeat(4) + "</div>");
   const list = FD.ev.map((e) => [e, feedInfo(e)]).filter((x) => x[1] && !UNDO.feed.has(x[0].id));
@@ -5232,7 +5367,7 @@ function viewStats() {
   const th = (k, label, cls) => '<th' + (cls ? ' class="' + cls + '"' : "") + ' data-act="stsort" data-k="' + k + '" style="cursor:pointer;user-select:none;white-space:nowrap' + (so.k === k ? ";color:var(--text)" : "") + '">' + label + (so.k === k ? (so.dir > 0 ? " ▲" : " ▼") : "") + "</th>";
   h += "<!--T:members-->";
   h += '<div class="card" style="margin-top:14px;overflow-x:auto"><h3 style="margin-top:0">Mitglieder</h3><table class="ststable"><thead><tr>' + th("name", "Name") + th("n", "Bew.", "n") + th("part", "Teilnahme", "n") + th("avg", "Ø vergeben", "n") + th("bias", "Abweichung", "n") + th("corr", "Übereinst.", "n") + th("pick", "Ø ihrer Picks", "n") + '</tr></thead><tbody>' +
-    rows.map((r) => "<tr><td>" + mchip(r.m) + (r.m.active ? "" : ' <span class="mute small">ehem.</span>') + '</td><td class="n">' + r.n + '</td><td class="n">' + (r.part === null ? "–" : Math.round(r.part * 100) + " %") + '</td><td class="n">' + fmtNum(r.avg) + '</td><td class="n">' + (r.bias === null ? "–" : (r.bias > 0 ? "+" : "") + fmtNum(r.bias)) + '</td><td class="n">' + (r.corr === null ? "–" : Math.round(r.corr * 100) + " %") + '</td><td class="n">' + fmtNum(r.pick) + (r.picks ? ' <span class="mute small">(' + r.picks + ")</span>" : "") + "</td></tr>").join("") + "</tbody></table>";
+    rows.map((r) => '<tr data-n="t' + r.m.id + '"><td>' + mchip(r.m) + (r.m.active ? "" : ' <span class="mute small">ehem.</span>') + '</td><td class="n">' + r.n + '</td><td class="n">' + (r.part === null ? "–" : Math.round(r.part * 100) + " %") + '</td><td class="n">' + fmtNum(r.avg) + '</td><td class="n">' + (r.bias === null ? "–" : (r.bias > 0 ? "+" : "") + fmtNum(r.bias)) + '</td><td class="n">' + (r.corr === null ? "–" : Math.round(r.corr * 100) + " %") + '</td><td class="n">' + fmtNum(r.pick) + (r.picks ? ' <span class="mute small">(' + r.picks + ")</span>" : "") + "</td></tr>").join("") + "</tbody></table>";
   h += '</div>';
   const pickRank = d.members.map((m) => {
     const ps = films.filter((f) => f.picked_by === m.id && f.avg !== null);
@@ -5249,7 +5384,7 @@ function viewStats() {
   const LABELS = { films: "Filme", members: "Mitglieder", critics: "Club und Kritiker" };
   const order = ["films", "members", "critics"].filter((k) => segs.some((x) => x.k === k));
   const tab = order.includes(S.stats.tab) ? S.stats.tab : order[0];
-  return head + '<div class="stabs">' + order.map((k) => '<button class="fchip' + (k === tab ? " on" : "") + '" data-act="sttab" data-k="' + k + '">' + LABELS[k] + "</button>").join("") + "</div>" + segs.filter((x) => x.k === tab).map((x) => x.html).join("");
+  return head + '<div class="stabs">' + order.map((k) => '<button class="fchip' + (k === tab ? " on" : "") + '" data-act="sttab" data-k="' + k + '">' + LABELS[k] + "</button>").join("") + '</div><div class="stv" data-n="' + tab + '">' + segs.filter((x) => x.k === tab).map((x) => x.html).join("") + "</div>";
 }
 
 let deferredInstall = null;
@@ -5517,7 +5652,7 @@ function viewAdmin() {
   }
   h += "<h2>Mitglieder</h2>";
   if (missing.length) h += '<div class="note">' + missing.length + ' Mitglied(er) haben noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
-  h += '<div class="card" style="margin-bottom:12px"><div class="row"><input type="text" id="nmName" aria-label="Name des neuen Mitglieds" placeholder="Neues Mitglied, Name" style="max-width:210px"><input type="color" id="nmColor" aria-label="Farbe des neuen Mitglieds" value="' + randomColor() + '"><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmSeason"' + (season && !season.closed ? " checked" : "") + '> in ' + esc(season ? season.name : "–") + ' aufnehmen</label><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmGuest"> als Gast</label><label class="row small" style="gap:6px;cursor:pointer" title="Nur lesen, kann nichts bewerten oder eintragen"><input type="checkbox" id="nmViewer"> nur lesen</label><button class="btn" data-act="addmember">Hinzufügen</button></div></div>';
+  h += '<div class="card" style="margin-bottom:12px"><div class="row"><input type="text" id="nmName" aria-label="Name des neuen Mitglieds" placeholder="Neues Mitglied, Name" style="max-width:210px"><input type="color" id="nmColor" aria-label="Farbe des neuen Mitglieds" value="' + (S.nmc = S.nmc || randomColor()) + '"><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmSeason"' + (season && !season.closed ? " checked" : "") + '> in ' + esc(season ? season.name : "–") + ' aufnehmen</label><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmGuest"> als Gast</label><label class="row small" style="gap:6px;cursor:pointer" title="Nur lesen, kann nichts bewerten oder eintragen"><input type="checkbox" id="nmViewer"> nur lesen</label><button class="btn" data-act="addmember">Hinzufügen</button></div></div>';
   const active = d.members.filter((m) => m.active);
   h += '<div class="row small" style="margin-bottom:8px"><span class="mute">Dabei in Staffel:</span><select id="admSeason" aria-label="Staffel" style="max-width:200px;font-size:16px">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select></div>";
   const order = season ? (S.sm.get(season.id) || []) : [];
@@ -5616,33 +5751,36 @@ function markNav() {
   const gear = $("#gear"); if (gear) gear.classList.toggle("on", r === "profile");
 }
 function render() {
-  const view = $("#view");
+  const view = $("#view"), r = S.route;
   if (!S.data) return;
-  const r = S.route;
+  const full = r === "member" || r === "profile" || r === "admin", same = viewKey() === S.viewKey && typeof S.viewHtml === "string";
+  if (same && !full) { refreshMain(); return; }
+  if (softOk(!same)) { softRun(render); return; }
+  if (!same) SOFT.fn = SOFT.h = null;
   markNav();
-  const scroll = window.scrollY;
-  const h = viewNow();
-  const focusId = document.activeElement && document.activeElement.id;
-  const vk = view.contains(document.activeElement) ? focusKey(document.activeElement) : null;
-  const caret = document.activeElement && document.activeElement.selectionStart;
-  const key = viewKey();
-  const entering = key !== S.viewKey;
-  S.viewKey = key;
-  view.classList.remove("enter");
+  const scroll = window.scrollY, h = viewNow(), vk = view.contains(document.activeElement) ? focusKey(document.activeElement) : null;
+  S.viewKey = viewKey();
+  view.classList.remove("enter", "vt", "busy");
   view.dataset.r = r;
   view.style.minHeight = "";
   view.innerHTML = h;
   S.viewHtml = h;
   if (NAV.rec) Object.assign(NAV.rec, navView());
-  if (entering) { void view.offsetWidth; view.classList.add("enter"); }
+  if (!same) {
+    void view.offsetWidth;
+    view.classList.add("enter");
+    view.classList.toggle("vt", !!SOFT.vt);
+    SOFT.in = Date.now();
+    clearTimeout(SOFT.t);
+    SOFT.t = setTimeout(() => view.classList.remove("enter", "vt"), 1800);
+  }
   PIO.disconnect();
   wirePosters([view]);
   view.querySelectorAll(".extr").forEach((bx) => loadExt(+bx.dataset.fid, bx));
   if (r === "member") makeFoldable(view);
   if (r === "profile") bindAvatarInput();
-  if (r === "archive") LS.set("wk_f", { season: S.f.season, decade: S.f.decade, genre: S.f.genre, country: S.f.country, picker: S.f.picker, min: S.f.min, unrated: S.f.unrated, fmt: S.f.fmt, sort: S.f.sort, view: S.f.view });
-  if (focusId === "fq") { const el = $("#fq"); if (el) { el.focus(); el.setSelectionRange(caret, caret); } }
-  else if (vk && !entering) focusBack(vk, null, view);
+  if (r === "archive") archSave();
+  if (vk && same) focusBack(vk, null, view);
   window.scrollTo(0, scroll);
   if (r === "home") { weekCenter(false); homeCast(); artSync(); homeFeed(); }
   applyPresence();
@@ -5680,9 +5818,8 @@ function route() {
   else if (p === "settings") S.route = "profile";
   else if (p === "admin") S.route = "admin";
   else S.route = "home";
-  window.scrollTo(0, 0);
   if (S.route === "feed") feedRoute(parts[1]);
-  render();
+  renderTop();
 }
 const NAV = { all: new Map(), rec: null, n: 0, key: Date.now().toString(36), busy: false, late: null, show: false, jump: false, t: 0, wait: 0 };
 const NAV_BOX = "wk_nav_dev3";
@@ -5763,6 +5900,7 @@ function navSettle() {
 }
 function navAt(y, r) {
   clearTimeout(NAV.t);
+  if (SOFT.wait || SOFT.top) { SOFT.then = () => navAt(y, r); return; }
   const el = r ? stack[stack.length - 1] : null, fy = r ? r.fy : 0, cx = r ? r.cx : 0, end = Date.now() + 2500;
   const go = () => {
     if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ left: 0, top: y, behavior: "instant" });
@@ -5794,6 +5932,7 @@ function navGo() {
   if (!st || !st.wk) {
     if (navHash() === old.hash) { navStamp(old); navSettle(); return; }
     navKeep();
+    if (navHash() === "archive" && !NAV.jump) S.f.more = false;
     NAV.rec = navNew({});
     navStamp(NAV.rec);
     closeAll();
@@ -5831,6 +5970,8 @@ function navInit() {
   let r = NAV.all.get(st.wk);
   if (r && r.hash === navHash()) { S.f = { ...S.f, ...JSON.parse(r.f) }; S.stats = { ...S.stats, ...JSON.parse(r.s) }; }
   else r = navNew({ i: st.i || 0 });
+  S.f.more = false;
+  S.viewKey = "";
   const y = r.y;
   NAV.rec = r;
   navStamp(r);
@@ -5853,8 +5994,7 @@ function archJump(f) {
   NAV.jump = true;
   if (navHash() !== "archive") { location.hash = "#/archive"; return; }
   navPush();
-  window.scrollTo(0, 0);
-  render();
+  renderTop();
 }
 window.addEventListener("popstate", navGo);
 window.addEventListener("hashchange", () => { if (!history.state || !history.state.wk) navGo(); });
@@ -6412,7 +6552,7 @@ const H = {
   fxset: (t) => { LS.set("wk_fx", t.dataset.k); fxSync(); render(); },
   fxprev: (t) => { LS.set("wk_fxpreview", t.dataset.k); fxSync(); render(); },
   themeset: (t) => {
-    const go = () => { LS.set(t.dataset.l || "wk_theme", t.dataset.k); seasonSync(); applyTheme(); fxSync(); render(); };
+    const go = () => { LS.set(t.dataset.l || "wk_theme", t.dataset.k); seasonSync(); applyTheme(); fxSync(); softNow(render); };
     if (!document.startViewTransition || fxOff()) { go(); return; }
     const r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -6457,9 +6597,11 @@ const H = {
   deck: (t) => {
     S.f.deck = t.dataset.s;
     render();
-    const g = document.querySelector(".kgrid"), top = document.getElementById("dktop");
-    if (g && !fxOff()) { [...g.children].forEach((n, i) => n.style.setProperty("--i", i)); g.classList.add("dkopen"); }
-    if (top) window.scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + window.scrollY - 84), behavior: fxOff() ? "instant" : "smooth" });
+    softThen(() => {
+      const g = document.querySelector(".kgrid"), top = document.getElementById("dktop");
+      if (g && !fxOff()) { [...g.children].forEach((n, i) => n.style.setProperty("--i", i)); g.classList.add("dkopen"); }
+      if (top) window.scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + window.scrollY - 84), behavior: fxOff() ? "instant" : "smooth" });
+    });
   },
   week: (t) => {
     const n = t.dataset.n;
@@ -6471,7 +6613,10 @@ const H = {
     weekCenter(true);
   },
   more: () => { S.f.limit += 80; render(); },
-  morefilters: () => { const f = S.f; const n = [f.picker, f.decade, f.genre, f.country, f.min].filter(Boolean).length + (f.fmt !== "reg" ? 1 : 0); const open = f.more === undefined ? n > 0 : f.more; f.more = !open; render(); },
+  morefilters: () => {
+    if (moreCount(S.f)) { S.f = { ...S.f, picker: "", decade: "", genre: "", country: "", min: "", fmt: "reg", limit: 80, more: false }; render(); }
+    else { S.f.more = !S.f.more; softNow(refreshMain); }
+  },
   resetf: () => { S.f = { ...S.f, ...F0 }; render(); },
   clearrate: () => { S.f.rb = ""; S.f.rs = ""; S.f.limit = 80; render(); },
   archfilter: (t) => archJump({ sort: "best", [t.dataset.k]: t.dataset.v }),
@@ -6652,7 +6797,7 @@ const H = {
   allchecks: () => { runAll(); },
   sttoggle: (t) => { const id = t.dataset.s; const i = S.stats.seasons.indexOf(id); if (i >= 0) S.stats.seasons.splice(i, 1); else S.stats.seasons.push(id); render(); },
   stclear: (t, e) => { if (e) e.preventDefault(); S.stats.seasons = []; render(); },
-  stsort: (t) => { const k = t.dataset.k, so = S.stats.sort; if (so.k === k) so.dir = -so.dir; else { so.k = k; so.dir = k === "name" ? 1 : -1; } render(); },
+  stsort: (t) => { const k = t.dataset.k, so = S.stats.sort; if (so.k === k) so.dir = -so.dir; else { so.k = k; so.dir = k === "name" ? 1 : -1; } const was = rowSpots(); softNow(refreshMain); rowGlide(was); },
   cmpclub: () => { S.cmpClub = !S.cmpClub; refreshMain(); },
   cmptog: (t) => { const m = S.m.get(+t.dataset.id), l = cmpList(S.param); cmpGo(l.includes(m) ? l.filter((x) => x !== m) : [...l, m]); },
   cmpall: () => { const l = cmpList(S.param), a = fixedMembers().filter((m) => m.active); cmpGo(a.every((m) => l.includes(m)) ? [] : [...l, ...a.filter((m) => !l.includes(m))]); },
@@ -6766,7 +6911,9 @@ H.addmember = async () => {
   if (!name) { toast("Bitte einen Namen eingeben."); return; }
   const viewer = $("#nmViewer") && $("#nmViewer").checked;
   const seasonIds = !viewer && $("#nmSeason").checked && S.adminSeason ? [S.adminSeason] : [];
-  const r = await mutate("member_add", { name, color: $("#nmColor").value, season_ids: seasonIds, role: viewer ? "viewer" : $("#nmGuest") && $("#nmGuest").checked ? "guest" : "member" });
+  const nc = $("#nmColor").value;
+  S.nmc = "";
+  const r = await mutate("member_add", { name, color: nc, season_ids: seasonIds, role: viewer ? "viewer" : $("#nmGuest") && $("#nmGuest").checked ? "guest" : "member" });
   if (r) showCode(name, r.code);
 };
 
@@ -6945,7 +7092,7 @@ document.addEventListener("mouseover", (e) => {
   const sec = host.classList.contains("sec") ? host : host.querySelector(".sec");
   if (!sec || sec.classList.contains("show")) return;
   const coin = host.classList.contains("pw") && !RM.matches;
-  if (coin) host.classList.add("flip");
+  if (coin) { coinStop(host); host.classList.add("flip"); }
   peekTimers.set(host, setTimeout(() => { host.classList.add("peek"); }, coin ? 1000 : 700));
 });
 document.addEventListener("mouseout", (e) => {
@@ -6954,9 +7101,15 @@ document.addEventListener("mouseout", (e) => {
   const t = peekTimers.get(host);
   if (t) clearTimeout(t);
   peekTimers.delete(host);
-  host.classList.remove("flip", "peek");
+  coinBack(host);
 });
 
+document.addEventListener("click", (e) => {
+  const sm = e.target.closest("summary"), det = sm && sm.parentNode;
+  if (!det || det.nodeName !== "DETAILS" || e.defaultPrevented || fxOff()) return;
+  e.preventDefault();
+  foldMove(det);
+});
 document.addEventListener("click", (e) => {
   const sec = e.target.closest(".sec");
   if (sec && !sec.closest("[data-act]")) sec.classList.toggle("show");
@@ -6971,7 +7124,7 @@ document.addEventListener("click", (e) => {
 
 document.addEventListener("change", (e) => {
   const t = e.target;
-  if (t.dataset.filter) { S.f[t.dataset.filter] = t.value; S.f.limit = 80; render(); }
+  if (t.dataset.filter) { S.f[t.dataset.filter] = t.value; S.f.limit = 80; if (t.closest(".xfil")) S.f.more = true; render(); }
   else if (t.id === "rlm") { loadRlog(1, { member: t.value }); }
   else if (t.id === "rld" || t.id === "rlt") { loadRlog(1); }
   else if (t.id === "aud" || t.id === "aut") { loadAudit(1); }
