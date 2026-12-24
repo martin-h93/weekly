@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="dev6.5">
+<meta name="build" content="dev6.6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
 <script>
-(function(){try{var m=localStorage.getItem("wk_theme_dev3");m=m?JSON.parse(m):"dark";var d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}var n=new Date().getMonth(),s="";try{s=JSON.parse(localStorage.getItem("wk_season_dev3")||'""');}catch(e){}document.documentElement.dataset.season=s||(n===11||n<2?"winter":n<5?"spring":n<8?"summer":"autumn");})();
+(function(){try{var m=localStorage.getItem("wk_theme_dev3");m=m?JSON.parse(m):"dark";var d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}var n=new Date().getMonth(),s="";try{s=JSON.parse(localStorage.getItem("wk_season_dev3")||'""');}catch(e){}document.documentElement.dataset.season=s||(n===11||n<2?"winter":n<5?"spring":n<8?"summer":"autumn");try{var u="",t=Date.now();JSON.parse(localStorage.getItem("wk_hero_dev3")||"[]").forEach(function(x){if(x[0]<=t)u=x[1];});if(u&&/^(#\/?)?$/.test(location.hash)){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=u;l.fetchPriority="high";document.head.appendChild(l);}}catch(e){}})();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2229%22%20fill=%22%23081410%22%20stroke=%22%23d9a441%22%20stroke-width=%224.5%22/%3E%3Ccircle%20cx=%2232.0%22%20cy=%2213.0%22%20r=%224.6%22%20fill=%22%23f04c4c%22/%3E%3Ccircle%20cx=%2241.5%22%20cy=%2215.5%22%20r=%224.6%22%20fill=%22%23f09e4c%22/%3E%3Ccircle%20cx=%2248.5%22%20cy=%2222.5%22%20r=%224.6%22%20fill=%22%23f0f04c%22/%3E%3Ccircle%20cx=%2251.0%22%20cy=%2232.0%22%20r=%224.6%22%20fill=%22%239ef04c%22/%3E%3Ccircle%20cx=%2248.5%22%20cy=%2241.5%22%20r=%224.6%22%20fill=%22%234cf04c%22/%3E%3Ccircle%20cx=%2241.5%22%20cy=%2248.5%22%20r=%224.6%22%20fill=%22%234cf09e%22/%3E%3Ccircle%20cx=%2232.0%22%20cy=%2251.0%22%20r=%224.6%22%20fill=%22%234cf0f0%22/%3E%3Ccircle%20cx=%2222.5%22%20cy=%2248.5%22%20r=%224.6%22%20fill=%22%234c9ef0%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2241.5%22%20r=%224.6%22%20fill=%22%234c4cf0%22/%3E%3Ccircle%20cx=%2213.0%22%20cy=%2232.0%22%20r=%224.6%22%20fill=%22%239e4cf0%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2222.5%22%20r=%224.6%22%20fill=%22%23f04cf0%22/%3E%3Ccircle%20cx=%2222.5%22%20cy=%2215.5%22%20r=%224.6%22%20fill=%22%23f04c9e%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%228%22%20fill=%22%230b0d14%22/%3E%3Cpath%20d=%22M29.5%2027.5V36.5L37%2032Z%22%20fill=%22%23fff4d8%22/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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">
@@ -767,6 +769,7 @@ html{font-size:clamp(100%,calc(80% + .2vw),112.5%)}
 main{padding:22px 24px}
 footer.foot{padding:0 24px 24px}
 body{padding-right:0}
+#view[data-r=home]{overflow-anchor:none}
 #view[data-r=profile]{max-width:65rem}
 #view[data-r=admin]{max-width:72rem}
 #view[data-r=seasons] .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -856,6 +859,7 @@ html[data-theme] .cnav{background:var(--panel);border-color:var(--line);box-shad
 .kb .poster{border-radius:5px;padding:0}
 .kb>.avg{position:absolute;top:10px;right:10px;font-size:.92rem;min-width:33px;padding:3px 5px;border-radius:7px}
 .kb.back{padding:5px}
+html[data-retro] .kb.back{--back:var(--panel2)!important}
 .kb.back>span{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:5px;background:var(--back);color:#f7f2e6;font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
 .kb.back svg{width:58%;height:auto}
 :is(.wcd,.kc,.dk):hover .kb{transform:translateY(-4px)}
@@ -885,9 +889,10 @@ button.hf:hover b{color:var(--gold)}
 .warr{position:absolute;left:calc(var(--i)*var(--g) + (var(--i) + .9)*(100% - (var(--n) - 1)*var(--g))/(var(--n) + .8));bottom:-11px;width:20px;height:20px;margin-left:-10px;border:1px solid var(--pl);border-width:1px 0 0 1px;border-radius:4px 0 0;background:linear-gradient(135deg,var(--panel) 52%,transparent 52%);transform:rotate(45deg);transition:left .42s cubic-bezier(.22,.8,.24,1);pointer-events:none}
 .wpan{position:relative;isolation:isolate;overflow:hidden;padding:0;border-radius:16px}
 .wartb{position:absolute;right:0;top:0;width:66%;height:100%;z-index:-1;pointer-events:none}
-.wartb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .6s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.wartb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .36s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
 .wartb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--panel) 92%)}
 .wartb img.in{opacity:.34}
+.wartb img.now{transition:none}
 html[data-theme=light] .wartb img.in{opacity:.26}
 .wp1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 44px;align-items:end;padding:24px 30px 26px}
 .wpl h2{display:flex;align-items:flex-end;height:3.5rem;margin:0 0 .6rem;font-size:3rem;font-weight:800;letter-spacing:-.035em;word-spacing:.06em;line-height:1.04}
@@ -936,7 +941,11 @@ html[data-theme=light] .wday.now{color:var(--text)}
 .wmis{position:absolute;top:2.65rem;padding:0 10px;background:linear-gradient(90deg,transparent,var(--panel) 14%,var(--panel) 86%,transparent);font-size:.84rem;line-height:1.1;color:var(--mute);white-space:nowrap}
 .wsoon{font-size:1.06rem}
 .wact{align-self:end}
-.pkp{display:flex;gap:12px;min-width:0;overflow:hidden}
+.pkw{flex:1;min-width:0;margin:0}
+.pkp{gap:12px;margin-top:-6px;padding:6px 24px 0 0}
+.pkw .cnav{top:50%;margin-top:-20px}
+.pkw .cnav.p{left:0}
+.pkw .cnav.n{right:0}
 .pkp .kc{width:4.4rem;flex:none}
 .pkp .kb{padding:3px;border-radius:7px}
 .pkp .kb .poster{border-radius:4px}
@@ -1032,14 +1041,20 @@ html.pagelock body{padding-right:var(--sw)}
 body{display:flex;flex-direction:column;padding-bottom:0}
 main{flex:1 0 auto}
 main,footer.foot{width:100%}
+footer.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:0;padding-top:16px;padding-bottom:18px}
+footer.foot>div{margin:0!important}
 }
 @media(min-width:1001px){
-:root{--air:clamp(0px,calc((100vh - 1000px)*.1),38px)}
+:root{--air:clamp(-12px,calc((100vh - 1080px)*.14),34px)}
+#view[data-r=home]{display:flex;flex-direction:column;padding-top:calc(20px + var(--air)*.4);padding-bottom:4px}
 .hsea{margin-bottom:calc(18px + var(--air))}
-.wcd{padding-bottom:calc(26px + var(--air)*.25)}
-.wp1{padding:calc(24px + var(--air)*.5) 30px calc(26px + var(--air)*.4)}
+.wkw{flex:none;margin-top:auto}
+.wcd{padding-bottom:calc(26px + var(--air)*.3)}
+#view[data-r=home]>.wpan{flex:1 0 auto;display:flex;flex-direction:column;max-height:44rem;margin-bottom:auto}
+.wp1{flex:1 1 auto;align-content:center;padding:calc(22px + var(--air)*.4) 30px calc(24px + var(--air)*.4)}
 .wpl>.mute{min-height:1.45em}
-.wp2{padding:calc(18px + var(--air)*.4) 30px calc(22px + var(--air)*.5)}
+.wp2{flex:1 1 auto;display:flex;flex-direction:column;padding:calc(18px + var(--air)*.4) 30px calc(20px + var(--air)*.4)}
+.wpv{flex:1 1 auto}
 }
 @media(max-width:1000px){
 .wkw{position:relative;z-index:1;overflow:auto hidden;margin:0 -24px -12px;padding:0 24px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -1064,7 +1079,7 @@ main,footer.foot{width:100%}
 @media(min-width:1001px) and (max-width:1330px){.hf-mi,.hf-st{display:none}}
 @media(max-width:1000px){.hf-mi,.hf-lo,.hf-st{display:none}.hf{flex:0 0 auto}.hf-hi{flex:0 1 auto}}
 @media(max-width:940px){.devp{bottom:70px}}
-@media(min-width:761px){body:has(.devp) :is(.toast,.undo){bottom:78px}body.hasundo:has(.devp) .toast{bottom:140px}body:has(.devp) footer.foot{padding-bottom:80px}}
+@media(min-width:761px){body:has(.devp) :is(.toast,.undo){bottom:78px}body.hasundo:has(.devp) .toast{bottom:140px}body:has(.devp) footer.foot{padding-bottom:66px}}
 @media(min-width:761px) and (max-width:940px){body:has(.devp) :is(.toast,.undo){bottom:134px}body.hasundo:has(.devp) .toast{bottom:196px}body:has(.devp) footer.foot{padding-bottom:64px}}
 @media(max-width:1500px){.simt{min-width:14.5rem}.devt span .lg{display:none}}
 @media(max-width:1100px){.devt span{display:none}}
@@ -1111,7 +1126,9 @@ footer.foot{padding:0 14px 24px}
 .wpv .wpe,.wph .wpe{width:100%}
 .wpe .btn{flex:1 1 100%;justify-content:center;padding:11px 16px}
 .wph .wpe .btn{flex:1 1 40%;padding:10px 12px;font-size:.9rem}
-.pkp{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.pkw{flex:1 1 100%;margin:0 -16px}
+.pkw::before,.pkw::after{display:none}
+.pkp{padding:6px 16px 0}
 .wph .extr{gap:8px}
 .wph .extr h3{width:100%}
 .fgr{grid-template-columns:3.8rem minmax(0,1fr);gap:0 14px;padding:15px 0}
@@ -1237,8 +1254,8 @@ const SIM = { on: false, step: -1, plan: null, now: 0, base: null, seen: null, t
 const SIM_AT = [[0, 22, 5], [1, 20, 48], [1, 23, 10], [2, 21, 17], [3, 23, 46], [4, 17, 20], [4, 22, 58], [5, 14, 5], [5, 20, 40], [5, 22, 55], [6, 18, 10], [6, 20, 31]];
 const SIM_LEN = 189 * 3600000;
 const RATED = new Map();
-const SCENE = { map: null, off: false, miss: new Set(), run: new Map(), ahead: 0 };
-const HF = { raw: null, ev: null, t: 0, busy: false, err: false };
+const SCENE = { map: null, off: false, miss: new Set(), run: new Map(), pre: new Map(), ahead: 0, t0: 0, hero: "" };
+const HF = { raw: null, ev: null, t: 0, busy: false, err: false, strip: "" };
 const NAVI = {
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.5V19a1.3 1.3 0 0 0 1.3 1.3h9.8a1.3 1.3 0 0 0 1.3-1.3V9.5"/><path d="M10.3 11.6v5.2l4.3-2.6z" fill="currentColor" stroke-width="1"/>',
   feed: '<path d="M2.8 12.5h4L9.5 5l4.7 14 2.6-6.5h4.4"/>',
@@ -3262,7 +3279,7 @@ function refreshMain() {
     const was = r === "home" ? homeSnap() : null;
     wirePosters(patchHtml(view, S.viewHtml, h));
     S.viewHtml = h;
-    if (r === "home") { homeMove(was); artSync(); }
+    if (r === "home") { homeCast(); homeMove(was); artSync(); }
     if (fk && !view.contains(document.activeElement)) focusBack(fk, null, view);
     ariaSync();
   }
@@ -3713,7 +3730,7 @@ function viewHome() {
   h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";--i:" + at + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
   weeks.forEach((w, i) => {
     const now = !!w.f && w.f === cur, day = w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : fmtDay(w.f.week_start) || "Event") : fmtDay(w.o.week);
-    h += '<button type="button" class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(day + ": " + (w.f ? w.f.title : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : cardBack()) + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</button>";
+    h += '<button type="button" class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(day + ": " + (w.f ? w.f.title : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : cardBack("", w.m)) + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</button>";
   });
   return h + '<i class="warr" aria-hidden="true"></i></div></div>' + (on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season));
 }
@@ -3884,18 +3901,28 @@ function simBar() {
   box.querySelector(".simt").textContent = simText();
   box.querySelector("[data-sim=real]").textContent = SIM.on ? "Echte Daten zeigen" : "Testwoche zeigen";
 }
+function okParts(hex) {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)), [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return [L, Math.hypot(A, B), Math.atan2(B, A) * 180 / Math.PI];
+}
+function okHex(L, C, H) {
+  const gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055), A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  return "#" + [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map((v) => Math.round(255 * gam(Math.max(0, Math.min(1, v)))).toString(16).padStart(2, "0")).join("");
+}
 function toneHex(hex) {
   const h = /^#[0-9a-f]{6}$/i.test(hex || "") ? hex.toLowerCase() : "#888888";
-  if (TONES.has(h)) return TONES.get(h);
-  const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)), gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
-  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255));
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  const L0 = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, a0 = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, b0 = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  const C0 = Math.hypot(a0, b0), H0 = Math.atan2(b0, a0) * 180 / Math.PI, H = (H0 - 16 * Math.exp(-(((H0 - 108) / 14) ** 2))) * Math.PI / 180, L = 0.46 + (Math.max(0.42, Math.min(0.97, L0)) - 0.42) * 0.62, C = Math.min(C0 * 0.8, 0.13 - 0.04 * Math.exp(-((((H0 + 360) % 360 - 200) / 34) ** 2))), A = C * Math.cos(H), B = C * Math.sin(H);
-  const l1 = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m1 = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s1 = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
-  const out = "#" + [4.0767416621 * l1 - 3.3077115913 * m1 + 0.2309699292 * s1, -1.2684380046 * l1 + 2.6097574011 * m1 - 0.3413193965 * s1, -0.0041960863 * l1 - 0.7034186147 * m1 + 1.707614701 * s1].map((v) => Math.round(255 * gam(Math.max(0, Math.min(1, v)))).toString(16).padStart(2, "0")).join("");
-  TONES.set(h, out);
-  return out;
+  if (!TONES.has(h)) {
+    const [L, C, H] = okParts(h);
+    TONES.set(h, okHex(0.46 + (Math.max(0.42, Math.min(0.97, L)) - 0.42) * 0.62, Math.min(C * 0.8, 0.13 - 0.04 * Math.exp(-((((H + 360) % 360 - 200) / 34) ** 2))), H - 16 * Math.exp(-(((H - 108) / 14) ** 2))));
+  }
+  return TONES.get(h);
+}
+function backHex(hex) {
+  const [L, C, H] = okParts(hex);
+  return okHex(0.455 + (L - 0.63) * 0.26, Math.min(C * 0.86, 0.112), H);
 }
 function toneAll(d) {
   [...d.members, ...(d.viewers || []), d.me].forEach((m) => {
@@ -3930,7 +3957,7 @@ function openSlots(s) {
 }
 function weekSoon(f, cur) { return f !== cur && !!f.week_start && (f.week_start > S.data.today || (f.week_end || addDays(f.week_start, 6)) >= S.data.today); }
 function cardFace(f) { return '<span class="kb">' + posterBox(f) + avgBadge(f) + (f.crown ? '<span class="cr" title="Film der Staffel">♕</span>' : "") + "</span>"; }
-function cardBack(text) { return '<span class="kb back"><span' + (text && text.length > 5 ? ' class="tx" lang="de"' : "") + ">" + (text ? esc(text) : RING) + "</span></span>"; }
+function cardBack(text, m) { return '<span class="kb back"' + (m && /^#[0-9a-f]{6}$/i.test(m.color) ? ' style="--back:' + backHex(m.color) + '"' : "") + '><span' + (text && text.length > 5 ? ' class="tx" lang="de"' : "") + ">" + (text ? esc(text) : RING) + "</span></span>"; }
 function lockPage(on) {
   const de = document.documentElement;
   if (on && !de.classList.contains("pagelock")) de.style.setProperty("--sw", Math.max(0, window.innerWidth - document.body.getBoundingClientRect().width) + "px");
@@ -3966,13 +3993,19 @@ function homeSpots() {
   }));
 }
 function homeSig(n) { return n.outerHTML.replace(/ (?:data-(?:film|fid|season)|tabindex|role)="[^"]*"/g, "").replace(/ style="left:[^"]*"/, ""); }
+function homeCast() {
+  const p = document.querySelector("#view .wpan"), c = p && p.querySelector(".pkp");
+  if (c && p.dataset.w !== HF.strip) c.scrollLeft = 0;
+  HF.strip = p ? p.dataset.w : "";
+  if (c) castSync(c.parentNode);
+}
 function homeSnap() {
-  const view = document.getElementById("view"), p = view.querySelector(".wpan");
+  const view = document.getElementById("view"), p = view.querySelector(".wpan"), row = p && p.querySelector(".pkp");
   if (!p || fxOff() || document.hidden) return null;
   const at = homeSpots(), box = p.getBoundingClientRect();
   at.forEach((a) => { a.html = homeSig(a.n); a.op = +getComputedStyle(a.n).opacity; });
   const copy = p.cloneNode(true);
-  return { at, cards: weekSpots(), copy, h: box.height, l: box.left + window.scrollX, t: box.top + window.scrollY, w: box.width };
+  return { at, cards: weekSpots(), copy, sc: row ? row.scrollLeft : 0, h: box.height, l: box.left + window.scrollX, t: box.top + window.scrollY, w: box.width };
 }
 function homeMove(was) {
   const view = document.getElementById("view"), p = view.querySelector(".wpan");
@@ -4008,6 +4041,7 @@ function homeMove(was) {
   });
   if (!some) return;
   document.body.appendChild(old);
+  if (was.sc) was.copy.querySelector(".pkp").scrollLeft = was.sc;
   setTimeout(() => old.remove(), 280);
 }
 function artCells(l, x, y, w, h) {
@@ -4045,11 +4079,11 @@ function artLike(a, b) {
   return best;
 }
 async function artPick(main, list) {
-  const own = await artGrid(main).catch(() => null);
+  const first = artGrid(list[0]).catch(() => null), own = await artGrid(main).catch(() => null);
   if (!own) return list[0];
   let low = 0.93, hit = "";
   for (const p of list) {
-    const v = await artGrid(p).then((g) => artLike(own, g)).catch(() => 2);
+    const g = p === list[0] ? await first : await artGrid(p).catch(() => null), v = g ? artLike(own, g) : 2;
     if (v < 0.6) return p;
     if (v < low) { low = v; hit = p; }
   }
@@ -4060,24 +4094,27 @@ function artKept() {
   return SCENE.map;
 }
 function artPath(f) {
-  const m = f && moreOf(f), id = f && (f.src || f.id), c = m && m.b && artKept().get(String(id));
-  if (!m || !m.b) return "";
-  if (c && c[0] === m.b && Date.now() - c[2] < 2592000000) return c[1] || m.b;
+  if (!f || !f.tmdb_id) return "";
+  const m = moreOf(f), id = f.src || f.id, c = artKept().get(String(id)), ok = !!c && Date.now() - c[2] < 2592000000;
+  if (!m) return ok && (!c[3] || c[3] === moreKey(f)) ? c[1] || c[0] : "";
+  if (!m.b) return "";
+  if (ok && c[0] === m.b) return c[1] || m.b;
   return SCENE.off || SCENE.miss.has(id) ? m.b : null;
 }
 function artFind(f) {
   const id = f.src || f.id, main = moreOf(f).b;
   if (!SCENE.run.has(id)) SCENE.run.set(id, (async () => {
     try {
-      const list = ((await api("film_art", { id })).art || []).filter((p) => p !== main).slice(0, 6), hit = list.length ? await artPick(main, list) : "", map = artKept();
+      const list = ((await (SCENE.pre.get(id) || api("film_art", { id }))).art || []).filter((p) => p !== main).slice(0, 6), hit = list.length ? await artPick(main, list) : "", map = artKept();
       map.delete(String(id));
-      map.set(String(id), [main, hit, Date.now()]);
+      map.set(String(id), [main, hit, Date.now(), moreKey(f)]);
       while (map.size > 80) map.delete(map.keys().next().value);
       LS.set("wk_art", Object.fromEntries(map));
     } catch (e) {
       if (e.message === "unknown_action") SCENE.off = true;
       SCENE.miss.add(id);
     }
+    SCENE.pre.delete(id);
     SCENE.run.delete(id);
   })());
   return SCENE.run.get(id);
@@ -4088,30 +4125,63 @@ function artAhead() {
   SCENE.ahead = setTimeout(async () => {
     const s = S.route === "home" && !document.hidden && S.data && activeSeason(), f = s && weekFilms(s).find((x) => artPath(x) === null);
     if (f) { await artFind(f); artAhead(); }
+    else if (s) artHero();
   }, 900);
+}
+async function artBoot() {
+  await MORE.ready;
+  const box = document.querySelector("#view .wartb"), f = box && S.fm.get(+box.parentNode.dataset.fid);
+  if (f && f.tmdb_id && !moreOf(f) && !artPath(f)) {
+    const id = f.src || f.id, art = api("film_art", { id });
+    art.catch(() => {});
+    SCENE.pre.set(id, art);
+    try { const d = await api("film_info", refOf(f)); if (d.more) moreKeep(d.more); } catch (e) {}
+  }
+  artSync();
+}
+function artUrl(path, size) { return IMG + (size || (innerWidth > 1000 ? "w1280" : "w780")) + path; }
+function artHero() {
+  const cur = currentFilm(), s = activeSeason(), next = !SIM.on && s && weekFilms(s).find((f) => f !== cur && f.week_start && f.week_start >= S.data.today), list = [];
+  [cur, next].forEach((f) => { const p = f && artPath(f); if (p) list.push([f === cur ? 0 : weekSpan(f)[0], artUrl(p)]); });
+  const all = JSON.stringify(list);
+  if (all === SCENE.hero) return;
+  SCENE.hero = all;
+  LS.set("wk_hero", list);
+  if (next && list.length && list[list.length - 1][0] && !(navigator.connection && navigator.connection.saveData)) setTimeout(() => warmImg(list[list.length - 1][1]), 4000);
 }
 function artSync() {
   const box = document.querySelector("#view .wartb");
   if (!box) return;
-  const f = S.fm.get(+box.parentNode.dataset.fid) || null, path = artPath(f), src = path ? IMG + (innerWidth > 1000 ? "w1280" : "w780") + path : "";
+  const f = S.fm.get(+box.parentNode.dataset.fid) || null, path = artPath(f), src = path ? artUrl(path) : "";
   if (path === null) artFind(f).then(artSync);
-  else artAhead();
+  else { artHero(); artAhead(); }
   if (box.dataset.src === src) return;
   box.dataset.src = src;
-  const old = [...box.children], drop = () => old.forEach((n) => { n.classList.remove("in"); setTimeout(() => n.remove(), 700); });
-  if (!src) { drop(); return; }
-  const im = new Image();
-  im.alt = "";
-  im.decoding = "async";
-  im.onload = () => {
-    if (box.dataset.src !== src) return;
-    box.append(im);
-    void im.offsetWidth;
-    im.classList.add("in");
-    drop();
+  SCENE.t0 = SCENE.t0 || performance.now();
+  const old = [...box.children], drop = (l) => l.forEach((n) => { n.classList.remove("in"); setTimeout(() => n.remove(), 420); });
+  if (!src) { drop(old); return; }
+  let low = null, full = false;
+  const show = (url, main) => {
+    const im = new Image();
+    im.alt = "";
+    im.decoding = "async";
+    if (main) im.fetchPriority = "high";
+    im.onload = () => {
+      if (box.dataset.src !== src || (!main && full)) return;
+      if (main) full = true;
+      else low = im;
+      if (performance.now() - SCENE.t0 < 250) im.classList.add("now");
+      box.append(im);
+      void im.offsetWidth;
+      im.classList.add("in");
+      drop(old);
+      if (main && low) setTimeout(() => low.remove(), 380);
+    };
+    im.onerror = () => { if (main && !low && box.dataset.src === src) drop(old); };
+    im.src = url;
   };
-  im.onerror = () => { if (box.dataset.src === src) drop(); };
-  im.src = src;
+  show(src, true);
+  setTimeout(() => { if (!full && box.dataset.src === src) show(artUrl(path, "w300"), false); }, 60);
 }
 function weekCenter(soft) {
   const w = document.querySelector(".wkw"), t = w && w.querySelector(".wcd.on");
@@ -4160,7 +4230,7 @@ function weekFilm(f, cur) {
   const ids = (S.sm.get(f.season_id) || []).slice();
   r.forEach((_, id) => { if (!ids.includes(id)) ids.push(id); });
   const all = ids.map((id) => S.m.get(id)).filter(Boolean), miss = all.filter((m) => !r.has(m.id)), len = f.title.length, no = weekNo(f);
-  let h = '<div class="card wpan" data-fid="' + f.id + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 26 ? ' class="lang"' : "") + "><span>" + esc(f.title) + '</span></h2><div class="mute" data-t="z1">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">' + filmFacts(f) + '</div><div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button>' + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + (f.week_start ? '<span class="mute small" data-t="wk">' + (no ? "Woche " + no + ", " : "") + fmtWeek(f) + "</span>" : "") + "</div></div>";
+  let h = '<div class="card wpan" data-w="f' + f.id + '" data-fid="' + f.id + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 26 ? ' class="lang"' : "") + "><span>" + esc(f.title) + '</span></h2><div class="mute" data-t="z1">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">' + filmFacts(f) + '</div><div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button>' + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + (f.week_start ? '<span class="mute small" data-t="wk">' + (no ? "Woche " + no + ", " : "") + fmtWeek(f) + "</span>" : "") + "</div></div>";
   if (soon) h += '<div class="mute wsoon" data-t="so">' + (f.week_start > S.data.today ? "Bewerten geht ab dem " + fmtDay(f.week_start) : "Läuft ab Mitternacht.") + "</div>";
   else if (!S.viewer) h += '<div class="wr"><h3 data-t="rl">Meine Bewertung</h3>' + ratingWidget(f).replace(/data-score="(\d+)"/g, '$& data-t="b$1"').replace('<div class="mute small">', '<div class="mute small" data-t="rn">') + (canRate(f) ? "" : '<div class="mute small" data-t="rn">' + (open ? "Du bist in dieser Staffel nicht dabei." : "Staffel abgeschlossen.") + "</div>") + "</div>";
   h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (f.hid && !soon ? "Gesehen" : "Bewertungen") + " (" + r.size + " von " + all.length + ")</h3>";
@@ -4189,11 +4259,11 @@ function pickRoom() {
   return wideHome() ? Math.floor((document.getElementById("view").clientWidth - 98) / (4.4 * fs + 12)) : 20;
 }
 function weekOpen(o, season) {
-  const mine = !S.viewer && o.m.id === S.me.id, past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past);
-  let h = '<div class="card wpan" data-fid="0"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>' + (mine ? "Dein Pick" : esc(o.m.name) + " ist dran") + '</span></h2><div class="mute" data-t="z1">Noch kein Film eingetragen</div><div class="mute" data-t="z2">' + dayText(o.week) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "") + '</div><div class="row wpk"><span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(o.m) + '</span><span class="mute small" data-t="wk">' + fmtDay(o.week) + " – " + fmtDay(o.end) + "</span></div></div>";
+  const mine = !S.viewer && o.m.id === S.me.id, past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past), room = pickRoom();
+  let h = '<div class="card wpan" data-w="o' + o.m.id + '" data-fid="0"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>' + (mine ? "Dein Pick" : esc(o.m.name) + " ist dran") + '</span></h2><div class="mute" data-t="z1">Noch kein Film eingetragen</div><div class="mute" data-t="z2">' + dayText(o.week) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "") + '</div><div class="row wpk"><span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(o.m) + '</span><span class="mute small" data-t="wk">' + fmtDay(o.week) + " – " + fmtDay(o.end) + "</span></div></div>";
   if (o.first && (mine || S.admin)) h += '<div class="row wact" data-t="so"><button class="btn" data-act="addfilm" data-season="' + season.id + '">' + (mine ? "Meinen Film eintragen" : "Film eintragen") + "</button>" + (S.admin && (S.sm.get(season.id) || []).length > 1 ? '<button class="btn alt" data-act="swapnext" data-season="' + season.id + '">Pick tauschen …</button>' : "") + (S.admin ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="1" title="Die nächste Woche fällt aus. Der Pick rückt eine Woche nach hinten.">Woche pausieren</button>' + (o.pause ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="-1">Pause aufheben</button>' : "") : "") + "</div>";
   h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (mine ? "Deine bisherigen Picks" : "Bisherige Picks von " + esc(o.m.name)) + '</h3><span class="mute small" data-t="gr">' + (v === null ? "" : "Ø " + fmtNum(v) + (past.length === 1 ? " aus 1 Film" : " aus " + past.length + " Filmen")) + '</span></div><div class="wpv">';
-  return h + (past.length ? '<div class="pkp">' + past.slice(0, pickRoom()).map((f, i) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" data-t="p' + i + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f) + "</button>").join("") + "</div>" : '<span class="mute" data-t="p0">Der erste Pick im Club.</span>') + "</div></div></div>";
+  return h + (past.length ? '<div class="castw pkw">' + castNav(-1, "Zurück", "M15 5l-7 7 7 7") + '<div class="cast pkp">' + past.map((f, i) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '"' + (i < room ? ' data-t="p' + i + '"' : "") + ' title="' + esc(filmTitle(f)) + '">' + cardFace(f) + "</button>").join("") + "</div>" + castNav(1, "Weiter", "M9 5l7 7-7 7") + "</div>" : '<span class="mute" data-t="p0">Der erste Pick im Club.</span>') + "</div></div></div>";
 }
 function cdText(ms) {
   const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
@@ -4206,8 +4276,8 @@ function seasonFacts(season, weeks, cur) {
   if (at >= 0) add("we", "Woche " + (at + 1) + (at < all ? " von " + all : ""), season.closed ? "abgeschlossen" : last ? "bis " + fmtFull(last) : "");
   if (cur && cur.week_start) {
     const e = weekSpan(cur)[1], nx = weeks[at + 1], day = nx && (nx.o ? nx.o.week : nx.f.week_start);
-    if (e > clubNow()) add("cd", '<span data-cd="' + e + '">' + cdText(e - clubNow()) + "</span>", "zum Bewerten");
-    else if (day) add("cd", day <= addDays(S.data.today, 1) ? "Mitternacht" : fmtDay(day), "neuer Film");
+    if (e > clubNow()) add("cd", '<span data-cd="' + e + '">' + cdText(e - clubNow()) + "</span>", "zum Bewerten", film(cur));
+    else if (day) add("cd", day <= addDays(S.data.today, 1) ? "Mitternacht" : fmtDay(day), "neuer Film", nx.f ? film(nx.f) : ' data-act="week" data-n="' + nx.k + '"');
   }
   if (mean !== null) add("av", "Ø " + fmtNum(mean), pm === null ? "" : Math.abs(mean - pm) < 0.05 ? "wie " + esc(prev.name) : fmtNum(Math.abs(mean - pm)) + (mean > pm ? " über " : " unter ") + esc(prev.name));
   else if (pm !== null) add("av", "Ø " + fmtNum(pm), "in " + esc(prev.name));
@@ -4241,7 +4311,7 @@ function deckHtml(s) {
 }
 function archCards(s) {
   const n = (S.fs.get(s.id) || []).length + openSlots(s).length;
-  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f) + (f.poster ? "" : '<span class="kt">' + esc(f.title) + "</span>") + mchip(S.m.get(f.picked_by)) + "</button>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.m.id + '">' + cardBack() + mchip(o.m) + "</div>").join("") + "</div>";
+  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f) + (f.poster ? "" : '<span class="kt">' + esc(f.title) + "</span>") + mchip(S.m.get(f.picked_by)) + "</button>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.m.id + '">' + cardBack("", o.m) + mchip(o.m) + "</div>").join("") + "</div>";
 }
 function archDecks() {
   const all = S.data.seasons.slice().reverse(), top = S.sn.get(+S.f.deck) || activeSeason(), rest = all.filter((s) => s !== top), reg = rest.filter((s) => s.kind !== "special"), sp = rest.filter((s) => s.kind === "special");
@@ -5548,7 +5618,7 @@ function render() {
   if (focusId === "fq") { const el = $("#fq"); if (el) { el.focus(); el.setSelectionRange(caret, caret); } }
   else if (vk && !entering) focusBack(vk, null, view);
   window.scrollTo(0, scroll);
-  if (r === "home") { weekCenter(false); artSync(); homeFeed(); }
+  if (r === "home") { weekCenter(false); homeCast(); artSync(); homeFeed(); }
   applyPresence();
 }
 
@@ -5807,6 +5877,7 @@ function showSetup() {
 }
 
 async function boot() {
+  MORE.ready = MORE.ready || moreLoad();
   const d = await api("data", null, true);
   if (d.setup) { showSetup(); throw Object.assign(new Error("setup"), { handled: true }); }
   if (DEV.on && d.me.role !== "admin") { devLock(); throw Object.assign(new Error("dev"), { handled: true }); }
@@ -5820,7 +5891,7 @@ async function boot() {
   fxSync();
   heartbeat();
   addonSync();
-  MORE.ready = MORE.ready || moreLoad();
+  artBoot();
   setTimeout(moreSync, 1500);
 }
 
@@ -6369,7 +6440,7 @@ const H = {
     const n = t.dataset.n;
     if (t.classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); return; }
     const view = $("#view");
-    view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
+    if (!wideHome()) view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
     S.wk = n;
     refreshMain();
     weekCenter(true);
@@ -6921,7 +6992,7 @@ document.addEventListener("click", (e) => {
   if (S.route === "home") { refreshMain(); weekCenter(true); }
 });
 document.addEventListener("pointerover", (e) => {
-  const t = e.pointerType === "mouse" && e.target.closest ? e.target.closest(".wcd") : null, f = t && t.dataset.n[0] === "f" ? S.fm.get(+t.dataset.n.slice(1)) : null, warm = () => { const p = artPath(f); if (p) warmImg(IMG + "w1280" + p); };
+  const t = e.pointerType === "mouse" && e.target.closest ? e.target.closest(".wcd") : null, f = t && t.dataset.n[0] === "f" ? S.fm.get(+t.dataset.n.slice(1)) : null, warm = () => { const p = artPath(f); if (p) warmImg(artUrl(p)); };
   if (!f || innerWidth <= 1000) return;
   if (artPath(f) === null) artFind(f).then(warm);
   else warm();
