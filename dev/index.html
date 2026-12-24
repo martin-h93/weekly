@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="dev6.1">
+<meta name="build" content="dev6.2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>
 (function(){try{var m=localStorage.getItem("wk_theme_dev");m=m?JSON.parse(m):"light";var d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="dark"?"dark":"light");}catch(e){document.documentElement.dataset.theme="light";}})();
@@ -1070,6 +1070,7 @@ html[data-theme=dark] .wk::after{border-bottom-color:var(--line)}
 html[data-theme]{color-scheme:dark}
 html[data-theme=light] :is(input,select,textarea,.card,.tablewrap,.sheetbox:not(.fbox)){color-scheme:light}
 .fdj input[type=date]{width:166px}
+:is(.me,.gear)[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3694,6 +3695,12 @@ function feedGroup(g) {
   const f = g.f, s = S.sn.get(f.season_id), n = weekNo(f), open = !f.hid && f.avg !== null && g.l.some((x) => x[0].k === "reveal"), rk = feedRank(f);
   return '<div class="fgr" data-n="g' + f.id + '"><button type="button" class="kb" data-act="film" data-film="' + f.id + '" aria-label="' + esc(f.title) + ' öffnen">' + posterBox(f) + '</button><div class="card fgp"><div class="fgt">' + feedLink("film", f) + '<span class="mute small">' + (n ? "Woche " + n + " in " : "") + (s ? feedLink("season", s) : "") + (f.week_start && f.week_start > S.data.today ? ", ab " + fmtDay(f.week_start) : "") + "</span></div>" + (open ? '<div class="fgs"><span class="big" style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + '</span><span class="mute">' + (f.n === 1 ? "1 Bewertung" : f.n + " Bewertungen") + (rk ? ", " + rk : "") + "</span></div>" : "") + '<div class="fgl">' + g.l.filter((x) => x[0].k === "rate" && !x[0].n).concat(g.l.filter((x) => x[0].k !== "rate" || x[0].n)).map((x) => feedLine(x[0], x[1])).join("") + "</div></div></div>";
 }
+function devLock() {
+  closeAll();
+  document.querySelectorAll(".devp").forEach((n) => n.remove());
+  $("#srch").hidden = $("#gear").hidden = $("#me").hidden = true;
+  $("#view").innerHTML = '<div class="card" style="max-width:420px;margin:70px auto 0;padding:28px 24px"><h1 style="margin-bottom:6px">Nur für Admins</h1><div class="mute" style="margin-bottom:18px">Diese Testversion ist gesperrt.</div><a class="btn" href="/" style="width:100%;justify-content:center;text-decoration:none">Zur echten Seite</a></div>';
+}
 function devPill() {
   if (!DEV.on) return;
   const el = document.createElement("div");
@@ -5229,6 +5236,7 @@ function showSetup() {
 async function boot() {
   const d = await api("data", null, true);
   if (d.setup) { showSetup(); throw Object.assign(new Error("setup"), { handled: true }); }
+  if (DEV.on && d.me.role !== "admin") { devLock(); throw Object.assign(new Error("dev"), { handled: true }); }
   takeData(d);
   closeAll();
   feedReset();
