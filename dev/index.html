@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="dev6.3">
+<meta name="build" content="dev6.4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>
 (function(){try{var m=localStorage.getItem("wk_theme_dev3");m=m?JSON.parse(m):"dark";var d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}var n=new Date().getMonth(),s="";try{s=JSON.parse(localStorage.getItem("wk_season_dev3")||'""');}catch(e){}document.documentElement.dataset.season=s||(n===11||n<2?"winter":n<5?"spring":n<8?"summer":"autumn");})();
@@ -760,13 +760,15 @@ html[data-retro]{--pl:var(--line);--pt:var(--text);--pm:var(--mute);--gt:var(--t
 body{--text:var(--gt);--mute:var(--gm);--line:var(--gl)}
 :where(.card,.item,.kpi,.tablewrap,.fdg,.mrow,.sheetbox,.opt,.me,.gear,.vsw,.btn.alt,.seg,.fchip,select,input,textarea,.toast,.undo,.ctip,.pvc,#ptr,.chip,.xb,.fplot,.note,.med,#online,.close,.paper){--text:var(--pt);--mute:var(--pm);--line:var(--pl)}
 .card,.item,.kpi,.tablewrap,.fdg,.mrow,.sheetbox,.opt,.me,.btn.alt,.toast,.undo,.ctip,.pvc,.chip,.xb,.fplot,.note,.med,.paper,select,input,textarea{color:var(--text)}
-.bar,main,footer.foot{max-width:1392px}
+:root{--w:clamp(1344px,73.5vw,1900px)}
+html{font-size:clamp(100%,calc(80% + .2vw),112.5%)}
+.bar,main,footer.foot{max-width:calc(var(--w) + 48px)}
 .bar{padding:12px 24px}
 main{padding:22px 24px}
 footer.foot{padding:0 24px 24px}
 body{padding-right:0}
-#view[data-r=profile]{max-width:1040px}
-#view[data-r=admin]{max-width:1148px}
+#view[data-r=profile]{max-width:65rem}
+#view[data-r=admin]{max-width:72rem}
 #view[data-r=seasons] .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts .opt{margin:0;background:var(--panel)}
@@ -780,18 +782,18 @@ html[data-theme] .brand .reel>circle:first-child{fill:var(--reel);stroke:var(--g
 .mchip{background:var(--c);color:var(--ct)}
 .mebox{gap:8px}
 .me,.gear,.vsw{border-color:var(--line)}
-.me,.vsw,.mebox #online{box-sizing:border-box;height:36px;font-size:.85rem;font-weight:600}
+.me,.vsw,.mebox #online{box-sizing:border-box;height:2.25rem;font-size:.85rem;font-weight:600}
 .me{padding:0 14px 0 6px;text-decoration:none}
-.me .mav{width:24px;height:24px;margin:0}
+.me .mav{width:1.5rem;height:1.5rem;margin:0}
 .vsw{padding:0 14px}
-.gear{width:36px;height:36px}
+.gear{width:2.25rem;height:2.25rem}
 .vsw.adm{color:var(--text);background:var(--panel2);border-color:var(--line)}
 html[data-theme] :is(.me,.gear,.vsw):hover{border-color:var(--gold);background:var(--panel2)}
 .mebox #online{position:static;flex-direction:row;max-height:none;padding:0 5px 0 13px;gap:5px}
 html[data-theme] #online{background:var(--panel);border:1px solid var(--line);box-shadow:none}
 #online .olt{font-size:.85rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute);white-space:nowrap}
 .mebox #online .olt{padding-right:4px}
-.mebox #online .ol{width:26px;height:26px;font-size:.72rem}
+.mebox #online .ol{width:1.63rem;height:1.63rem;font-size:.72rem}
 .mebox #online .ol:not(.on):not(.idle),.mebox #online .ol:nth-child(n+7){display:none}
 html[data-theme] #online .ol:is(.on,.idle)::after{box-shadow:0 0 0 2px var(--panel)}
 h3,.kl,.ststable th,.rldh,.srbox h3{font-size:.94rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text)}
@@ -840,54 +842,126 @@ html[data-theme] .cnav{background:var(--panel);border-color:var(--line);box-shad
 @media(min-width:800px){.overlay{background:color-mix(in srgb,var(--bg) 66%,transparent)}body.ov>:is(#view,.top,#online,.foot,#fx,.devp){filter:blur(6px)}.sheetbox{border:1px solid var(--line)}}
 .avatar{box-shadow:none}
 .chip.mine{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
-.wk,.kc,.dk{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--text);text-align:center}
+.wcd,.kc,.dk{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--text);text-align:center}
 .kb{position:relative;display:block;width:100%;padding:5px;border-radius:9px;background:var(--card);transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .kb .poster{border-radius:5px;padding:0}
 .kb>.avg{position:absolute;top:10px;right:10px;font-size:.92rem;min-width:33px;padding:3px 5px;border-radius:7px}
 .kb.back{padding:5px}
 .kb.back>span{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:5px;background:var(--back);color:#f7f2e6;font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
 .kb.back svg{width:58%;height:auto}
-:is(.wk,.kc,.dk):hover .kb{transform:translateY(-4px)}
+:is(.wcd,.kc,.dk):hover .kb{transform:translateY(-4px)}
 .wkh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .wkh h1{margin:0}
-.wks{display:grid;gap:12px;align-items:end;max-width:calc(var(--n)*124px)}
-.wk{position:relative;padding-bottom:26px}
-.wk .wd{padding-bottom:8px;font-size:.82rem;line-height:1.3;color:var(--mute);white-space:nowrap}
-.wk.now .wd{color:var(--gold);font-weight:700}
-:is(.wk,.kc) .mchip{margin-top:9px;font-size:.75rem;max-width:calc(100% + 10px)}
-.wks{position:relative;z-index:1}
-.wk::after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;margin-left:-10px;background:linear-gradient(135deg,var(--panel) 52%,transparent 52%);border:1px solid var(--line);border-width:1px 0 0 1px;border-radius:4px 0 0;opacity:0;transform:translateY(9px) rotate(45deg);transition:transform .2s ease,opacity .12s ease;pointer-events:none}
-.wk.on::after{opacity:1;transform:rotate(45deg)}
-.wpan{padding:0}
-.wp1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 44px;align-items:end;padding:26px 30px}
-.wp1 h2{margin:-4px 0 8px;font-size:clamp(1.8rem,3.3vw,2.9rem);font-weight:800;letter-spacing:-.035em;word-spacing:.06em;line-height:1.05;overflow-wrap:anywhere}
-.wp1 h2.lang{font-size:clamp(1.5rem,2.4vw,2.05rem);letter-spacing:-.03em}
-.wp1 .row{gap:8px 12px;margin-top:16px}
+.shl{display:inline-flex;align-items:center;gap:2px;flex:none;color:var(--gt);text-decoration:none}
+.shl h1{margin:0;font-size:1.75rem;letter-spacing:-.02em;white-space:nowrap}
+.shl svg{width:1.5rem;height:1.5rem;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.shl:hover h1{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.shl:hover svg{transform:translateX(4px)}
+.hsea{position:relative;display:flex;align-items:center;gap:0 28px;padding-bottom:16px;margin-bottom:18px}
+.hfac{flex:1;display:flex;align-items:stretch;min-width:0}
+.hf{flex:1 1 auto;min-width:0;padding:0 14px 0 18px;border-left:1px solid var(--gl);text-align:left;color:var(--gt);line-height:1.35}
+.hf b{display:flex;gap:7px;font-size:1.06rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hf b>span:first-child:not([data-cd]){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hf>span{display:block;font-size:.84rem;color:var(--gm);white-space:nowrap}
+button.hf{cursor:pointer}
+button.hf:hover b{color:var(--gold)}
+.hf-hi,.hf-lo{flex-shrink:1.4;max-width:17rem}
+.hprog{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gl)}
+.hprog::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:calc(var(--p)*100%);border-radius:2px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wks{--g:clamp(12px,.62vw,16px);position:relative;z-index:1;display:grid;gap:var(--g);align-items:end}
+.wcd{position:relative;padding-bottom:26px}
+.wcd .wd{padding-bottom:8px;font-size:.82rem;line-height:1.3;color:var(--mute);white-space:nowrap}
+.wcd.now .wd{color:var(--gold);font-weight:700}
+:is(.wcd,.kc) .mchip{margin-top:9px;font-size:.75rem;max-width:calc(100% + 10px)}
+.warr{position:absolute;left:calc(var(--i)*var(--g) + (var(--i) + .9)*(100% - (var(--n) - 1)*var(--g))/(var(--n) + .8));bottom:-11px;width:20px;height:20px;margin-left:-10px;border:1px solid var(--pl);border-width:1px 0 0 1px;border-radius:4px 0 0;background:linear-gradient(135deg,var(--panel) 52%,transparent 52%);transform:rotate(45deg);transition:left .42s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+.wpan{position:relative;isolation:isolate;overflow:hidden;padding:0;border-radius:16px}
+.wartb{position:absolute;right:0;top:0;width:66%;height:100%;z-index:-1;pointer-events:none}
+.wartb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .6s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.wartb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--panel) 92%)}
+.wartb img.in{opacity:.34}
+html[data-theme=light] .wartb img.in{opacity:.26}
+.wp1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 44px;align-items:end;padding:24px 30px 26px}
+.wpl h2{display:flex;align-items:flex-end;height:3.5rem;margin:0 0 .6rem;font-size:3rem;font-weight:800;letter-spacing:-.035em;word-spacing:.06em;line-height:1.04}
+.wpl h2 span{min-width:0;overflow-wrap:anywhere}
+.wpl h2.lang{font-size:2.1rem;letter-spacing:-.03em}
+.wpl h2.xl{font-size:1.6rem;letter-spacing:-.02em}
+.wpl>.mute{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wpk{gap:8px 16px;margin-top:16px;min-height:2.4rem}
+.wpb{display:inline-flex;align-items:center;gap:10px}
 .wr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:baseline}
 .wr h3{margin:0}
 .wr .mute{grid-column:2;grid-row:1;justify-self:end;text-align:right}
 .wr .rate10{grid-column:1/-1;grid-row:2;max-width:none;gap:6px;margin:12px 0 0}
-.wr .rate10 button{aspect-ratio:auto;height:60px;font-size:1.3rem}
-.wp2{padding:20px 30px 26px;border-top:1px solid var(--line)}
-.wph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;min-height:36px;margin-bottom:14px}
+.wr .rate10 button{aspect-ratio:auto;height:3.75rem;font-size:1.3rem}
+.wp2{position:relative;padding:18px 30px 22px;border-top:1px solid var(--line)}
+.wph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;min-height:2.6rem;margin-bottom:10px}
 .wph h3{margin:0}
-.wph .row{gap:6px}
-.wpv{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
-.wpv .votes{flex:1 1 620px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:0}
+.wph .wpe{gap:8px 14px}
+.wph .wpe .big{font-size:1.5rem}
+.wpv{display:flex;align-items:center;gap:18px 40px;min-height:6.4rem}
+.wpv .votes{flex:1 1 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:0}
 .wpv .pw{display:flex;flex-direction:column;align-items:center;min-width:0}
-.wpv .vote{width:46px;height:46px;font-size:1.12rem}
+.wpv .vote{width:2.9rem;height:2.9rem;font-size:1.12rem}
 .wpv .pw>.mute{font-size:.78rem;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wpe{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.wpe .big{font-size:2.35rem;line-height:1}
-.wp2>.extr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.wp2>.extr:empty{display:none}
-.wp2>.extr .sk{width:104px!important;height:35px!important;border-radius:10px}
-#view[data-r=home]{overflow-anchor:none}
-.wp2>.extr h3{margin:0;font-size:.88rem}
-.wp2>.extr>.mute{display:none}
-.wp2>.extr .xb{flex-direction:row;align-items:baseline;gap:8px;min-width:0;padding:6px 12px}
-.wp2>.extr .xb b{font-size:.98rem}
-.wp2>.extr .xb small{order:-1;margin:0;font-size:.84rem}
+.wpe .big{font-size:2.6rem;line-height:1}
+.wph .extr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.wph .extr:empty{display:none}
+.wph .extr>*{animation:fadein .3s ease backwards}
+.wph .extr .sk{width:104px!important;height:2.2rem!important;border-radius:10px}
+.wph .extr h3{font-size:.88rem;font-weight:400;color:var(--mute)}
+.wph .extr>.mute{display:none}
+.wph .extr .xb{flex-direction:row;align-items:baseline;gap:8px;min-width:0;padding:6px 12px}
+.wph .extr .xb b{font-size:.98rem}
+.wph .extr .xb small{order:-1;margin:0;font-size:.84rem}
+.wpv .votes.wrun{position:relative;display:block;height:6.4rem}
+.wax{position:absolute;inset:0;pointer-events:none}
+.wax::before{content:"";position:absolute;left:0;right:0;top:3.13rem;height:1px;background:var(--line)}
+.wnow{position:absolute;left:0;top:calc(3.13rem - 1px);height:3px;border-radius:2px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wday{position:absolute;top:0;height:3.13rem;padding-left:8px;border-left:1px solid var(--line);font-size:.8rem;line-height:1.1;color:var(--mute);overflow:hidden;white-space:nowrap}
+.wday.now{color:var(--gold);font-weight:700}
+html[data-theme=light] .wday.now{color:var(--text)}
+.wrun .pw{position:absolute;top:1.7rem;width:3.75rem;margin-left:-1.875rem}
+.wrun .vote.none{border-style:dashed;background:var(--panel)}
+.wmis{position:absolute;top:2.65rem;padding:0 10px;background:var(--panel);font-size:.84rem;line-height:1.1;color:var(--mute);white-space:nowrap}
+.wsoon{font-size:1.06rem}
+.wact{align-self:end}
+.pkp{display:flex;gap:12px;min-width:0;overflow:hidden}
+.pkp .kc{width:4.4rem;flex:none}
+.pkp .kb{padding:3px;border-radius:7px}
+.pkp .kb .poster{border-radius:4px}
+.pkp .kb>.avg{top:6px;right:6px;min-width:0;padding:2px 4px;font-size:.74rem;border-radius:5px}
+.pkp .kb>.cr{left:6px;top:6px;width:18px;height:18px;font-size:.7rem}
+#view[data-r=home] .pw:not(.flip) .vote,#view[data-r=home] .rate10 button.sel{animation:none}
+.wgh *{animation:none!important}
+.wgh{position:absolute;z-index:3;pointer-events:none}
+.wgh .wpan{height:100%;margin:0;background:none!important;border-color:transparent!important;box-shadow:none}
+.wgh *{visibility:hidden}
+.wgh .go,.wgh .go *{visibility:visible}
+.hlow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 64px;margin-top:34px}
+.hlh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--gl)}
+.hlh h2{margin:0;font-size:1.2rem}
+.hlh a{color:var(--gm);font-size:.88rem;text-underline-offset:3px}
+.hlh a:hover{color:var(--gold)}
+.hra{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:3.1rem;padding:6px 0;border-bottom:1px solid var(--gl)}
+.hra .sk{grid-column:1/-1;height:1.1rem;border-radius:6px}
+.hrf{position:relative;display:block;width:2.3rem}
+.hrf .fda{position:relative;z-index:1;width:1.9rem;height:1.9rem}
+.hrf .fda:not([style]){background:none;box-shadow:inset 0 0 0 1px var(--gl);color:var(--gm)}
+.hrf .fda svg{width:1.05rem;height:1.05rem}
+.hrf i{position:absolute;left:.4rem;top:.2rem;width:1.5rem;height:1.5rem;border-radius:50%}
+.hrt{min-width:0;line-height:1.35}
+.hra .fdw{grid-column:3;grid-row:1;font-size:.84rem;color:var(--gm);white-space:nowrap}
+.hrr{display:grid;grid-template-columns:1.5rem minmax(0,1fr) minmax(0,1fr) 2.6rem;align-items:center;gap:12px;width:100%;min-height:3.1rem;padding:6px 0;border-bottom:1px solid var(--gl);color:var(--gt);text-align:left;cursor:pointer}
+.hrn{color:var(--gm);font-variant-numeric:tabular-nums}
+.hrl{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrb{position:relative;height:10px;border-radius:999px;background:rgba(247,242,230,.1)}
+.hrb i{display:block;height:100%;border-radius:999px}
+.hrb em,.hrm{position:absolute;top:-4px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:var(--gt);box-shadow:0 0 0 2px var(--bg)}
+.hrm{position:static;display:inline-block;height:13px;margin:0 7px 0 0;vertical-align:-2px}
+.hrr b{text-align:right;font-variant-numeric:tabular-nums}
+.hrr:hover .hrl{color:var(--gold)}
+@keyframes fadein{from{opacity:0}}
 .kgrid{display:grid;grid-template-columns:repeat(var(--k,12),minmax(0,1fr));gap:16px 12px}
 .dkh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:26px 0 14px}
 .dkh h2{margin:0;font-size:1.25rem}
@@ -929,9 +1003,24 @@ html[data-theme] .fgl .fdr:hover{background:var(--panel2)}
 html[data-theme] .xb.good b{color:var(--good)}
 html[data-theme] .xb.mid b{color:var(--mid)}
 html[data-theme] .xb.bad b{color:var(--bad)}
-.devp{position:fixed;left:14px;bottom:14px;z-index:46;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.82rem;font-weight:700;line-height:1.3}
+.devp{position:fixed;left:50%;bottom:14px;z-index:46;transform:translateX(-50%);display:flex;align-items:center;gap:6px 18px;max-width:calc(100vw - 28px);padding:7px 8px 7px 9px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.84rem;font-weight:700;line-height:1.3}
 .devp a{color:inherit;text-underline-offset:3px}
-.devp button{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(27,20,8,.14);font-size:.9rem;line-height:1}
+.devp button{cursor:pointer;color:inherit}
+.devt{display:flex;align-items:center;gap:6px 12px;white-space:nowrap}
+.devx,.simp{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(27,20,8,.14);font-size:.9rem;line-height:1}
+.simp{width:34px;height:34px;background:var(--ink);color:var(--gold)}
+html[data-theme] .devp .simp{color:var(--gold)}
+.simp svg{width:20px;height:20px;fill:currentColor}
+.simb{display:flex;align-items:center;gap:10px;min-width:0}
+.simb input[type=range]{width:clamp(110px,13vw,240px);height:22px;margin:0;appearance:none;background:none;cursor:pointer}
+.simb input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(27,20,8,.4)}
+.simb input::-moz-range-track{height:4px;border-radius:2px;background:rgba(27,20,8,.4)}
+.simb input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--ink)}
+.simb input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.simb input:disabled{opacity:.4;cursor:default}
+.simt{min-width:17.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.simr{padding:5px 11px;border-radius:999px;border:1px solid rgba(27,20,8,.4);white-space:nowrap}
+.devt{padding-left:18px;border-left:1px solid rgba(27,20,8,.3)}
 html[data-theme] .bar2 .track{box-shadow:none}
 html[data-theme=dark] [data-act=distfilter] .fill{filter:brightness(1.45)}
 @media(max-width:1180px){.kgrid{grid-template-columns:repeat(8,minmax(0,1fr))}.crow{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -939,14 +1028,33 @@ html:not(.pagelock){scrollbar-gutter:stable}
 @media(min-width:800px){html[data-theme]{background:var(--kante,var(--bg));scrollbar-color:color-mix(in srgb,var(--gm) 50%,var(--bg)) var(--kante,var(--bg))}}
 html.pagelock body{padding-right:var(--sw)}
 @media(max-width:1000px){
-.wks{max-width:none}
 .wkw{position:relative;z-index:1;overflow:auto hidden;margin:0 -24px -12px;padding:0 24px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .wkw::-webkit-scrollbar{display:none}
 .wks{display:flex;width:max-content;gap:10px}
-.wk{width:92px;flex:none}
-.wk.on{width:142px}
+.wcd{width:92px;flex:none}
+.wcd.on{width:142px}
+.warr{left:calc(var(--i)*102px + 71px);bottom:-11px}
 .wp1{grid-template-columns:minmax(0,1fr);gap:20px}
+.wpl h2,.wpl h2.lang,.wpl h2.xl{height:auto}
+.wpl>.mute{white-space:normal}
+.wpv{flex-wrap:wrap;min-height:0}
+.wartb{width:100%;height:220px}
+.wartb img{-webkit-mask-image:none;mask-image:none}
+.wartb img.in{opacity:.22}
+.wrun{position:relative;height:2.9rem;margin-bottom:14px}
+.wax::before{top:1.7rem}
+.wnow{top:calc(1.7rem - 1px)}
+.wday{height:1.7rem;padding-left:5px}
+.wax b{position:absolute;top:calc(1.7rem - 5px);width:11px;height:11px;margin-left:-5.5px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+.hlow{grid-template-columns:minmax(0,1fr);gap:30px}
 }
+@media(min-width:1001px) and (max-width:1330px){.hf-mi,.hf-st{display:none}}
+@media(max-width:1000px){.hf-mi,.hf-lo,.hf-st{display:none}.hf{flex:0 0 auto}.hf-hi{flex:0 1 auto}}
+@media(max-width:940px){.devp{bottom:70px}}
+@media(min-width:761px){body:has(.devp) :is(.toast,.undo){bottom:78px}body.hasundo:has(.devp) .toast{bottom:140px}body:has(.devp) footer.foot{padding-bottom:80px}}
+@media(min-width:761px) and (max-width:940px){body:has(.devp) :is(.toast,.undo){bottom:134px}body.hasundo:has(.devp) .toast{bottom:196px}body:has(.devp) footer.foot{padding-bottom:64px}}
+@media(max-width:1500px){.simt{min-width:14.5rem}.devt span .lg{display:none}}
+@media(max-width:1100px){.devt span{display:none}}
 @media(max-width:940px){.mebox #online .olt{padding-right:2px}.mebox #online .ol:nth-child(n+5){display:none}}
 @media(max-width:760px){
 main{padding:12px 14px}
@@ -962,7 +1070,20 @@ footer.foot{padding:0 14px 24px}
 .crow::-webkit-scrollbar{display:none}
 .crow .kc{width:104px;flex:none}
 .wp1{padding:18px 16px 18px}
-.wp1 h2{font-size:1.75rem}
+.wpl h2{font-size:1.75rem}
+.wpl h2.lang{font-size:1.5rem}
+.wpl h2.xl{font-size:1.25rem}
+.hsea{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding-bottom:11px;margin-bottom:12px}
+.shl h1{font-size:1.36rem}
+.shl svg{width:1.2rem;height:1.2rem}
+.hfac{justify-content:flex-end;overflow:visible}
+.hf{flex:0 1 auto;padding:0 0 0 12px;border:0}
+.hf b{font-size:.92rem}
+.hf>span{font-size:.76rem}
+.hf-we,.hf-cd,.hf-av{display:block}
+.hf:not(.hf-we):not(.hf-cd){display:none}
+.hra{gap:4px 11px;min-height:2.9rem;font-size:.95rem}
+.hrr{grid-template-columns:1.3rem minmax(0,1.5fr) minmax(0,1fr) 2.2rem;gap:9px;min-height:2.75rem;font-size:.95rem}
 .wr .rate10{grid-template-columns:repeat(5,minmax(0,1fr))}
 .wr .rate10 button{height:46px;font-size:1.1rem}
 .wr{grid-template-columns:minmax(0,1fr)}
@@ -970,14 +1091,29 @@ footer.foot{padding:0 14px 24px}
 .wp2{padding:14px 16px 18px}
 .wpv .votes{flex:1 1 100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 4px}
 .wpv .vote{width:36px;height:36px;font-size:.95rem}
-.wpe{width:100%}
+.wp2{display:flex;flex-direction:column}
+.wph{display:contents}
+.wph h3{margin-bottom:12px}
+.wph .wpe{order:3;margin-top:16px}
+.wph .extr{order:4;margin-top:16px}
+.wph>.mute{margin:-6px 0 12px}
+.wpv .wpe,.wph .wpe{width:100%}
 .wpe .btn{flex:1 1 100%;justify-content:center;padding:11px 16px}
+.wph .wpe .btn{flex:1 1 40%;padding:10px 12px;font-size:.9rem}
+.pkp{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.wph .extr{gap:8px}
+.wph .extr h3{width:100%}
 .fgr{grid-template-columns:84px minmax(0,1fr);gap:12px}
 .fgp{min-height:126px;padding:12px 13px 8px}
 .fgt>b{font-size:1.12rem}
 .fgl{grid-template-columns:minmax(0,1fr)}
 .fgs .big{font-size:2.5rem}
-.devp{position:static;width:fit-content;margin:0 auto 16px}
+.devp{position:static;transform:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:none;margin:0 14px 16px;padding:12px;border-radius:16px}
+.simb{flex-wrap:wrap;justify-content:center;width:100%}
+.simb input[type=range]{flex:1 1 60%}
+.simt{min-width:0;width:100%;text-align:center}
+.devt{padding:0;border:0}
+.devt>span{display:inline}
 }
 @media(max-width:640px){.mebox{gap:5px}.me,.vsw{height:32px;font-size:.8rem}.me{padding:0 10px 0 5px;gap:6px}html[data-theme] .mebox .vsw{padding:0 9px;font-size:.8rem}.mebox .gear{width:32px;height:32px}html[data-theme] #online{background:none;border:0;padding:3px 6px 3px 0;margin-top:4px}#online .olt{color:var(--gm)}}
 @media(max-width:385px){.bar{padding:10px 12px}.mebox{gap:4px}.me{padding:0 8px 0 4px;gap:5px}.me .mav{width:22px;height:22px}html[data-theme] .mebox .vsw{padding:0 7px}.brand{gap:6px}.brand .wm{font-size:1.24rem}}
@@ -986,21 +1122,16 @@ footer.foot{padding:0 14px 24px}
 @media(prefers-reduced-motion:reduce){.kb{transition:none}.dkopen .kc{animation:none}}
 
 .pw .sec .c{opacity:1}
-.wact{align-self:end}
-.wsoon{align-self:end;font-size:1.06rem}
-.kz{display:none}
+.wsoon{align-self:end}
 @media(max-width:760px){
 .wkh{flex-wrap:nowrap;gap:8px}
 .wkh h1{font-size:1.36rem;white-space:nowrap}
-.wkh .mute{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.86rem;white-space:nowrap}
-.wkh .btn{flex:none}
+.wkh .mute{font-size:.86rem;white-space:nowrap}
 .wact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .wp1 .wact{margin-top:0}
 .wact .btn{justify-content:center;padding:10px 8px}
 .wact .btn:first-child{grid-column:1/-1}
-.wkh .btn{padding:6px 10px}
-.lg:is(.wkh *,.devp *){display:none}
-.wkh .kz{display:inline}
+.devp .lg{display:none}
 }
 table.sheet td.sc{height:auto;margin:0;border-radius:0;background:none}
 .kb>.cr{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.9rem;line-height:1}
@@ -1016,7 +1147,7 @@ table.sheet td.sc{height:auto;margin:0;border-radius:0;background:none}
 @media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1001px){.nv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 
-@media(min-width:1001px) and (max-width:1290px){.wk .mchip{font-size:.7rem;padding:2px 7px}.wk .mchip .mav{display:none}}
+@media(min-width:1001px) and (max-width:1290px){.wcd .mchip{font-size:.7rem;padding:2px 7px}.wcd .mchip .mav{display:none}}
 @media(max-width:1230px){.mebox #online .ol:nth-child(n+5){display:none}}
 @media(min-width:941px) and (max-width:1090px){.mebox #online .ol{display:none!important}.mebox #online{padding:4px 12px}.mebox #online .olt{padding:0}}
 
@@ -1086,6 +1217,11 @@ const DEV = {
   rates: new Map(),
   shown: new Map()
 };
+const SIM = { on: false, step: -1, plan: null, now: 0, base: null, seen: null, timer: 0 };
+const SIM_AT = [[0, 22, 5], [1, 20, 48], [1, 23, 10], [2, 21, 17], [3, 23, 46], [4, 17, 20], [4, 22, 58], [5, 14, 5], [5, 20, 40], [5, 22, 55], [6, 18, 10], [6, 20, 31]];
+const SIM_LEN = 189 * 3600000;
+const RATED = new Map();
+const HF = { raw: null, ev: null, t: 0, busy: false, err: false };
 const RING = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/>' + Array.from({ length: 12 }, (_, i) => '<circle cx="' + (32 + 19 * Math.sin(i * Math.PI / 6)).toFixed(1) + '" cy="' + (32 - 19 * Math.cos(i * Math.PI / 6)).toFixed(1) + '" r="4.4" fill="currentColor"/>').join("") + '<path d="M29.5 27.5V36.5L37 32Z" fill="currentColor"/></svg>';
 const TONES = new Map();
 const HEAT = { fill: [[140, 84, 50], [124, 111, 62], [29, 90, 70]], text: [[226, 146, 100], [217, 194, 106], [120, 202, 158]] };
@@ -1386,7 +1522,7 @@ function berlinInstant(iso, hour) {
 }
 function nextDeadline(hour) {
   if (!S.data) return null;
-  const now = Date.now();
+  const now = clubNow();
   let best = null;
   const near = addDays(S.data.today, -21), far = addDays(S.data.today, 1);
   S.data.films.forEach((f) => {
@@ -2156,7 +2292,7 @@ function titleParts() {
   if (!dl) return null;
   const mine = myScore(dl.f) !== undefined;
   const phase = Math.floor(Date.now() / 8000) % 2;
-  return { prefix: mine ? "✅ " : "⏳ ", phase, body: phase === 0 ? dl.f.title + (dl.f.year ? " (" + dl.f.year + ")" : "") : fmtCountdown(dl.end - Date.now()) };
+  return { prefix: mine ? "✅ " : "⏳ ", phase, body: phase === 0 ? dl.f.title + (dl.f.year ? " (" + dl.f.year + ")" : "") : fmtCountdown(dl.end - clubNow()) };
 }
 function tickTitle() {
   const t = titleParts();
@@ -2689,11 +2825,12 @@ async function heartbeat() {
   let stale = false;
   try {
     const r = await api("presence", { idle });
-    S.seen = r.seen || {};
+    SIM.seen = r.seen || {};
+    S.seen = simSeen(SIM.seen);
     S.since = r.since || {};
     S.skew = Date.now() - Date.parse(r.now);
     applyPresence();
-    stale = (r.v !== undefined && S.ver !== undefined && r.v !== S.ver) || (!!r.today && !!S.data && r.today !== S.data.today);
+    stale = (r.v !== undefined && S.ver !== undefined && r.v !== S.ver) || (!!r.today && !!S.data && r.today !== (S.data.today0 || S.data.today));
   } catch (e) { if (e.login) return stopSession(); }
   if (hidden) return;
   beats++;
@@ -2887,6 +3024,7 @@ const UNDO_MS = 10000;
 function cloneData(d) { return typeof structuredClone === "function" ? structuredClone(d) : JSON.parse(JSON.stringify(d)); }
 function takeData(d) {
   S.raw = rawData(d);
+  if (DEV.on) SIM.base = cloneData(d);
   devApply(d);
   if (UNDO.list.length) { UNDO.snap = cloneData(d); UNDO.list.forEach((u) => u.apply(d)); }
   S.data = d;
@@ -3000,6 +3138,7 @@ async function setRating(fid, mid, score) {
   UNDO.list.filter((u) => u.key === "r:" + fid + ":" + mid && !u.sent).forEach(undoDrop);
   const map = S.r.get(fid) || new Map();
   S.r.set(fid, map);
+  rateStamp(map, fid, mid, score);
   if (score === null) map.delete(mid); else map.set(mid, score);
   const fs0 = S.fm.get(fid), sn0 = fs0 && S.sn.get(fs0.season_id), late = !S.admin && !!sn0 && !!sn0.closed;
   const prevRow = rateIn(S.data, fid, mid, score, late);
@@ -3095,8 +3234,10 @@ function refreshMain() {
   if (h !== S.viewHtml) {
     if (r === "member" || r === "profile") return render();
     const fk = view.contains(document.activeElement) ? focusKey(document.activeElement) : null;
+    const was = r === "home" ? homeSnap() : null;
     wirePosters(patchHtml(view, S.viewHtml, h));
     S.viewHtml = h;
+    if (r === "home") { homeMove(was); artSync(); }
     if (fk && !view.contains(document.activeElement)) focusBack(fk, null, view);
     ariaSync();
   }
@@ -3122,7 +3263,7 @@ const INFOQ = new Map();
 const NOMORE = new Set();
 const NEUF = new Map();
 function filmOf(id) { return (S.fm && S.fm.get(id)) || NEUF.get(id) || null; }
-function refOf(f) { return f.id < 0 ? { tmdb_id: f.tmdb_id, media_type: f.media_type } : { id: f.id }; }
+function refOf(f) { return f.id < 0 ? { tmdb_id: f.tmdb_id, media_type: f.media_type } : { id: f.src || f.id }; }
 function infoKey(f) { return [f.tmdb_id, f.media_type, f.title, f.hid].join("|"); }
 function infoNow(f) { const c = S.info.get(f.id); return c && c.k === infoKey(f) ? c : null; }
 function filmInfo(f) {
@@ -3139,7 +3280,7 @@ function filmInfo(f) {
 }
 const MORE = { map: new Map(), at: "", id: 0, t: 0, busy: false, ready: null, save: 0 };
 function moreKey(f) { return (f.media_type === "tv" ? "tv" : "movie") + f.tmdb_id; }
-function moreOf(f) { const m = f && MORE.map.get(f.id); return m && m.k === moreKey(f) ? m : null; }
+function moreOf(f) { const m = f && MORE.map.get(f.src || f.id); return m && m.k === moreKey(f) ? m : null; }
 function moreKeep(m) {
   if (JSON.stringify(MORE.map.get(m.i)) === JSON.stringify(m)) return;
   MORE.map.set(m.i, m);
@@ -3187,6 +3328,7 @@ async function moreSync() {
     if (n) moreSave();
     const c = currentFilm();
     if (c) warmFilm(c.id);
+    artSync();
   } catch (e) {} finally { MORE.busy = false; MORE.t = Date.now(); }
 }
 const WARM = new Set();
@@ -3538,20 +3680,21 @@ function filmItem(f, extra) {
 
 function viewHome() {
   const season = activeSeason(), cur = currentFilm();
+  HF.ev = HF.raw && feedMine(simFeed(HF.raw));
   const weeks = season ? weekFilms(season).filter((f) => f.week_start || season.kind === "special").map((f) => ({ k: "f" + f.id, f, m: S.m.get(f.picked_by) })).concat(openSlots(season).map((o) => ({ k: "o" + o.m.id, o, m: o.m }))) : [];
-  if (!weeks.length) return "<h1>" + (season ? esc(seasonTitle(season)) : "Diese Woche") + '</h1><div class="card">' + emptyArt("week", "Für diese Woche ist noch kein Film eingetragen.") + "</div>";
-  const next = weeks.findIndex((w) => w.o || weekSoon(w.f, cur)), at = [weeks.findIndex((w) => w.k === S.wk), weeks.findIndex((w) => w.f && w.f === cur), next, weeks.length - 1].find((i) => i >= 0);
-  const on = weeks[at], mean = seasonMean(S.fs.get(season.id) || []), all = weeks.filter((w) => !w.o || !w.o.extra).length;
-  let h = '<div class="wkh"><h1>' + esc(seasonTitle(season)) + '</h1><span class="mute">Woche ' + (at + 1) + (at < all ? " von " + all : "") + (mean === null ? "" : ", Ø " + fmtNum(mean)) + (cur || season.closed ? "" : ", diese Woche ohne Film") + '</span><span class="spacer"></span><a href="#/season/' + season.id + '" class="btn alt sm" style="text-decoration:none"><span class="lg">' + esc(season.name) + ' ansehen</span><span class="kz">Ansehen</span></a></div>';
-  h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
+  if (!weeks.length) return "<h1>" + (season ? '<a class="shl" href="#/season/' + season.id + '">' + esc(seasonTitle(season)) + "</a>" : "Diese Woche") + '</h1><div class="card">' + emptyArt("week", "Für diese Woche ist noch kein Film eingetragen.") + "</div>";
+  const next = weeks.findIndex((w) => w.o || weekSoon(w.f, cur)), at = [weeks.findIndex((w) => w.k === S.wk), weeks.findIndex((w) => w.f && w.f === cur), next, weeks.length - 1].find((i) => i >= 0), on = weeks[at], fx = seasonFacts(season, weeks, cur);
+  let h = '<div class="hsea"><a class="shl" href="#/season/' + season.id + '" title="Zur Staffelseite"><h1>' + esc(seasonTitle(season)) + '</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="hfac">' + fx.l.map((x) => (x[3] ? '<button type="button"' + x[3] : "<div") + ' class="hf hf-' + x[0] + '" data-t="f' + x[0] + '"' + (x[0] === "cd" ? " data-q" : "") + "><b>" + x[1] + "</b><span>" + x[2] + "</span>" + (x[3] ? "</button>" : "</div>")).join("") + '</div><i class="hprog" style="--p:' + fx.p.toFixed(4) + '"></i></div>';
+  h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";--i:" + at + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
   weeks.forEach((w, i) => {
     const now = !!w.f && w.f === cur, day = w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : fmtDay(w.f.week_start) || "Event") : fmtDay(w.o.week);
-    h += '<button type="button" class="wk' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(day + ": " + (w.f ? w.f.title : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : cardBack()) + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</button>";
+    h += '<button type="button" class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(day + ": " + (w.f ? w.f.title : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : cardBack()) + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</button>";
   });
-  return h + "</div></div>" + (on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season));
+  return h + '<i class="warr" aria-hidden="true"></i></div></div>' + (on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season)) + homeLow(season);
 }
 
 function devApply(d) {
+  if (SIM.on) simApply(d);
   DEV.rates.forEach((x) => { if (d.films.some((f) => f.id === x[0])) rateIn(d, ...x); });
   d.films.forEach((f) => { if (DEV.shown.has(f.id)) f.revealed = DEV.shown.get(f.id); });
 }
@@ -3561,6 +3704,160 @@ function devSave(action, p) {
   const mid = p.member_id || S.me.id, f = S.fm.get(p.film_id), s = f && S.sn.get(f.season_id);
   DEV.rates.set(p.film_id + ":" + mid, [p.film_id, mid, p.score, !S.admin && !!s && !!s.closed]);
   return { ok: true };
+}
+function clubNow() { return SIM.on && SIM.plan ? SIM.now : Date.now() - (S.skew || 0); }
+function rateStamp(map, fid, mid, score) { if (score !== null && !map.has(mid)) RATED.set(fid + ":" + mid, clubNow()); }
+function feedMine(list) {
+  const have = new Set(), more = [], now = clubNow(), has = (f, m) => S.r.has(f) && S.r.get(f).has(m), old = list.filter((e) => e.k !== "rate" || e.n || e.m !== S.me.id || has(e.f, e.m));
+  old.forEach((e) => { if (e.k === "rate" && !e.n) have.add(e.f + ":" + e.m); });
+  RATED.forEach((t, k) => {
+    const [f, m] = k.split(":").map(Number);
+    if (!have.has(k) && has(f, m)) more.push({ id: 8500000 + more.length, at: new Date(Math.min(t, now)).toISOString(), k: "rate", f, m, i: null, n: "" });
+  });
+  return more.length ? more.concat(old).sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id) : old;
+}
+function simRnd(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function simMix(list, rnd) { return list.map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); }
+function simTimes(n, start, stop, long) {
+  const part = (stop - start) / long;
+  return Array.from({ length: n }, (_, i) => {
+    const at = n > SIM_AT.length ? i * (SIM_AT.length - 1) / (n - 1) : (i + 0.5) * SIM_AT.length / n - 0.5, k = Math.floor(at), a = SIM_AT[k], b = SIM_AT[Math.min(k + 1, SIM_AT.length - 1)];
+    const ms = (x) => ((1 + x[0]) * 1440 + x[1] * 60 + x[2]) * 60000;
+    return start + (ms(a) + (ms(b) - ms(a)) * (at - k)) * part;
+  });
+}
+function simPlan(d) {
+  const season = d.seasons.filter((s) => s.kind === "season" && !s.closed).pop();
+  if (!season) return null;
+  const last = (f) => f.week_end || addDays(f.week_start, 6), own = d.films.filter((f) => f.season_id === season.id && f.week_start).sort((a, b) => a.week_start.localeCompare(b.week_start));
+  const film = own.filter((f) => f.week_start <= d.today && last(f) >= d.today).pop() || own.filter((f) => f.week_start <= d.today).pop() || own[0];
+  if (!film) return null;
+  const rnd = simRnd(film.id * 7919 + 24), start = berlinInstant(film.week_start, 0), stop = berlinInstant(addDays(last(film), 1), DEADLINE_HOUR);
+  const real = new Map(d.ratings.filter((x) => x[0] === film.id).map((x) => [x[1], x[2]])), here = new Set(d.members.map((m) => m.id));
+  const ids = d.seasonMembers.filter((x) => x.season_id === season.id && here.has(x.member_id)).map((x) => x.member_id).filter((id) => id !== d.me.id || real.has(id));
+  const reg = new Set(d.seasons.filter((s) => s.kind === "season").map((s) => s.id)), kind = new Map(d.films.map((f) => [f.id, reg.has(f.season_id)])), sum = new Map();
+  let all = 0, n = 0;
+  d.ratings.forEach(([fid, mid, sc]) => { if (!kind.get(fid) || fid === film.id || !sc) return; const x = sum.get(mid) || [0, 0]; x[0] += sc; x[1]++; sum.set(mid, x); all += sc; n++; });
+  const club = n ? all / n : 6.4, q = club + 0.5 + rnd() * 1.1, note = (id) => {
+    if (id === d.me.id) return real.get(id);
+    const x = sum.get(id), own1 = x && x[1] > 4 ? x[0] / x[1] - club : 0;
+    return Math.max(2, Math.min(10, Math.round(q + own1 * 0.9 + (rnd() + rnd() + rnd() - 1.5) * 2)));
+  };
+  const at = simTimes(ids.length, start, stop, SIM_LEN), rates = simMix(ids, rnd).map((id, i) => ({ k: "rate", t: at[i], m: id, sc: note(id) }));
+  const later = own.filter((f) => f.week_start > film.week_start), order = d.seasonMembers.filter((x) => x.season_id === season.id).map((x) => x.member_id).filter((id) => (d.members.find((m) => m.id === id) || {}).role !== "guest");
+  let next = later[0] || null;
+  if (!next && order.length) {
+    const who = order[(order.indexOf(film.picked_by) + 1) % order.length], old = d.films.filter((f) => f.poster && f.tmdb_id && f.season_id !== season.id && reg.has(f.season_id)), pool = old.filter((f) => f.picked_by === who), src = simMix(pool.length ? pool : old, rnd)[0], base = addDays(last(film), 1), pause = (d.pauses || {})[season.id] || "";
+    if (src) next = { ...src, id: 9000001, src: src.id, season_id: season.id, week_start: pause > base ? pause : base, week_end: null, revealed: 0, picked_by: who, sort: (film.sort || 0) + 1 };
+  }
+  const before = own.filter((f) => f.week_start < film.week_start).pop(), list = [{ k: "start", t: start + 86400000 + 360000 }, ...rates, { k: "reveal", t: stop + 240000 }];
+  if (next) list.push({ k: "pick", t: start + (stop - start) * 0.545, m: next.picked_by });
+  list.sort((a, b) => a.t - b.t);
+  return { film: film.id, start, stop, list, next, later: later.map((f) => f.id), rates, before, rnd: film.id };
+}
+function simApply(d) {
+  const p = SIM.plan = simPlan(d);
+  if (!p) { SIM.on = false; return; }
+  if (SIM.step < 0) SIM.step = Math.max(p.list.findIndex((x) => x.k === "pick"), p.list.findIndex((x) => x === p.rates[Math.ceil(p.rates.length / 2) - 1]));
+  SIM.step = Math.max(0, Math.min(p.list.length - 1, SIM.step));
+  const done = p.list.slice(0, SIM.step + 1), f = d.films.find((x) => x.id === p.film), has = (k) => done.some((x) => x.k === k);
+  SIM.now = done[done.length - 1].t + (SIM.step ? 420000 : 0);
+  d.today0 = d.today;
+  d.today = berlinDay(SIM.now);
+  d.ratings = d.ratings.filter((x) => x[0] !== p.film).concat(done.filter((x) => x.k === "rate").map((x) => [p.film, x.m, x.sc]));
+  f.revealed = has("reveal") ? 1 : 0;
+  if (!has("pick")) d.films = d.films.filter((x) => !p.later.includes(x.id));
+  else if (p.next && !p.later.length) d.films.push({ ...p.next });
+}
+function simFeed(raw) {
+  const p = SIM.plan;
+  if (!SIM.on || !p) return raw;
+  const out = [], r = S.r.get(p.film) || new Map(), add = (t, k, f, m) => out.push({ id: 8000000 + out.length, at: new Date(t).toISOString(), k, f: f || null, m: m || null, i: null, n: "" });
+  p.list.slice(0, SIM.step + 1).forEach((x) => { if (x.k === "rate") { if (r.has(x.m)) add(x.t, "rate", p.film, x.m); } else if (x.k === "pick") add(x.t, "pick", p.next.id, x.m); else if (x.k === "reveal") add(x.t, "reveal", p.film); });
+  add(p.start - 86400000 * 3 + 68000000, "pick", p.film, (S.fm.get(p.film) || {}).picked_by);
+  const old = (raw || []).filter((e) => Date.parse(e.at) < p.start && e.f !== p.film && e.id > 0);
+  if (p.before && !old.some((e) => e.f === p.before.id && e.k === "rate")) {
+    const rnd = simRnd(p.rnd * 31 + 7), a = berlinInstant(p.before.week_start, 0), z = berlinInstant(addDays(p.before.week_end || addDays(p.before.week_start, 6), 1), DEADLINE_HOUR), who = simMix([...(S.r.get(p.before.id) || new Map()).keys()], rnd), at = simTimes(who.length, a, z, SIM_LEN);
+    who.forEach((id, i) => add(at[i], "rate", p.before.id, id));
+    add(z + 240000, "reveal", p.before.id);
+  }
+  return out.concat(old).sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id);
+}
+function simSeen(seen) {
+  const p = SIM.plan;
+  if (!SIM.on || !p) return seen;
+  const now = new Date(Date.now() - (S.skew || 0)).toISOString(), out = { [S.me.id]: now }, near = p.list.slice(0, SIM.step + 1).filter((x) => x.m).slice(-3);
+  Object.keys(seen || {}).forEach((id) => { if (out[id] === undefined) out[id] = new Date(Date.now() - 86400000 * 2).toISOString(); });
+  near.forEach((x) => { out[x.m] = now; });
+  return out;
+}
+function simSet(n) {
+  const real = n < 0, from = SIM.on ? SIM.step : -1;
+  SIM.on = !real;
+  if (real) simStop();
+  SIM.step = real ? SIM.step : n;
+  LS.set("wk_sim", real ? -1 : n);
+  if (SIM.plan) DEV.shown.delete(SIM.plan.film);
+  if (real) SIM.plan = null;
+  if (!SIM.base) return;
+  S.wk = "";
+  takeData(SIM.base);
+  S.seen = simSeen(SIM.seen || {});
+  if (FD.raw) FD.ev = feedMine(simFeed(FD.raw));
+  renderChrome();
+  refreshViews();
+  if (S.route === "home") weekCenter(true);
+  applyPresence();
+  simBar();
+  if (!real && from === n - 1 && SIM.plan && SIM.plan.list[n].k === "reveal") { toast("Bewertungen aufgedeckt: " + (S.fm.get(SIM.plan.film) || {}).title); fxConfetti(); }
+}
+function simStop() { clearInterval(SIM.timer); SIM.timer = 0; }
+function simPlay() {
+  if (SIM.timer) { simStop(); simBar(); return; }
+  const end = SIM.plan ? SIM.plan.list.length - 1 : 0;
+  if (S.route !== "home") location.hash = "#/";
+  simSet(!SIM.on || SIM.step >= end ? 0 : SIM.step);
+  SIM.timer = setInterval(() => {
+    const last = SIM.plan ? SIM.plan.list.length - 1 : 0;
+    if (SIM.step >= last) { simStop(); simBar(); return; }
+    simSet(SIM.step + 1);
+  }, 1700);
+  simBar();
+  if (innerWidth <= 760) setTimeout(() => { const w = document.querySelector(".wp2"); if (w) w.scrollIntoView({ block: "center", behavior: fxOff() ? "auto" : "smooth" }); }, 60);
+}
+function simText() {
+  const p = SIM.plan;
+  if (!SIM.on || !p) return "Echte Daten";
+  const x = p.list[SIM.step], when = new Date(x.t).toLocaleString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit" }).replace(",", ""), who = x.m && S.m.get(x.m);
+  return when + ": " + (x.k === "start" ? "Woche beginnt" : x.k === "reveal" ? "Aufgedeckt" : x.k === "pick" ? (who ? who.name : "Jemand") + " wählt den nächsten Film" : (who ? who.name : "Jemand") + " bewertet");
+}
+function simBar() {
+  const el = document.querySelector(".devp");
+  if (!el) return;
+  const box = el.querySelector(".simb"), len = SIM.plan ? SIM.plan.list.length : 1;
+  if (!box.firstChild) {
+    box.innerHTML = '<button type="button" class="simp" data-sim="play"></button><input type="range" min="0" step="1" aria-label="Zeitpunkt in der Testwoche"><span class="simt"></span><button type="button" class="simr" data-sim="real"></button>';
+    box.querySelector("input").addEventListener("input", (e) => { simStop(); simSet(+e.target.value); });
+    box.querySelector("[data-sim=play]").onclick = simPlay;
+    box.querySelector("[data-sim=real]").onclick = () => simSet(SIM.on ? -1 : Math.max(0, SIM.step));
+  }
+  const play = box.querySelector("[data-sim=play]"), bar = box.querySelector("input");
+  play.innerHTML = SIM.timer ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  play.setAttribute("aria-label", SIM.timer ? "Anhalten" : "Testwoche abspielen");
+  play.title = SIM.timer ? "Anhalten" : "Testwoche abspielen";
+  bar.max = len - 1;
+  bar.value = SIM.on ? SIM.step : 0;
+  bar.disabled = !SIM.on;
+  box.querySelector(".simt").textContent = simText();
+  box.querySelector("[data-sim=real]").textContent = SIM.on ? "Echte Daten zeigen" : "Testwoche zeigen";
 }
 function toneHex(hex) {
   const h = /^#[0-9a-f]{6}$/i.test(hex || "") ? hex.toLowerCase() : "#888888";
@@ -3615,61 +3912,251 @@ function lockPage(on) {
   document.body.style.overflow = on ? "hidden" : "";
 }
 function weekSpots() {
-  return new Map([...document.querySelectorAll(".wk")].map((w) => {
+  return new Map([...document.querySelectorAll(".wcd")].map((w) => {
     const a = w.getBoundingClientRect(), b = w.querySelector(".kb").getBoundingClientRect(), d = w.querySelector(".wd").getBoundingClientRect();
     return [w.dataset.n, [a.left + a.width / 2, b.width, d.top]];
   }));
 }
 function weekMove(was) {
-  const all = [...document.querySelectorAll(".wk")], parts = (w) => [w, w.querySelector(".kb"), w.querySelector(".wd")];
-  all.flatMap(parts).forEach((n) => n.getAnimations().forEach((a) => { if (a.id === "wk") a.cancel(); }));
-  if (fxOff()) return;
-  const now = weekSpots();
+  const all = [...document.querySelectorAll(".wcd")], parts = (w) => [w, w.querySelector(".kb"), w.querySelector(".wd")], now = weekSpots();
   all.forEach((w) => {
     const a = was.get(w.dataset.n), b = now.get(w.dataset.n), [box, card, day] = parts(w);
     if (!a) return;
-    const go = (n, k, from, to) => { n.animate([{ [k]: from }, { [k]: to }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }).id = "wk"; };
-    if (Math.abs(a[0] - b[0]) > 0.5) go(box, "translate", a[0] - b[0] + "px 0", "0 0");
-    if (Math.abs(a[1] - b[1]) > 0.5) go(card, "scale", String(a[1] / b[1]), "1");
-    if (Math.abs(a[2] - b[2]) > 0.5) go(day, "translate", "0 " + (a[2] - b[2]) + "px", "0 0");
+    if (Math.abs(a[0] - b[0]) > 0.5) glide(box, { translate: a[0] - b[0] + "px 0" }, { translate: "0 0" });
+    if (Math.abs(a[1] - b[1]) > 0.5) glide(card, { scale: String(a[1] / b[1]) }, { scale: "1" });
+    if (Math.abs(a[2] - b[2]) > 0.5) glide(day, { translate: "0 " + (a[2] - b[2]) + "px" }, { translate: "0 0" });
   });
 }
+function glide(n, from, to, o) {
+  const a = n.animate([from, to], { duration: 420, easing: "cubic-bezier(.22,.8,.24,1)", ...(o || {}) });
+  a.id = "wk";
+  return a;
+}
+function homeSpots() {
+  const view = document.getElementById("view");
+  return new Map([...view.querySelectorAll("[data-t]")].map((n) => {
+    const r = n.getBoundingClientRect(), o = n.closest(".hsea,.wpan,.hlow").getBoundingClientRect();
+    return [n.dataset.t, { n, x: r.left - o.left + (/^m\d/.test(n.dataset.t) ? r.width / 2 : 0), y: r.top - o.top }];
+  }));
+}
+function homeSig(n) { return n.outerHTML.replace(/ (?:data-(?:film|fid|season)|tabindex|role)="[^"]*"/g, "").replace(/ style="left:[^"]*"/, ""); }
+function homeSnap() {
+  const view = document.getElementById("view"), p = view.querySelector(".wpan");
+  if (!p || fxOff() || document.hidden) return null;
+  const at = homeSpots(), box = p.getBoundingClientRect();
+  at.forEach((a) => { a.html = homeSig(a.n); a.op = +getComputedStyle(a.n).opacity; });
+  const copy = p.cloneNode(true);
+  return { at, cards: weekSpots(), copy, h: box.height, l: box.left + window.scrollX, t: box.top + window.scrollY, w: box.width };
+}
+function homeMove(was) {
+  const view = document.getElementById("view"), p = view.querySelector(".wpan");
+  if (!was || !p) return;
+  view.querySelectorAll("[data-t],.wcd,.wcd .kb,.wcd .wd,.wpan").forEach((n) => n.getAnimations().forEach((a) => { if (a.id === "wk") a.cancel(); }));
+  weekMove(was.cards);
+  const now = homeSpots(), h = p.getBoundingClientRect().height, gone = [];
+  if (Math.abs(h - was.h) > 1) glide(p, { height: was.h + "px" }, { height: h + "px" });
+  now.forEach((b, k) => {
+    const a = was.at.get(k), same = !!a && a.html === homeSig(b.n), x = a ? a.x - b.x : 0, y = a ? a.y - b.y : 0;
+    if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) glide(b.n, { translate: x + "px " + y + "px" }, { translate: "0 0" });
+    if (a && b.n.hasAttribute("data-q")) return;
+    const solid = !!a && /^[bm]\d/.test(k);
+    if (!same && !solid) glide(b.n, { opacity: 0 }, { opacity: 1 }, { duration: 260, delay: a ? 40 : 90, easing: "ease-in-out", fill: "backwards" });
+    else if (a && a.op < 0.99) glide(b.n, { opacity: a.op }, { opacity: 1 }, { duration: 200, easing: "ease-out" });
+    if (a && !same) gone.push([k, a, -x, -y]);
+  });
+  was.at.forEach((a, k) => { if (!now.has(k)) gone.push([k, a, 0, 0]); });
+  const old = document.createElement("div");
+  old.className = "wgh";
+  old.setAttribute("aria-hidden", "true");
+  old.inert = true;
+  old.style.cssText = "left:" + was.l + "px;top:" + was.t + "px;width:" + was.w + "px;height:" + was.h + "px";
+  old.appendChild(was.copy);
+  let some = false;
+  gone.forEach(([k, a, x, y]) => {
+    const n = was.copy.querySelector('[data-t="' + k + '"]');
+    if (!n) return;
+    some = true;
+    n.classList.add("go");
+    n.animate([{ opacity: a.op }, { opacity: 0 }], { duration: 260, easing: "ease-in-out", fill: "forwards" });
+    if (x || y) glide(n, { translate: "0 0" }, { translate: x + "px " + y + "px" });
+  });
+  if (!some) return;
+  document.body.appendChild(old);
+  setTimeout(() => old.remove(), 280);
+}
+function artSync() {
+  const box = document.querySelector("#view .wartb");
+  if (!box) return;
+  const f = S.fm.get(+box.parentNode.dataset.fid) || null, m = f && moreOf(f), src = m && m.b ? IMG + (innerWidth > 1000 ? "w1280" : "w780") + m.b : "";
+  if (box.dataset.src === src) return;
+  box.dataset.src = src;
+  const old = [...box.children], drop = () => old.forEach((n) => { n.classList.remove("in"); setTimeout(() => n.remove(), 700); });
+  if (!src) { drop(); return; }
+  const im = new Image();
+  im.alt = "";
+  im.decoding = "async";
+  im.onload = () => {
+    if (box.dataset.src !== src) return;
+    box.append(im);
+    void im.offsetWidth;
+    im.classList.add("in");
+    drop();
+  };
+  im.onerror = () => { if (box.dataset.src === src) drop(); };
+  im.src = src;
+}
 function weekCenter(soft) {
-  const w = document.querySelector(".wkw"), t = w && w.querySelector(".wk.on");
+  const w = document.querySelector(".wkw"), t = w && w.querySelector(".wcd.on");
   if (!t || innerWidth > 1000) return;
   const i = [...t.parentNode.children].indexOf(t);
   w.scrollTo({ left: Math.max(0, parseFloat(getComputedStyle(w).paddingLeft) + i * 102 + 71 - w.clientWidth / 2), behavior: soft && !fxOff() ? "smooth" : "instant" });
 }
+function weekSpan(f) {
+  const last = (x) => x.week_end || addDays(x.week_start, 6), a = berlinInstant(f.week_start, 0), before = (S.fs.get(f.season_id) || []).some((x) => x !== f && x.week_start && x.week_start < f.week_start && addDays(last(x), 1) === f.week_start);
+  return [before ? berlinInstant(addDays(f.week_start, 1), 0) : a, berlinInstant(addDays(last(f), 1), DEADLINE_HOUR)];
+}
+function rateTimes(f) {
+  const out = new Map();
+  (HF.ev || []).forEach((e) => { if (e.k === "rate" && e.f === f.id && !out.has(e.m)) out.set(e.m, Date.parse(e.at)); });
+  RATED.forEach((t, k) => { const [a, b] = k.split(":").map(Number); if (a === f.id && !out.has(b)) out.set(b, Math.min(t, clubNow())); });
+  return out;
+}
+function wideHome() { return innerWidth > 1000; }
+function voteDot(f, m, sc, extra) {
+  return '<div title="' + esc(m.name) + '" class="link pw" data-act="member" data-id="' + m.id + '" data-t="m' + m.id + '"' + (extra || "") + '><div class="vote' + (sc ? "" : " none") + '" style="' + (sc ? "background:" + esc(m.color) + ";color:" + textOn(m.color) : "border-color:" + esc(m.color)) + '">' + (sc ? (f.hid && m.id !== S.me.id ? '<span class="sec"><span class="c">?</span><span class="o">' + sc + "</span></span>" : sc) : "") + '</div><div class="mute">' + esc(m.name) + "</div></div>";
+}
+function weekLine(f, all, r) {
+  const [a, z] = weekSpan(f), now = clubNow(), wide = wideHome(), view = document.getElementById("view"), fs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, W = Math.max(280, view.clientWidth - (wide ? 110 : 60)), C = 3.75 * fs;
+  const X = (t) => (Math.max(a, Math.min(z, t)) - a) / (z - a) * W, pc = (x) => (x / W * 100).toFixed(2) + "%", times = rateTimes(f), today = berlinDay(now);
+  const seen = all.filter((m) => r.has(m.id)).map((m) => ({ m, t: times.get(m.id) || 0 })), miss = all.filter((m) => !r.has(m.id)), blank = seen.filter((x) => !x.t);
+  blank.forEach((x, i) => { x.t = a + (Math.max(a, Math.min(now, z)) - a) * (i + 1) / (blank.length + 1); });
+  seen.sort((p, q) => p.t - q.t);
+  let days = "";
+  for (let d = berlinDay(a + 3600000); berlinInstant(d, 0) < z; d = addDays(d, 1)) {
+    const from = X(berlinInstant(d, 0)), to = X(berlinInstant(addDays(d, 1), 0)), name = new Date(d + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "short", timeZone: "UTC" });
+    days += '<span class="wday' + (d === today ? " now" : "") + '" style="left:' + pc(from) + ";width:" + pc(to - from) + '">' + name + (wide && z - a > 900000000 ? " " + (+d.slice(8)) + "." : "") + "</span>";
+  }
+  let h = '<div class="wax" data-t="ax" data-q>' + days + '<i class="wnow" style="width:' + pc(X(now)) + '"></i>';
+  if (!wide) return h + seen.map((x) => '<b style="left:' + pc(X(x.t)) + ";background:" + esc(x.m.color) + '"></b>').join("") + "</div>";
+  h += "</div>";
+  const end = W - miss.length * C, xs = [];
+  seen.forEach((x, i) => xs.push(Math.max(X(x.t), i ? xs[i - 1] + C : C / 2)));
+  for (let i = xs.length - 1, lim = (miss.length ? end - C * 0.2 : W) - C / 2; i >= 0; i--, lim -= C) xs[i] = Math.min(xs[i], lim);
+  seen.forEach((x, i) => { h += voteDot(f, x.m, r.get(x.m.id), ' style="left:' + pc(xs[i]) + '"'); });
+  miss.forEach((m, i) => { h += voteDot(f, m, 0, ' style="left:' + pc(end + C * (i + 0.5)) + '"'); });
+  if (miss.length && end - (xs.length ? xs[xs.length - 1] + C / 2 : 0) > 6 * fs) h += '<span class="wmis" data-t="wm" style="right:' + pc(W - end) + '">' + (miss.length === 1 ? "Fehlt noch:" : "Fehlen noch:") + "</span>";
+  return h;
+}
 function weekFilm(f, cur) {
-  const s = S.sn.get(f.season_id), open = !!s && !s.closed, now = f === cur, soon = weekSoon(f, cur), pk = S.m.get(f.picked_by), r = S.r.get(f.id) || new Map();
+  const s = S.sn.get(f.season_id), open = !!s && !s.closed, now = f === cur, soon = weekSoon(f, cur), pk = S.m.get(f.picked_by), r = S.r.get(f.id) || new Map(), run = now && f.hid && !!f.week_start;
   const ids = (S.sm.get(f.season_id) || []).slice();
   r.forEach((_, id) => { if (!ids.includes(id)) ids.push(id); });
-  const all = ids.map((id) => S.m.get(id)).filter(Boolean), miss = all.filter((m) => !r.has(m.id));
-  let h = '<div class="card wpan"><div class="wp1"><div><h2' + (f.title.length > 26 ? ' class="lang"' : "") + ">" + esc(f.title) + '</h2><div class="mute">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute">' + filmFacts(f) + '</div><div class="row">' + (pk ? "<span>Pick von</span>" + mchip(pk) : "") + (f.week_start ? '<span class="mute small">' + fmtWeek(f) + "</span>" : "") + '<button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button></div></div>';
-  if (soon) h += '<div class="mute wsoon">' + (f.week_start > S.data.today ? "Bewerten geht ab dem " + fmtDay(f.week_start) : "Läuft ab Mitternacht.") + "</div>";
-  else if (!S.viewer) h += '<div class="wr"><h3>Meine Bewertung</h3>' + ratingWidget(f) + (canRate(f) ? "" : '<div class="mute small">' + (open ? "Du bist in dieser Staffel nicht dabei." : "Staffel abgeschlossen.") + "</div>") + "</div>";
+  const all = ids.map((id) => S.m.get(id)).filter(Boolean), miss = all.filter((m) => !r.has(m.id)), len = f.title.length, no = weekNo(f);
+  let h = '<div class="card wpan" data-fid="' + f.id + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 26 ? ' class="lang"' : "") + "><span>" + esc(f.title) + '</span></h2><div class="mute" data-t="z1">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">' + filmFacts(f) + '</div><div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button>' + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + (f.week_start ? '<span class="mute small" data-t="wk">' + (no ? "Woche " + no + ", " : "") + fmtWeek(f) + "</span>" : "") + "</div></div>";
+  if (soon) h += '<div class="mute wsoon" data-t="so">' + (f.week_start > S.data.today ? "Bewerten geht ab dem " + fmtDay(f.week_start) : "Läuft ab Mitternacht.") + "</div>";
+  else if (!S.viewer) h += '<div class="wr"><h3 data-t="rl">Meine Bewertung</h3>' + ratingWidget(f).replace(/data-score="(\d+)"/g, '$& data-t="b$1"').replace('<div class="mute small">', '<div class="mute small" data-t="rn">') + (canRate(f) ? "" : '<div class="mute small" data-t="rn">' + (open ? "Du bist in dieser Staffel nicht dabei." : "Staffel abgeschlossen.") + "</div>") + "</div>";
+  h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (f.hid && !soon ? "Gesehen" : "Bewertungen") + " (" + r.size + " von " + all.length + ")</h3>";
+  if (run) {
+    h += '<div class="row wpe">' + (miss.length ? "" : '<span class="mute small" data-t="ga">Alle haben bewertet.</span>') + (r.size ? '<span class="wpb" data-t="gp" data-q><span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span></span>" : "") + (S.admin && miss.length ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '" data-t="gn">In Discord erinnern</button>' : "") + (S.admin && open ? '<button class="btn sm" data-act="reveal" data-film="' + f.id + '" data-on="1" data-t="gv">Bewertungen aufdecken</button>' : "") + "</div>";
+  } else if (!f.hid && f.tmdb_id && !soon) h += '<div class="extr" data-fid="' + f.id + '" data-t="ex"></div>';
   h += "</div>";
-  if (soon) return h + "</div>";
-  h += '<div class="wp2"><div class="wph"><h3>' + (f.hid ? "Gesehen" : "Bewertungen") + " (" + r.size + " von " + all.length + ")</h3>";
-  if (miss.length && open && (now || f.hid)) h += '<div class="row small"><span class="mute">Fehlt noch:</span>' + miss.map((m) => mchip(m)).join("") + (S.admin && now ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '">In Discord erinnern</button>' : "") + "</div>";
-  else if (!miss.length && now) h += '<span class="mute small">Alle haben bewertet.</span>';
-  h += '</div><div class="wpv"><div class="votes" style="--n:' + all.length + '">';
-  all.forEach((m) => {
-    const sc = r.get(m.id);
-    h += '<div title="' + esc(m.name) + '" class="link pw" data-act="member" data-id="' + m.id + '"><div class="vote' + (sc ? "" : " none") + '" style="' + (sc ? "background:" + esc(m.color) + ";color:" + textOn(m.color) : "border-color:" + esc(m.color)) + '">' + (sc ? (f.hid && m.id !== S.me.id ? '<span class="sec"><span class="c">?</span><span class="o">' + sc + "</span></span>" : sc) : "") + '</div><div class="mute">' + esc(m.name) + "</div></div>";
-  });
-  h += '</div><div class="wpe">';
-  if (f.hid) h += '<span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span>";
-  else if (f.avg !== null) h += '<span class="mute">' + (now ? "Ø bisher" : "Ø aus " + f.n) + '</span><span class="big" style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + "</span>";
-  if (S.admin && open && (f.hid || (now && f.revealed === 0))) h += '<button class="btn" data-act="reveal" data-film="' + f.id + '" data-on="1">Bewertungen aufdecken</button>';
-  else if (S.admin && open && f.revealed === 1 && f.week_start && S.data.today <= addDays(f.week_end || addDays(f.week_start, 6), 1)) h += '<button class="btn alt sm" data-act="reveal" data-film="' + f.id + '" data-on="0">Wieder verdecken</button>';
-  return h + "</div></div>" + (!f.hid && f.tmdb_id ? '<div class="extr" data-fid="' + f.id + '"></div>' : "") + "</div></div>";
+  if (run && wideHome()) return h + '<div class="wpv"><div class="votes wrun">' + weekLine(f, all, r) + "</div></div></div></div>";
+  h += (run ? '<div class="wrun">' + weekLine(f, all, r) + "</div>" : "") + '<div class="wpv"><div class="votes" style="--n:' + all.length + '">' + all.map((m) => voteDot(f, m, r.get(m.id))).join("") + '</div>';
+  if (!run && !soon) {
+    h += '<div class="wpe" data-t="av">';
+    if (f.hid) h += '<span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span>";
+    else if (f.avg !== null) h += '<span class="mute">' + (now ? "Ø bisher" : "Ø aus " + f.n) + '</span><span class="big" style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + "</span>";
+    if (S.admin && open && (f.hid || (now && f.revealed === 0))) h += '<button class="btn" data-act="reveal" data-film="' + f.id + '" data-on="1">Bewertungen aufdecken</button>';
+    else if (S.admin && open && f.revealed === 1 && f.week_start && S.data.today <= addDays(f.week_end || addDays(f.week_start, 6), 1)) h += '<button class="btn alt sm" data-act="reveal" data-film="' + f.id + '" data-on="0">Wieder verdecken</button>';
+    h += "</div>";
+  }
+  return h + "</div></div></div>";
+}
+function dayText(iso) {
+  const n = Math.round((Date.parse(iso) - Date.parse(S.data.today)) / 86400000);
+  return n < 1 ? "Läuft diese Woche" : n === 1 ? "Startet morgen" : "Startet in " + n + " Tagen";
+}
+function pickRoom() {
+  const fs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  return wideHome() ? Math.floor((document.getElementById("view").clientWidth - 98) / (4.4 * fs + 12)) : 20;
 }
 function weekOpen(o, season) {
-  const mine = !S.viewer && o.m.id === S.me.id;
-  let h = '<div class="card wpan"><div class="wp1"><div><h2>' + (mine ? "Dein Pick" : esc(o.m.name) + " ist dran") + '</h2><div class="mute">Noch kein Film eingetragen</div><div class="row"><span>Pick von</span>' + mchip(o.m) + '<span class="mute small">' + fmtDay(o.week) + " – " + fmtDay(o.end) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "") + "</span></div></div>";
-  if (o.first && (mine || S.admin)) h += '<div class="row wact"><button class="btn" data-act="addfilm" data-season="' + season.id + '">' + (mine ? "Meinen Film eintragen" : "Film eintragen") + "</button>" + (S.admin && (S.sm.get(season.id) || []).length > 1 ? '<button class="btn alt" data-act="swapnext" data-season="' + season.id + '">Pick tauschen …</button>' : "") + (S.admin ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="1" title="Die nächste Woche fällt aus. Der Pick rückt eine Woche nach hinten.">Woche pausieren</button>' + (o.pause ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="-1">Pause aufheben</button>' : "") : "") + "</div>";
-  return h + "</div></div>";
+  const mine = !S.viewer && o.m.id === S.me.id, past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past);
+  let h = '<div class="card wpan" data-fid="0"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>' + (mine ? "Dein Pick" : esc(o.m.name) + " ist dran") + '</span></h2><div class="mute" data-t="z1">Noch kein Film eingetragen</div><div class="mute" data-t="z2">' + dayText(o.week) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "") + '</div><div class="row wpk"><span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(o.m) + '</span><span class="mute small" data-t="wk">' + fmtDay(o.week) + " – " + fmtDay(o.end) + "</span></div></div>";
+  if (o.first && (mine || S.admin)) h += '<div class="row wact" data-t="so"><button class="btn" data-act="addfilm" data-season="' + season.id + '">' + (mine ? "Meinen Film eintragen" : "Film eintragen") + "</button>" + (S.admin && (S.sm.get(season.id) || []).length > 1 ? '<button class="btn alt" data-act="swapnext" data-season="' + season.id + '">Pick tauschen …</button>' : "") + (S.admin ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="1" title="Die nächste Woche fällt aus. Der Pick rückt eine Woche nach hinten.">Woche pausieren</button>' + (o.pause ? '<button class="btn alt" data-act="npause" data-season="' + season.id + '" data-d="-1">Pause aufheben</button>' : "") : "") + "</div>";
+  h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (mine ? "Deine bisherigen Picks" : "Bisherige Picks von " + esc(o.m.name)) + '</h3><span class="mute small" data-t="gr">' + (v === null ? "" : "Ø " + fmtNum(v) + (past.length === 1 ? " aus 1 Film" : " aus " + past.length + " Filmen")) + '</span></div><div class="wpv">';
+  return h + (past.length ? '<div class="pkp">' + past.slice(0, pickRoom()).map((f, i) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" data-t="p' + i + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f) + "</button>").join("") + "</div>" : '<span class="mute" data-t="p0">Der erste Pick im Club.</span>') + "</div></div></div>";
+}
+function cdText(ms) {
+  const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+  return d ? d + (d === 1 ? " Tag " : " Tage ") + h + " Std" : h ? h + " Std " + m % 60 + " Min" : m % 60 + " Min";
+}
+function seasonFacts(season, weeks, cur) {
+  const fl = S.fs.get(season.id) || [], done = fl.filter((f) => f.avg !== null).sort((a, b) => b.avg - a.avg), mean = seasonMean(fl), reg = S.data.seasons.filter((s) => s.kind === "season"), prev = reg[reg.indexOf(season) - 1], pm = prev ? seasonMean(S.fs.get(prev.id) || []) : null;
+  const all = weeks.filter((w) => !w.o || !w.o.extra).length, at = cur ? weeks.findIndex((w) => w.f === cur) : weeks.filter((w) => w.f && !weekSoon(w.f, cur)).length - 1, z = weeks[weeks.length - 1], last = z.o ? z.o.end : z.f.week_end || (z.f.week_start ? addDays(z.f.week_start, 6) : ""), film = (f) => ' data-act="film" data-film="' + f.id + '"', out = [];
+  const add = (k, big, sub, go) => out.push([k, big, sub, go || ""]);
+  if (at >= 0) add("we", "Woche " + (at + 1) + (at < all ? " von " + all : ""), season.closed ? "abgeschlossen" : last ? "bis " + fmtFull(last) : "");
+  if (cur && cur.week_start) {
+    const e = weekSpan(cur)[1], nx = weeks[at + 1], day = nx && (nx.o ? nx.o.week : nx.f.week_start);
+    if (e > clubNow()) add("cd", '<span data-cd="' + e + '">' + cdText(e - clubNow()) + "</span>", "zum Bewerten");
+    else if (day) add("cd", day <= addDays(S.data.today, 1) ? "Mitternacht" : fmtDay(day), "neuer Film");
+  }
+  if (mean !== null) add("av", "Ø " + fmtNum(mean), pm === null ? "" : Math.abs(mean - pm) < 0.05 ? "wie " + esc(prev.name) : fmtNum(Math.abs(mean - pm)) + (mean > pm ? " über " : " unter ") + esc(prev.name));
+  else if (pm !== null) add("av", "Ø " + fmtNum(pm), "in " + esc(prev.name));
+  if (done.length) add("hi", "<span>" + esc(done[0].title) + "</span> " + fmtNum(done[0].avg), "bester Film", film(done[0]));
+  if (done.length > 1) { const w = done[done.length - 1]; add("lo", "<span>" + esc(w.title) + "</span> " + fmtNum(w.avg), "schlechtester Film", film(w)); }
+  const who = (S.sm.get(season.id) || []).map((id) => { const l = done.map((f) => (S.r.get(f.id) || new Map()).get(id)).filter(Boolean); return { m: S.m.get(id), n: l.length, v: l.reduce((a, b) => a + b, 0) / (l.length || 1) }; }).filter((x) => x.m && x.n >= 3).sort((a, b) => a.v - b.v);
+  if (who.length > 2) {
+    add("st", "<span>" + esc(who[0].m.name) + "</span> " + fmtNum(who[0].v), "am strengsten", ' data-act="member" data-id="' + who[0].m.id + '"');
+    add("mi", "<span>" + esc(who[who.length - 1].m.name) + "</span> " + fmtNum(who[who.length - 1].v), "am mildesten", ' data-act="member" data-id="' + who[who.length - 1].m.id + '"');
+  }
+  return { l: out, p: all && at >= 0 ? Math.min(1, (at + (cur ? Math.max(0, Math.min(1, (clubNow() - weekSpan(cur)[0]) / (weekSpan(cur)[1] - weekSpan(cur)[0]))) : 1)) / all) : 0 };
+}
+function homeActs() {
+  const out = [];
+  (HF.ev || []).forEach((e) => {
+    const v = feedInfo(e);
+    if (!v || UNDO.feed.has(e.id)) return;
+    const day = feedDay(e.at), g = e.k === "rate" && !e.n ? out.find((x) => x.k === "rate" && x.day === day && x.f === v.f) : null;
+    if (g) { if (!g.who.includes(v.m)) g.who.push(v.m); return; }
+    out.push({ k: e.n ? "note" : e.k, e, v, f: v.f, day, who: v.pk && e.k === "pick" ? [v.pk] : v.m ? [v.m] : [] });
+  });
+  return out.slice(0, 7);
+}
+function homeAct(g) {
+  const v = g.v, F = v.f && feedLink("film", v.f), all = g.who.map((m) => feedLink("member", m)), cut = all.length > 3 ? all.slice(0, 2) : all, rest = all.length - cut.length, rk = g.k === "reveal" ? feedRank(v.f) : "";
+  const names = rest ? cut.join(", ") + " und " + rest + " weitere" : cut.length > 1 ? cut.slice(0, -1).join(", ") + " und " + cut[cut.length - 1] : cut[0] || "";
+  const text = g.k === "note" ? feedAuto(g.e.n, v) : g.k === "rate" ? names + (all.length > 1 ? " haben " : " hat ") + F + " bewertet" : g.k === "pick" ? (names ? names + " hat " + F + " gewählt" : "Neuer Film: " + F) : g.k === "reveal" ? F + " aufgedeckt" + (v.f.hid || v.f.avg === null ? "" : ": Ø " + fmtNum(v.f.avg) + (rk ? ", " + rk : "")) : v.text + (v.sub ? ': <span class="mute">' + v.sub + "</span>" : "");
+  const face = (m) => '<span class="fda" style="--mc:' + esc(m.color) + (m.avatar ? "" : ";background:" + esc(m.color) + ";color:" + textOn(m.color)) + '">' + (m.avatar ? '<img src="' + esc(m.avatar) + '" alt="">' : esc(m.name.slice(0, 1).toUpperCase())) + "</span>";
+  const icon = '<span class="fda"><svg viewBox="0 0 24 24" aria-hidden="true">' + (FDI[g.k] || '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>') + "</svg></span>";
+  return '<div class="hra" data-t="e' + g.k + (g.f ? g.f.id : g.e.id) + "-" + g.day + '"><span class="hrf">' + (g.who.length && g.k !== "reveal" ? face(g.who[0]) + (g.who.length > 1 ? '<i style="background:' + esc(g.who[1].color) + '"></i>' : "") : icon) + '</span><span class="hrt">' + text + '</span><time class="fdw" datetime="' + esc(g.e.at) + '">' + feedWhen(g.e.at) + "</time></div>";
+}
+function homeRank(season) {
+  const l = (S.fs.get(season.id) || []).filter((f) => f.avg !== null).sort((a, b) => b.avg - a.avg);
+  return l.map((f, i) => {
+    const me = S.viewer ? 0 : (S.r.get(f.id) || new Map()).get(S.me.id) || 0, pk = S.m.get(f.picked_by);
+    return '<button type="button" class="hrr" data-act="film" data-film="' + f.id + '" data-t="r' + f.id + '"><span class="hrn">' + (i + 1) + '</span><span class="hrl">' + esc(f.title) + '</span><span class="hrb"><i style="width:' + (f.avg * 10).toFixed(1) + "%;background:" + (pk ? esc(pk.color) : "var(--gm)") + '"></i>' + (me ? '<em style="left:' + me * 10 + '%" title="Deine Note: ' + me + '"></em>' : "") + "</span><b>" + fmtNum(f.avg) + "</b></button>";
+  }).join("");
+}
+function homeLow(season) {
+  const acts = HF.ev ? homeActs() : [], rank = homeRank(season), mark = rank.includes("<em ");
+  if (!rank && HF.ev && !acts.length) return "";
+  return '<div class="hlow"><section class="hact"><div class="hlh"><h2>Aktivität</h2><a href="#/feed">Alle ansehen</a></div>' + (HF.ev ? acts.map(homeAct).join("") || '<div class="mute hra">Noch keine Aktivität.</div>' : HF.err ? '<div class="mute hra">Gerade nicht erreichbar.</div>' : '<div class="hra"><span class="sk"></span></div>'.repeat(5)) + "</section>" + (rank ? '<section class="hrk"><div class="hlh"><h2>Rangliste ' + esc(season.name) + "</h2>" + (mark ? '<span class="mute small"><em class="hrm"></em>Deine Note</span>' : "") + "</div>" + rank + "</section>" : "") + "</div>";
+}
+async function homeFeed() {
+  if (HF.busy || !S.me || (HF.t && Date.now() - HF.t < 30000)) return;
+  HF.busy = true;
+  try {
+    const d = await api("feed", {});
+    HF.raw = d.events || [];
+    HF.err = false;
+  } catch (e) {
+    if (e.login) { HF.busy = false; stopSession(); return; }
+    HF.err = true;
+  }
+  HF.t = Date.now();
+  HF.busy = false;
+  if (S.data && S.route === "home") refreshMain();
 }
 function deckHtml(s) {
   const fl = S.fs.get(s.id) || [], v = seasonMean(fl);
@@ -3709,8 +4196,8 @@ function devPill() {
   if (!DEV.on) return;
   const el = document.createElement("div");
   el.className = "devp";
-  el.innerHTML = '<span>Testversion<span class="lg">, hier wird nichts gespeichert</span></span><a href="/">Zur echten Seite</a><button type="button" aria-label="Hinweis ausblenden">✕</button>';
-  el.querySelector("button").onclick = () => el.remove();
+  el.innerHTML = '<div class="simb"></div><div class="devt"><span>Testversion<span class="lg">, hier wird nichts gespeichert</span></span><a href="/">Zur echten Seite</a></div><button type="button" class="devx" aria-label="Leiste ausblenden">✕</button>';
+  el.querySelector(".devx").onclick = () => { simStop(); el.remove(); };
   document.body.appendChild(el);
 }
 function onlinePlace() {
@@ -3819,7 +4306,7 @@ function viewArchive() {
   return h;
 }
 
-const FD = { ev: null, t: 0, busy: false, again: false, err: false, cur: "", k: null, newer: false, older: false, first: "", day: "", jump: "" };
+const FD = { ev: null, raw: null, t: 0, busy: false, again: false, err: false, cur: "", k: null, newer: false, older: false, first: "", day: "", jump: "" };
 const FDAY = /^\d{4}-\d{2}-\d{2}$/;
 const FDI = {
   season_start: '<path d="M8 5.5v13l10-6.5z"/>',
@@ -3853,11 +4340,12 @@ async function feedLoad() {
   try {
     const d = await api("feed", feedQuery(c));
     if (c === FD.cur) {
-      const ev = d.events || [], was = [FD.ev, FD.newer, FD.older, FD.first];
+      if (!c) FD.raw = d.events || [];
+      const ev = c ? d.events || [] : feedMine(simFeed(FD.raw)), was = [FD.ev, FD.newer, FD.older, FD.first];
       ch = FD.err || FD.k !== c || JSON.stringify(was) !== JSON.stringify([ev, !!d.newer, !!d.older, d.first || ""]);
       FD.ev = ev;
       FD.newer = !!d.newer;
-      FD.older = !!d.older;
+      FD.older = !!d.older && !(SIM.on && !c);
       FD.first = d.first || "";
       FD.k = c;
       FD.t = Date.now();
@@ -3876,7 +4364,7 @@ async function feedLoad() {
   if (ch && S.data && S.route === "feed") refreshMain();
   if (FD.again) { FD.again = false; FD.t = 0; feedLoad(); }
 }
-function feedSync() { FD.t = 0; if (S.route === "feed") feedLoad(); }
+function feedSync() { FD.t = HF.t = 0; if (S.route === "feed") feedLoad(); else if (S.route === "home") homeFeed(); }
 function feedReset() { Object.assign(FD, { ev: null, k: null, t: 0, err: false, newer: false, older: false, first: "", jump: "" }); }
 function feedPager() {
   if (!FD.newer && !FD.older) return "";
@@ -3893,7 +4381,7 @@ function feedHint() {
   return FD.ev.some((e) => feedDay(e.at) === j) ? "" : "Am " + fmtFull(j) + " gab es keine Einträge. Es geht mit den Tagen davor weiter.";
 }
 function feedWhen(at) {
-  const now = Date.now() - (S.skew || 0), t = Date.parse(at), ms = Math.max(now - t, 0);
+  const now = clubNow(), t = Date.parse(at), ms = Math.max(now - t, 0);
   const day = (x) => { const d = new Date(x); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000; };
   const n = day(now) - day(t);
   if (ms < 21600000 || n < 1) return presenceText(ms);
@@ -4677,7 +5165,7 @@ function viewProfile() {
   return h;
 }
 
-function berlinDay(iso) { try { return new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); } catch (e) { return String(iso).slice(0, 10); } }
+function berlinDay(t) { return new Date(t).toLocaleDateString("sv", { timeZone: "Europe/Berlin" }); }
 function berlinStamp(iso) { try { return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", ""); } catch (e) { return iso; } }
 function berlinHourNow() { try { return parseInt(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "numeric", hour12: false }).format(new Date()), 10); } catch (e) { return new Date().getHours(); } }
 function errHint(e) {
@@ -4982,12 +5470,13 @@ function render() {
   if (focusId === "fq") { const el = $("#fq"); if (el) { el.focus(); el.setSelectionRange(caret, caret); } }
   else if (vk && !entering) focusBack(vk, null, view);
   window.scrollTo(0, scroll);
-  if (r === "home") weekCenter(false);
+  if (r === "home") { weekCenter(false); artSync(); homeFeed(); }
   applyPresence();
 }
 
 function renderChrome() {
   if (S.day !== S.data.today) { S.day = S.data.today; seasonSync(); fxSync(); }
+  if (DEV.on) simBar();
   const items = [["home", "Start", "#/"], ["feed", "Aktivität", "#/feed"], ["archive", "Archiv", "#/archive"], ["seasons", "Staffeln", "#/seasons"], ["stats", "Statistik", "#/stats"]];
   if (S.admin) items.push(["admin", "Admin", "#/admin"]);
   setBox($("#nav"), items.map(([k, l, href]) => '<a href="' + href + '" data-r="' + k + '">' + l + "</a>").join(""));
@@ -5801,11 +6290,10 @@ const H = {
   week: (t) => {
     const n = t.dataset.n;
     if (t.classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); return; }
-    const was = weekSpots(), view = $("#view");
+    const view = $("#view");
     view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
     S.wk = n;
     refreshMain();
-    weekMove(was);
     weekCenter(true);
   },
   more: () => { S.f.limit += 80; render(); },
@@ -6354,6 +6842,21 @@ document.addEventListener("click", (e) => {
   S.wk = "";
   if (S.route === "home") { refreshMain(); weekCenter(true); }
 });
+document.addEventListener("pointerover", (e) => {
+  const t = e.pointerType === "mouse" && e.target.closest ? e.target.closest(".wcd") : null, f = t && t.dataset.n[0] === "f" ? S.fm.get(+t.dataset.n.slice(1)) : null, m = f && moreOf(f);
+  if (m && m.b && innerWidth > 1000) warmImg(IMG + "w1280" + m.b);
+});
+let homeW = innerWidth, homeT = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(homeT);
+  homeT = setTimeout(() => { if (S.route === "home" && S.data && innerWidth !== homeW) { homeW = innerWidth; refreshMain(); weekCenter(false); } }, 160);
+});
+setInterval(() => {
+  if (S.route !== "home" || !S.data || document.hidden) return;
+  document.querySelectorAll("[data-cd]").forEach((n) => { n.textContent = cdText(+n.dataset.cd - clubNow()); });
+  document.querySelectorAll(".hact .fdw").forEach((n) => { n.textContent = feedWhen(n.dateTime); });
+}, 30000);
+if (DEV.on) { const k = LS.get("wk_sim", null); SIM.on = k !== -1; SIM.step = SIM.on && k !== null ? k : -1; }
 devPill();
 bootSafe();
 </script>
