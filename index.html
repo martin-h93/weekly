@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0d12">
-<meta name="build" content="2026.12.24.3">
+<meta name="build" content="2026.12.24.4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>
 (function(){try{var m=localStorage.getItem("wk_theme");m=m?JSON.parse(m):"dark";var d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="light"?"light":"dark");}catch(e){document.documentElement.dataset.theme="dark";}})();
@@ -909,7 +909,7 @@ const S = {
   f: Object.assign({ q: "", season: "", decade: "", genre: "", country: "", picker: "", min: "", unrated: false, rb: "", rs: "", fmt: "reg", sort: "new", view: "wall", limit: 80 }, LS.get("wk_f", {}), { q: "", rb: "", rs: "", limit: 80 }),
   info: new Map(),
   ext: new Map(),
-  stats: { seasons: [], src: "rt", ov: [], tab: LS.get("wk_stab", "films"), sort: { k: "avg", dir: -1 } },
+  stats: { seasons: [], src: "rt", ov: ["rt"], um: null, tab: LS.get("wk_stab", "films"), sort: { k: "avg", dir: -1 } },
   extAll: null,
   fold: {}
 };
@@ -3703,7 +3703,8 @@ function trendSvg(points, ovs, color) {
   if (points.length < 2) return "";
   const real = points.filter((p) => p.v !== null);
   if (real.length < 2) return "";
-  const W = 640, H = 170, pl = 30, pr = 12, pt = 12, pb = 26;
+  const [W, H, pl, pr] = innerWidth < 700 ? [360, 210, 22, 8] : [640, 170, 30, 12];
+  const pt = 12, pb = 26;
   const lo = 1, hi = 10;
   const x = (i) => pl + (W - pl - pr) * (i / (points.length - 1));
   const y = (v) => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
@@ -3741,7 +3742,7 @@ function trendSvg(points, ovs, color) {
     if (p.v === null) {
       svg += '<text x="' + x(i) + '" y="' + (H - pb - 6) + '" fill="#8b93a8" opacity="0.6" font-size="11" text-anchor="middle" pointer-events="none">–</text>';
     } else {
-      svg += '<a class="tp" aria-label="' + esc(p.l) + ', Durchschnitt ' + fmtNum(p.v, 2) + '" href="#/season/' + p.id + '" data-l="' + esc(p.l) + '" data-v="' + fmtNum(p.v, 2) + '" data-n="' + p.n + '" data-px="' + (x(i) / W * 100).toFixed(2) + '" data-py="' + (y(p.v) / H * 100).toFixed(2) + '"><line class="gl" x1="' + x(i) + '" x2="' + x(i) + '" y1="' + pt + '" y2="' + (H - pb) + '"/><circle cx="' + x(i) + '" cy="' + y(p.v) + '" r="16" fill="transparent"/><circle class="d dt" cx="' + x(i) + '" cy="' + y(p.v) + '" r="4" fill="currentColor"' + when(i) + '/></a>';
+      svg += '<a class="tp" aria-label="' + esc(p.l) + ', Durchschnitt ' + fmtNum(p.v, 2) + '" href="#/season/' + p.id + '" data-l="' + esc(p.l) + '" data-v="' + fmtNum(p.v, 2) + '" data-n="' + p.n + '" data-px="' + (x(i) / W * 100).toFixed(2) + '" data-py="' + (y(p.v) / H * 100).toFixed(2) + '"><line class="gl" x1="' + x(i) + '" x2="' + x(i) + '" y1="' + pt + '" y2="' + (H - pb) + '"/><circle cx="' + x(i) + '" cy="' + y(p.v) + '" r="' + Math.min(16, step / 2 + 2).toFixed(1) + '" fill="transparent"/><circle class="d dt" cx="' + x(i) + '" cy="' + y(p.v) + '" r="4" fill="currentColor"' + when(i) + '/></a>';
     }
     if (points.length <= 16 || i % 3 === 0) svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" fill="#8b93a8"' + (p.v === null ? ' opacity="0.55"' : "") + ' font-size="10" text-anchor="middle" pointer-events="none">' + esc(p.l.replace(/^S/, "")) + "</text>";
   });
@@ -3850,12 +3851,12 @@ function cmpHi(k) {
   w.querySelectorAll("g[data-k]").forEach((n) => n.classList.toggle("on", n === g));
 }
 function cmpDot(m) { return '<span class="nw"><span style="color:' + chartColor(m.color) + '">●</span> ' + esc(m.name) + "</span>"; }
-function cmpChart(list, club) {
-  let ss = S.data.seasons.filter((x) => x.kind === "season").map((x) => ({ s: x, films: (S.fs.get(x.id) || []).filter((f) => !f.sp) }));
+function cmpChart(list, club, o) {
+  let ss = S.data.seasons.filter((x) => x.kind === "season" && (!o || !o.sel.length || o.sel.includes(String(x.id)))).map((x) => ({ s: x, films: (S.fs.get(x.id) || []).filter((f) => !f.sp) }));
   const mean = (v) => (v.length >= 3 ? { v: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null);
   const own = (m, x) => mean(x.films.map((f) => (S.rvr.get(f.id) || new Map()).get(m.id)).filter((v) => v !== undefined));
   const some = ss.map((x) => list.some((m) => own(m, x)));
-  ss = ss.slice(Math.max(0, some.indexOf(true)), some.lastIndexOf(true) + 1);
+  if (!o) ss = ss.slice(Math.max(0, some.indexOf(true)), some.lastIndexOf(true) + 1);
   if (ss.length < 2) return "";
   const rows = list.map((m) => ({ k: "m" + m.id, name: m.name, color: chartColor(m.color), p: ss.map((x) => own(m, x)) }));
   if (club) rows.push({ k: "club", name: "Club", color: "var(--text)", p: ss.map((x) => mean(x.films.filter((f) => f.avg !== null).map((f) => f.avg))) });
@@ -3888,15 +3889,23 @@ function cmpChart(list, club) {
     const from = Math.max(0, +x(i) - step / 2), to = Math.min(W, +x(i) + step / 2);
     h += '<a class="tp" href="#/season/' + q.s.id + '" aria-label="' + esc(q.s.name + ": " + v.map((o) => o[0] + " " + o[2]).join(", ")) + '" data-l="' + esc(q.s.name) + '" data-x="' + esc(JSON.stringify(v.map((o) => o.slice(0, 3)))) + '" data-px="' + (x(i) / W * 100).toFixed(2) + '" data-py="' + (y(v[0][3]) / H * 100).toFixed(2) + '"><line class="gl" x1="' + x(i) + '" x2="' + x(i) + '" y1="' + pt + '" y2="' + (H - pb) + '"/><rect x="' + from.toFixed(1) + '" y="0" width="' + (to - from).toFixed(1) + '" height="' + (H - pb) + '" fill="transparent"/></a>';
   });
-  h += '</g></svg><div class="ctip" id="ctip"></div></div><div class="mute small cleg">' + rows.map((o) => '<button type="button" data-act="cmphi" data-ck="' + o.k + '" title="Linie hervorheben"><span style="color:' + o.color + '">●</span> ' + esc(o.name) + "</button>").join("") + '</div><div class="mute small" style="margin-top:4px">Staffeln mit weniger als 3 Bewertungen bleiben leer.</div>';
+  h += '</g></svg><div class="ctip" id="ctip"></div></div>' + (o ? "" : '<div class="mute small cleg">' + rows.map((o) => '<button type="button" data-act="cmphi" data-ck="' + o.k + '" title="Linie hervorheben"><span style="color:' + o.color + '">●</span> ' + esc(o.name) + "</button>").join("") + "</div>") + '<div class="mute small" style="margin-top:4px">Staffeln mit weniger als 3 Bewertungen bleiben leer.</div>';
   return h;
+}
+function memPill(m, on, act) {
+  return '<button type="button" class="fchip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-id="' + m.id + '"' + (on ? ' style="background:' + esc(m.color) + ";border-color:" + esc(m.color) + ";color:" + textOn(m.color) + '"' : "") + ">" + (m.avatar ? '<img class="mav" src="' + m.avatar + '" alt="">' : '<span class="cdt" style="background:' + esc(m.color) + '"></span>') + esc(m.name) + (m.active ? "" : " (ehem.)") + "</button>";
+}
+function trendIds() { return S.stats.um || fixedMembers().filter((m) => m.active).map((m) => m.id); }
+function trendMembers(sel) {
+  const pool = fixedMembers().sort((a, b) => b.active - a.active), ids = trendIds(), list = pool.filter((m) => ids.includes(m.id)), club = ids.includes(0);
+  const all = pool.filter((m) => m.active).every((m) => ids.includes(m.id));
+  if (!cmpChart(pool, true, { sel })) return "";
+  const chart = list.length || club ? cmpChart(list, club, { sel }) : "";
+  return '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3><div class="cmpick" role="group" aria-label="Linien auswählen"><button type="button" class="fchip' + (all ? " on" : "") + '" aria-pressed="' + all + '" data-act="stmall">Alle</button>' + pool.map((m) => memPill(m, ids.includes(m.id), "stm")).join("") + '<button type="button" class="fchip' + (club ? " on" : "") + '" aria-pressed="' + club + '" data-act="stm" data-id="0"' + (club ? ' style="background:var(--text);border-color:var(--text);color:var(--bg)"' : "") + ">Club</button></div>" + (chart || '<div class="mute small">Wähle mindestens ein Mitglied aus.</div>') + "</div>";
 }
 function viewCompare(p) {
   const list = cmpList(p), k = list.length, act = fixedMembers().filter((m) => m.active), all = act.length > 1 && act.every((m) => list.includes(m));
-  const chip = (m) => {
-    const on = list.includes(m);
-    return '<button type="button" class="fchip' + (on ? " on" : "") + '" data-act="cmptog" data-id="' + m.id + '"' + (on ? ' style="background:' + esc(m.color) + ";border-color:" + esc(m.color) + ";color:" + textOn(m.color) + '"' : "") + ">" + (m.avatar ? '<img class="mav" src="' + m.avatar + '" alt="">' : '<span class="cdt" style="background:' + esc(m.color) + '"></span>') + esc(m.name) + (m.active ? "" : " (ehem.)") + "</button>";
-  };
+  const chip = (m) => memPill(m, list.includes(m), "cmptog");
   let h = '<div class="row"><a href="#/stats" class="btn alt sm" style="text-decoration:none">‹ Statistik</a></div><h1 style="margin-top:12px">Vergleich</h1>';
   h += '<div class="cmpick" role="group" aria-label="Mitglieder auswählen"><button type="button" class="fchip' + (all ? " on" : "") + '" data-act="cmpall">Alle</button>' + fixedMembers().sort((a, b) => b.active - a.active).map(chip).join("") + "</div>";
   if (k < 2) return h + '<div class="mute">' + (k ? "Wähle noch mindestens ein weiteres Mitglied aus." : "Wähle mindestens zwei Mitglieder aus.") + "</div>";
@@ -4107,6 +4116,8 @@ function viewStats() {
   h += "<!--T:films-->";
   h += '<div class="grid2"><div class="card"><h3 style="margin-top:0">Beste Filme</h3>' + rankList(best) + '</div><div class="card"><h3 style="margin-top:0">Schlechteste Filme</h3>' + rankList(worst) + "</div></div>";
   h += '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Spaltfilme (größte Uneinigkeit)</h3>' + split.map((f, i) => '<div class="rank" data-act="film" data-film="' + f.id + '"><span class="no">' + (i + 1) + '</span><span class="t">' + esc(f.title) + '</span><span class="mute small">σ ' + fmtNum(f.sd, 1) + "</span>" + avgBadge(f) + "</div>").join("") + "</div>";
+  h += trendMembers(sel);
+  h += "<!--T:critics-->";
   const trend = d.seasons.filter((s) => s.kind === "season" && (!sel.length || sel.includes(String(s.id)))).map((s) => {
     const a = (S.fs.get(s.id) || []).filter((f) => f.avg !== null);
     return a.length >= 3 ? { l: s.name, id: s.id, n: a.length, v: a.reduce((x, f) => x + f.avg, 0) / a.length } : null;
@@ -4129,7 +4140,6 @@ function viewStats() {
     const leg = ovs.length ? '<div class="mute small" style="margin-top:6px"><span style="color:var(--text)">●</span> Club' + ovs.map((o) => ' · <span style="color:' + o.color + '">●</span> ' + esc(o.label) + " (auf 1–10 umgerechnet)").join("") + ". Staffeln mit weniger als 3 Filmen mit Fremdwertung bleiben leer.</div>" : "";
     h += '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3>' + chips + trendSvg(trend, ovs) + leg + "</div>";
   }
-  h += "<!--T:critics-->";
   h += extStatsHtml(films);
   const rows = d.members.map((m) => {
     const mine = films.filter((f) => (S.rv.get(f.id) || new Map()).has(m.id));
@@ -5561,7 +5571,22 @@ const H = {
   cmphi: (t) => { CMPH.lock = CMPH.lock === t.dataset.ck ? "" : t.dataset.ck; cmpHi(CMPH.lock); },
   stov: (t) => { const k = t.dataset.k, i = S.stats.ov.indexOf(k); if (i >= 0) S.stats.ov.splice(i, 1); else S.stats.ov.push(k); render(); },
   sttab: (t) => { S.stats.tab = t.dataset.k; LS.set("wk_stab", t.dataset.k); render(); },
-  stsrc: (t) => { S.stats.src = t.dataset.k; render(); },
+  stsrc: (t) => {
+    const st = S.stats, k = t.dataset.k;
+    st.ov = [...new Set([...st.ov.filter((x) => x !== st.src), k])];
+    st.src = k;
+    render();
+  },
+  stm: (t) => {
+    const id = +t.dataset.id, l = trendIds();
+    S.stats.um = l.includes(id) ? l.filter((x) => x !== id) : [...l, id];
+    refreshMain();
+  },
+  stmall: () => {
+    const l = trendIds(), a = fixedMembers().filter((m) => m.active).map((m) => m.id);
+    S.stats.um = a.every((x) => l.includes(x)) ? [] : [...new Set([...l, ...a])];
+    refreshMain();
+  },
   export: async () => {
     try {
       const d = await api("export", null, true);
