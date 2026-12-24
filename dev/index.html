@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="dev6.6">
+<meta name="build" content="dev6.7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -832,9 +832,12 @@ html[data-theme] .sw i::after{background:#fff;box-shadow:0 0 0 1px var(--line)}
 :is(.card,.sheetbox) .fchip:not(.on){background:var(--panel2)}
 .seg{background:var(--panel);border-color:var(--line)}
 .seg button.on{background:var(--accent);color:var(--ink)}
-.rate10 button{color:var(--text)}
+.rate10 button{color:var(--text);transition:background .28s,color .28s,border-color .2s}
+.hero{perspective-origin:75px 112px}
+.hero .poster{padding:0}
+@media(max-width:520px){.hero{perspective-origin:54px 81px}}
 html[data-theme] .rate10 button:hover:not(:disabled){border-color:var(--gold);box-shadow:none}
-html[data-theme] .rate10 button.sel{color:#fff;box-shadow:none}
+html[data-theme] .rate10 button.sel{color:#fff;box-shadow:none;animation:none}
 html[data-theme] :is(.kb,.tile,.item,.scard) .poster{box-shadow:none}
 .poster.ld{background:linear-gradient(100deg,var(--panel2) 30%,color-mix(in srgb,var(--panel2) 70%,var(--panel)) 50%,var(--panel2) 70%);background-size:200% 100%}
 html[data-theme] .sk{background:linear-gradient(90deg,rgba(247,242,230,.1) 25%,rgba(247,242,230,.18) 37%,rgba(247,242,230,.1) 63%);background-size:400% 100%}
@@ -912,6 +915,9 @@ html[data-theme=light] .wartb img.in{opacity:.26}
 .wph h3{margin:0}
 .wph .wpe{gap:8px 14px}
 .wph .wpe .big{font-size:1.5rem}
+.wpe .big,.sheetbox .big{font-variant-numeric:tabular-nums;transition:color .5s}
+.wpv .wpe .big{min-width:1.5em;text-align:right}
+.wcd .avg{transition:background .5s}
 .wpv{display:flex;align-items:center;gap:18px 40px;min-height:6.4rem}
 .wpv .votes{flex:1 1 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:0}
 .wpv .pw{display:flex;flex-direction:column;align-items:center;min-width:0}
@@ -951,10 +957,10 @@ html[data-theme=light] .wday.now{color:var(--text)}
 .pkp .kb .poster{border-radius:4px}
 .pkp .kb>.avg{top:6px;right:6px;min-width:0;padding:2px 4px;font-size:.74rem;border-radius:5px}
 .pkp .kb>.cr{left:6px;top:6px;width:18px;height:18px;font-size:.7rem}
-#view[data-r=home] .pw:not(.flip) .vote,#view[data-r=home] .rate10 button.sel{animation:none}
+#view[data-r=home] .pw:not(.flip) .vote{animation:none}
 .wgh *{animation:none!important}
 .wgh{position:absolute;z-index:3;pointer-events:none}
-.wgh .wpan{height:100%;margin:0;background:none!important;border-color:transparent!important;box-shadow:none}
+.wgh .wpan{height:100%;max-height:none;margin:0;background:none!important;border-color:transparent!important;box-shadow:none}
 .wgh *{visibility:hidden}
 .wgh .go,.wgh .go *{visibility:visible}
 @keyframes fadein{from{opacity:0}}
@@ -993,14 +999,21 @@ html[data-theme] .tile:hover{border-color:var(--gold);box-shadow:none}
 .fgt>div>b:first-child{margin-right:7px;font-size:1.12rem;letter-spacing:-.015em}
 .fgs{--hm:0%;display:flex;flex:none;align-items:baseline;gap:10px}
 .fgs>b{font-size:1.5rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.fgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-.fgl .fdr{display:flex;align-items:center;min-height:2rem;padding:0;border:0}
-.fgl .fdr.wide{grid-column:1/-1;padding:4px 0}
-.fgl .fda{flex:none;width:1.5rem;height:1.5rem;margin-right:9px;border-width:1.5px;font-size:.68rem}
+.fgl{display:grid;grid-auto-flow:column;grid-template:repeat(var(--r),auto)/repeat(2,minmax(0,1fr));gap:0 20px}
+:is(.fgl,.fgw) .fdr{display:flex;align-items:center;min-height:2rem;padding:0;border:0}
+.fgw .fdr{padding:4px 0}
+:is(.fgl,.fgw) .fda{flex:none;width:1.5rem;height:1.5rem;margin-right:9px;border-width:1.5px;font-size:.68rem}
 .fgl .fdm{flex:0 1 auto;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fgl .wide .fdm{overflow:visible;white-space:normal}
+.fgw .fdm{flex:0 1 auto;font-size:.92rem}
 .fdl .fdw{margin:0 0 0 9px}
 .fdl .fda:not([style]){background:none;border:1px solid var(--gl);color:var(--gm)}
+.fdl button.fda:not([style]):hover{border-color:var(--gold);color:var(--gold)}
+.fdo{font-weight:500}
+.fdw{position:relative;cursor:default}
+.fdw>span{transition:opacity .18s}
+.fdw::after{content:attr(data-x);position:absolute;left:0;top:0;color:var(--text);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s}
+.fdw:hover>span{opacity:0}
+.fdw:hover::after{opacity:1}
 .fdl .fda svg{width:.9rem;height:.9rem}
 .fdl .fdx{width:26px;height:26px;margin:0 0 0 auto;transition:opacity .15s}
 html[data-theme] .fdl .fdg{--text:var(--gt);--mute:var(--gm);--line:var(--gl);border:0!important;border-top:1px solid var(--gl)!important;border-radius:0;background:none!important;padding:10px 0}
@@ -1009,6 +1022,9 @@ html[data-theme] .fdl .fdr:hover{background:none}
 .fdl .fdg .fda{justify-self:center;width:1.9rem;height:1.9rem;margin:0}
 .fdl .fdg .fdm{padding-left:18px;font-size:.95rem}
 @media(any-hover:hover){.fdl .fdr:not(:hover) .fdx:not(:focus-visible){opacity:0}}
+.logpg .btn>span{font-weight:600}
+.logpg .btn{gap:.3em}
+.logpg>.mute{padding:0 10px}
 .fdj form{align-items:center}
 html[data-theme] .xb.good b{color:var(--good)}
 html[data-theme] .xb.mid b{color:var(--mid)}
@@ -1050,7 +1066,8 @@ footer.foot>div{margin:0!important}
 .hsea{margin-bottom:calc(18px + var(--air))}
 .wkw{flex:none;margin-top:auto}
 .wcd{padding-bottom:calc(26px + var(--air)*.3)}
-#view[data-r=home]>.wpan{flex:1 0 auto;display:flex;flex-direction:column;max-height:44rem;margin-bottom:auto}
+#view[data-r=home]>.wpan{flex:1 0 auto;max-height:44rem;margin-bottom:auto}
+:is(#view[data-r=home],.wgh)>.wpan{display:flex;flex-direction:column}
 .wp1{flex:1 1 auto;align-content:center;padding:calc(22px + var(--air)*.4) 30px calc(24px + var(--air)*.4)}
 .wpl>.mute{min-height:1.45em}
 .wp2{flex:1 1 auto;display:flex;flex-direction:column;padding:calc(18px + var(--air)*.4) 30px calc(20px + var(--air)*.4)}
@@ -1134,7 +1151,9 @@ footer.foot{padding:0 14px 24px}
 .fgr{grid-template-columns:3.8rem minmax(0,1fr);gap:0 14px;padding:15px 0}
 .fgs .mute{display:none}
 .fdl .fdg .fdr{grid-template-columns:3.8rem minmax(0,auto) auto 1fr}
-.fgl{grid-template-columns:minmax(0,1fr)}
+.fgl{grid-auto-flow:row;grid-template:none/minmax(0,1fr)}
+:is(.fgw,.fdg) .fdw::after{left:auto;right:0;background:var(--bg)}
+.logpg .btn>span{display:none}
 .fdl .fdg .fdm{padding-left:14px}
 .devp{position:static;transform:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:none;margin:0 14px 16px;padding:12px;border-radius:16px}
 .simb{flex-wrap:wrap;justify-content:center;width:100%}
@@ -1203,7 +1222,7 @@ html[data-theme][data-fx=may4] .wm{text-shadow:1px 1px 0 #1c5bd8,2px 2px 0 #4db8
   <nav class="nav" id="nav"></nav>
   <div class="mebox"><a class="me" id="me" href="#/settings"></a><button class="vsw" id="vsw" type="button" hidden></button><button class="gear sr" id="srch" type="button" aria-label="Suche" title="Suche (Taste /)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><a class="gear" id="gear" href="#/settings" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 </div></div>
-<canvas id="fx" aria-hidden="true"></canvas><canvas id="fxc" aria-hidden="true"></canvas><canvas id="fxr" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas><canvas id="fxc" aria-hidden="true"></canvas>
 <div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <div id="online" hidden></div>
 <main id="view"><div class="skel" aria-hidden="true"><div class="sk" style="height:34px;width:46%;margin-bottom:16px"></div><div class="sk" style="height:250px;margin-bottom:18px"></div><div class="sk" style="height:22px;width:32%;margin-bottom:12px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px"></div></div></main>
@@ -1256,6 +1275,7 @@ const SIM_LEN = 189 * 3600000;
 const RATED = new Map();
 const SCENE = { map: null, off: false, miss: new Set(), run: new Map(), pre: new Map(), ahead: 0, t0: 0, hero: "" };
 const HF = { raw: null, ev: null, t: 0, busy: false, err: false, strip: "" };
+const ROLL = { list: [], raf: 0 };
 const NAVI = {
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.5V19a1.3 1.3 0 0 0 1.3 1.3h9.8a1.3 1.3 0 0 0 1.3-1.3V9.5"/><path d="M10.3 11.6v5.2l4.3-2.6z" fill="currentColor" stroke-width="1"/>',
   feed: '<path d="M2.8 12.5h4L9.5 5l4.7 14 2.6-6.5h4.4"/>',
@@ -1950,88 +1970,6 @@ function fxcFrame(now) {
   else { FXC.raf = 0; FXC.cv.width = FXC.cv.height = 0; }
 }
 setInterval(fxSync, 60000);
-const FXR = { cv: null, ctx: null, parts: [], raf: 0, last: 0, t: 0, kind: "", tx: 0, ty: 0, tw: 0, th: 0, sp: [] };
-function fxRTarget() {
-  const top = stack[stack.length - 1];
-  const p = (top || document).querySelector(".hero .poster") || document.querySelector(".hero .poster");
-  const r = p ? p.getBoundingClientRect() : null;
-  if (r && r.width && r.bottom > 0 && r.top < window.innerHeight) return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
-  return { x: window.innerWidth / 2, y: window.innerHeight * 0.35, w: 120, h: 160 };
-}
-function fxRStart(kind) {
-  try {
-    if (fxOff() || S.viewer) return;
-    if (!FXR.cv) { FXR.cv = document.getElementById("fxr"); FXR.ctx = FXR.cv.getContext("2d"); }
-    const dpr = fxDpr(), w = window.innerWidth, h = window.innerHeight;
-    FXR.cv.width = Math.round(w * dpr); FXR.cv.height = Math.round(h * dpr);
-    FXR.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    FXR.w = w; FXR.h = h; FXR.kind = kind; FXR.t = 0; FXR.last = 0; FXR.parts = []; FXR.sp = [];
-    const tg = fxRTarget();
-    FXR.tx = tg.x; FXR.ty = tg.y; FXR.tw = tg.w; FXR.th = tg.h;
-    if (kind === "popcorn") {
-      const x0 = Math.max(0, tg.x - Math.max(tg.w * 1.6, 160)), x1 = Math.min(w, tg.x + Math.max(tg.w * 1.6, 160));
-      for (let i = 0; i < 70; i++) FXR.parts.push({ x: x0 + Math.random() * (x1 - x0), y: -Math.random() * 260 - 10, v: 160 + Math.random() * 160, r: Math.random() * 6, vr: (Math.random() - 0.5) * 7, s: 6 + Math.random() * 5, ph: Math.random() * 6.28 });
-    } else {
-      for (let i = 0; i < 26; i++) { const a = Math.random() * 6.283, v = 50 + Math.random() * 150; FXR.sp.push({ vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, r: 2 + Math.random() * 6 }); }
-    }
-    if (!FXR.raf) FXR.raf = requestAnimationFrame(fxRFrame);
-  } catch (e) {}
-}
-function fxKernel(c, x, y, s, rot) {
-  c.save(); c.translate(x, y); c.rotate(rot);
-  c.fillStyle = "#fff3c9";
-  [[-1, 0], [0.8, -0.6], [0.3, 0.9], [-0.2, -0.9], [1, 0.6]].forEach((a) => { c.beginPath(); c.arc(a[0] * s * 0.5, a[1] * s * 0.5, s * 0.55, 0, 6.283); c.fill(); });
-  c.fillStyle = "#f2c14e"; c.beginPath(); c.arc(s * 0.35, s * 0.25, s * 0.28, 0, 6.283); c.fill();
-  c.restore();
-}
-function fxTomato(c, x, y, s, rot) {
-  c.save(); c.translate(x, y); c.rotate(rot);
-  c.fillStyle = "#e0301e"; c.beginPath(); c.arc(0, 0, s, 0, 6.283); c.fill();
-  c.fillStyle = "#2f8a3a";
-  for (let i = 0; i < 5; i++) { c.save(); c.rotate(i * 1.2566); c.beginPath(); c.ellipse(0, -s * 0.8, s * 0.18, s * 0.38, 0, 0, 6.283); c.fill(); c.restore(); }
-  c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.arc(-s * 0.35, -s * 0.3, s * 0.2, 0, 6.283); c.fill();
-  c.restore();
-}
-function fxRFrame(now) {
-  if (now - FXR.last < 12) { FXR.raf = requestAnimationFrame(fxRFrame); return; }
-  const dt = Math.min((now - (FXR.last || now)) / 1000, 0.05);
-  FXR.last = now; FXR.t += dt;
-  const c = FXR.ctx, t = FXR.t;
-  c.clearRect(0, 0, FXR.w, FXR.h);
-  let more = false;
-  if (FXR.kind === "popcorn") {
-    FXR.parts.forEach((p) => {
-      const y = p.y + p.v * t + 120 * t * t;
-      if (y < FXR.h + 20) { more = true; if (y > -20) fxKernel(c, p.x + Math.sin(t * 3 + p.ph) * 8, y, p.s, p.r + p.vr * t); }
-    });
-  } else {
-    const fly = 0.5;
-    if (t < fly) {
-      const u = t / fly, sx = FXR.tx > FXR.w / 2 ? FXR.w + 20 : -20, sy = FXR.h + 20;
-      fxTomato(c, sx + (FXR.tx - sx) * u, sy + (FXR.ty - sy) * u - Math.sin(u * Math.PI) * 90, 15, u * 14);
-      more = true;
-    } else {
-      const u = t - fly;
-      if (u < 2.4) {
-        more = true;
-        c.globalAlpha = Math.max(0, 1 - u / 2.4);
-        c.fillStyle = "#c42617";
-        const R = Math.min(FXR.tw, FXR.th) * 0.28 + u * 8;
-        c.beginPath(); c.arc(FXR.tx, FXR.ty, R, 0, 6.283); c.fill();
-        FXR.sp.forEach((q) => { c.beginPath(); c.arc(FXR.tx + q.vx * u * 0.45, FXR.ty + q.vy * u * 0.45 + u * u * 55, q.r, 0, 6.283); c.fill(); });
-        c.fillStyle = "#9a1c10";
-        c.beginPath(); c.arc(FXR.tx - R * 0.25, FXR.ty - R * 0.2, R * 0.28, 0, 6.283); c.fill();
-        c.globalAlpha = 1;
-      }
-    }
-  }
-  if (more) FXR.raf = requestAnimationFrame(fxRFrame);
-  else { FXR.raf = 0; FXR.cv.width = FXR.cv.height = 0; }
-}
-function fxRate(score) {
-  if (score >= 9) fxRStart("popcorn");
-  else if (score <= 2) fxRStart("tomato");
-}
 const RETRO = { seq: ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"], pos: 0 };
 function retroApply() { if (LS.get("wk_retro", "") === "on") document.documentElement.setAttribute("data-retro", ""); else document.documentElement.removeAttribute("data-retro"); glowSync(); }
 function retroPixels() {
@@ -2314,14 +2252,8 @@ async function posterFlip(box) {
   await new Promise((ok) => { const t = new Image(); t.onload = t.onerror = ok; t.src = target; });
   PALT.busy = true;
   if (fxOff()) { im.src = target; PALT.busy = false; return; }
-  im.classList.add("fl");
-  setTimeout(() => {
-    im.src = target;
-    im.classList.remove("fl"); im.classList.add("fl2");
-    void im.offsetWidth;
-    im.classList.remove("fl2"); im.classList.add("fl3");
-    setTimeout(() => { im.classList.remove("fl3"); PALT.busy = false; }, 240);
-  }, 230);
+  await posterTurn(box, im, target).catch(() => { im.src = target; });
+  PALT.busy = false;
 }
 document.addEventListener("click", (e) => {
   const p = e.target && e.target.closest ? e.target.closest(".hero .poster[data-fid]") : null;
@@ -3494,7 +3426,9 @@ function paintFilm(el, f) {
   if (el.dataset.shown === String(f.id) && typeof el.html === "string") {
     if (h === el.html) return;
     const fk = body.contains(document.activeElement) ? focusKey(document.activeElement) : null;
+    const roll = filmRoll(body);
     wirePosters(patchHtml(body, el.html, h));
+    roll();
     if (fk && !body.contains(document.activeElement)) focusBack(fk, null, body);
     ariaSync();
   } else {
@@ -3826,12 +3760,39 @@ function simFeed(raw) {
   p.list.slice(0, SIM.step + 1).forEach((x) => { if (x.k === "rate") { if (r.has(x.m)) add(x.t, "rate", p.film, x.m); } else if (x.k === "pick") add(x.t, "pick", p.next.id, x.m); else if (x.k === "reveal") add(x.t, "reveal", p.film); });
   add(p.start - 86400000 * 3 + 68000000, "pick", p.film, (S.fm.get(p.film) || {}).picked_by);
   const old = (raw || []).filter((e) => Date.parse(e.at) < p.start && e.f !== p.film && e.id > 0);
-  if (p.before && !old.some((e) => e.f === p.before.id && e.k === "rate")) {
-    const rnd = simRnd(p.rnd * 31 + 7), a = berlinInstant(p.before.week_start, 0), z = berlinInstant(addDays(p.before.week_end || addDays(p.before.week_start, 6), 1), DEADLINE_HOUR), who = simMix([...(S.r.get(p.before.id) || new Map()).keys()], rnd), at = simTimes(who.length, a, z, SIM_LEN);
-    who.forEach((id, i) => add(at[i], "rate", p.before.id, id));
-    add(z + 240000, "reveal", p.before.id);
-  }
   return out.concat(old).sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id);
+}
+function simPast() {
+  const cur = S.fm.get(SIM.plan.film), reg = S.data.seasons.filter((s) => s.kind === "season"), last = (f) => f.week_end || addDays(f.week_start, 6), out = [];
+  const add = (t, k, f, m, s) => out.push({ id: 7000000 + out.length, at: new Date(t).toISOString(), k, f: f || null, m: m || null, s: s || null, i: null, n: "" });
+  reg.slice(-3).forEach((s, i, all) => {
+    const l = weekFilms(s).filter((f) => f.week_start && f.week_start < cur.week_start);
+    if (l.length) add(berlinInstant(l[0].week_start, 0) - 259200000, "season_start", null, null, s.id);
+    l.forEach((f) => {
+      const rnd = simRnd(f.id * 31 + 7), a = berlinInstant(f.week_start, 0), z = berlinInstant(addDays(last(f), 1), DEADLINE_HOUR), who = simMix([...(S.r.get(f.id) || new Map()).keys()].filter((id) => S.m.has(id)), rnd), at = simTimes(who.length, a, z, SIM_LEN);
+      add(a - 18000000 - Math.floor(rnd() * 2.5) * 86400000, "pick", f.id, f.picked_by);
+      who.forEach((id, k) => add(at[k], "rate", f.id, id));
+      add(z + 240000, "reveal", f.id);
+    });
+    if (l.length && i < all.length - 1) add(berlinInstant(addDays(last(l[l.length - 1]), 1), DEADLINE_HOUR) + 900000, "season_end", null, null, s.id);
+  });
+  return out;
+}
+function feedCut(ev, c, newer, older) {
+  const up = c[0] === "a" || c === "start", end = up ? ev[0] : ev[ev.length - 1];
+  if (!end || !end.f || !(up ? newer : older)) return { ev, newer, older };
+  const ids = ev.map((e) => e.f), rest = up ? ev.slice(ids.lastIndexOf(end.f) + 1) : ev.slice(0, ids.indexOf(end.f));
+  return rest.length < 40 ? { ev, newer, older } : { ev: rest, newer: newer || up, older: older || !up };
+}
+function simPage(c) {
+  const all = feedMine(simFeed([]).concat(simPast()).sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id)), q = feedQuery(c), N = 100, cut = (q.after || q.before || "").split("~");
+  const past = (e) => e.at < cut[0] || (e.at === cut[0] && e.id < +cut[1]), same = (e) => e.at === cut[0] && e.id === +cut[1];
+  let from = 0;
+  if (q.last) from = Math.max(0, all.length - N);
+  else if (q.after) from = Math.max(0, all.filter((e) => !past(e) && !same(e)).length - N);
+  else if (q.before) { from = all.findIndex(past); if (from < 0) from = Math.max(0, all.length - N); }
+  const events = all.slice(from, from + N), z = all[all.length - 1];
+  return { events, newer: from > 0, older: from + N < all.length, first: z ? z.at : "" };
 }
 function simSeen(seen) {
   const p = SIM.plan;
@@ -3853,7 +3814,13 @@ function simSet(n) {
   S.wk = "";
   takeData(SIM.base);
   S.seen = simSeen(SIM.seen || {});
-  if (FD.raw) FD.ev = feedMine(simFeed(FD.raw));
+  if (SIM.on && SIM.plan) {
+    const d = simPage(FD.cur);
+    Object.assign(FD, feedCut(d.events, FD.cur, d.newer, d.older), { first: d.first, k: FD.cur, t: Date.now(), err: false });
+  } else {
+    Object.assign(FD, { ev: null, k: null, t: 0 });
+    if (S.route === "feed") feedLoad();
+  }
   renderChrome();
   refreshViews();
   if (S.route === "home") weekCenter(true);
@@ -3993,6 +3960,49 @@ function homeSpots() {
   }));
 }
 function homeSig(n) { return n.outerHTML.replace(/ (?:data-(?:film|fid|season)|tabindex|role)="[^"]*"/g, "").replace(/ style="left:[^"]*"/, ""); }
+function rollTexts(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
+  while (w.nextNode()) out.push(w.currentNode);
+  return out;
+}
+function rollStop(root) {
+  ROLL.list = ROLL.list.filter((x) => {
+    if (!root.contains(x.n)) return x.n.isConnected;
+    if (x.n.data === x.now) x.n.data = x.to;
+    return false;
+  });
+}
+function rollBare(t) { return t.replace(/\d+(?:,\d+)?/g, "0"); }
+function rollMix(from, to, k) {
+  const re = /\d+(?:,\d+)?/g, a = from.match(re) || [], num = (t) => parseFloat(t.replace(",", "."));
+  let i = 0;
+  return to.replace(re, (z) => { const x = num(a[i++]), v = x + (num(z) - x) * k; return z.includes(",") ? v.toFixed(1).replace(".", ",") : String(Math.round(v)); });
+}
+function rollAdd(el, was) {
+  const now = rollTexts(el), t0 = performance.now();
+  if (now.length !== was.length) return;
+  now.forEach((n, i) => {
+    if (n.data === was[i] || rollBare(n.data) !== rollBare(was[i])) return;
+    ROLL.list.push({ n, from: was[i], to: n.data, now: was[i], t0 });
+    n.data = was[i];
+  });
+  if (ROLL.list.length && !ROLL.raf) ROLL.raf = requestAnimationFrame(rollStep);
+}
+function rollStep(t) {
+  ROLL.list = ROLL.list.filter((x) => {
+    if (x.n.data !== x.now) return false;
+    const k = Math.min(1, Math.max(0, (t - x.t0) / 520)), v = k < 1 ? rollMix(x.from, x.to, 1 - Math.pow(1 - k, 3)) : x.to;
+    if (v !== x.now) x.n.data = x.now = v;
+    return k < 1;
+  });
+  ROLL.raf = ROLL.list.length ? requestAnimationFrame(rollStep) : 0;
+}
+function filmRoll(body) {
+  if (fxOff() || document.hidden) return () => {};
+  rollStop(body);
+  const was = [...body.querySelectorAll(".big,.bar2 .v")].map((n) => [n, rollTexts(n).map((x) => x.data)]);
+  return () => was.forEach(([n, t]) => { if (n.isConnected) rollAdd(n, t); });
+}
 function homeCast() {
   const p = document.querySelector("#view .wpan"), c = p && p.querySelector(".pkp");
   if (c && p.dataset.w !== HF.strip) c.scrollLeft = 0;
@@ -4002,23 +4012,26 @@ function homeCast() {
 function homeSnap() {
   const view = document.getElementById("view"), p = view.querySelector(".wpan"), row = p && p.querySelector(".pkp");
   if (!p || fxOff() || document.hidden) return null;
-  const at = homeSpots(), box = p.getBoundingClientRect();
-  at.forEach((a) => { a.html = homeSig(a.n); a.op = +getComputedStyle(a.n).opacity; });
+  rollStop(view);
+  const at = homeSpots(), box = p.getBoundingClientRect(), text = (n) => rollTexts(n).map((x) => x.data);
+  at.forEach((a) => { a.html = homeSig(a.n); a.txt = text(a.n); a.op = +getComputedStyle(a.n).opacity; });
   const copy = p.cloneNode(true);
-  return { at, cards: weekSpots(), copy, sc: row ? row.scrollLeft : 0, h: box.height, l: box.left + window.scrollX, t: box.top + window.scrollY, w: box.width };
+  return { at, key: p.dataset.w, tags: new Map([...view.querySelectorAll(".wcd .avg")].map((n) => [n.closest(".wcd").dataset.n, text(n)])), cards: weekSpots(), copy, sc: row ? row.scrollLeft : 0, h: box.height, l: box.left + window.scrollX, t: box.top + window.scrollY, w: box.width };
 }
 function homeMove(was) {
   const view = document.getElementById("view"), p = view.querySelector(".wpan");
   if (!was || !p) return;
   view.querySelectorAll("[data-t],.wcd,.wcd .kb,.wcd .wd,.wpan").forEach((n) => n.getAnimations().forEach((a) => { if (a.id === "wk") a.cancel(); }));
   weekMove(was.cards);
-  const now = homeSpots(), h = p.getBoundingClientRect().height, gone = [];
+  const now = homeSpots(), h = p.getBoundingClientRect().height, gone = [], stay = was.key === p.dataset.w, bare = (t) => rollBare(t.replace(/ style="[^"]*"/g, ""));
+  view.querySelectorAll(".wcd .avg").forEach((n) => { const t = was.tags.get(n.closest(".wcd").dataset.n); if (t) rollAdd(n, t); });
   if (Math.abs(h - was.h) > 1) glide(p, { height: was.h + "px" }, { height: h + "px" });
   now.forEach((b, k) => {
     const a = was.at.get(k), solid = !!a && /^[bm]\d/.test(k), dx = a ? a.x - b.x : 0, dy = a ? a.y - b.y : 0, far = !solid && Math.abs(dx) > 6 && Math.abs(dy) > 6;
     const still = far || k === "ex", same = !!a && a.html === homeSig(b.n) && (!far || k === "ex"), x = still ? 0 : dx, y = still ? 0 : dy;
     if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) glide(b.n, { translate: x + "px " + y + "px" }, { translate: "0 0" });
     if (a && !far && b.n.hasAttribute("data-q")) return;
+    if (a && stay && !same && !solid && !far && bare(a.html) === bare(homeSig(b.n))) { rollAdd(b.n, a.txt); return; }
     if (!same && !solid) glide(b.n, { opacity: 0 }, { opacity: 1 }, { duration: 260, delay: a ? 40 : 90, easing: "ease-in-out", fill: "backwards" });
     else if (a && a.op < 0.99) glide(b.n, { opacity: a.op }, { opacity: 1 }, { duration: 200, easing: "ease-out" });
     if (a && !same) gone.push([k, a, -x, -y]);
@@ -4127,6 +4140,18 @@ function artAhead() {
     if (f) { await artFind(f); artAhead(); }
     else if (s) artHero();
   }, 900);
+}
+async function posterTurn(box, im, url) {
+  const side = (frames, img, ms, easing) => {
+    im.animate(img, { duration: ms, easing, fill: "forwards" });
+    return box.animate(frames, { duration: ms, easing, fill: "forwards" }).finished;
+  };
+  await side([{ transform: "rotateY(90deg) rotateX(0deg)" }], [{ filter: "brightness(1)" }, { filter: "brightness(.5)" }], 250, "cubic-bezier(.5,0,.9,.6)");
+  im.src = url;
+  await im.decode().catch(() => {});
+  box.getAnimations().concat(im.getAnimations()).forEach((a) => a.cancel());
+  await side([{ transform: "rotateY(-90deg) rotateX(0deg)", offset: 0 }], [{ filter: "brightness(.5)" }, { filter: "brightness(1)" }], 380, "cubic-bezier(.1,.5,.2,1)");
+  box.getAnimations().concat(im.getAnimations()).forEach((a) => a.cancel());
 }
 async function artBoot() {
   await MORE.ready;
@@ -4323,16 +4348,18 @@ function archDecks() {
   return h;
 }
 function feedSlim(e) { return !e.n && (e.k === "rate" || e.k === "pick" || e.k === "reveal"); }
+function feedTime(at) { return '<time class="fdw" datetime="' + esc(at) + '" data-x="' + esc(new Date(at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })) + '"><span>' + feedWhen(at) + "</span></time>"; }
 function feedLine(e, v) {
   const slim = feedSlim(e), who = e.k === "rate" ? v.m : e.k === "pick" ? v.pk : null;
-  const when = '<time class="fdw" datetime="' + esc(e.at) + '" title="' + esc(new Date(e.at).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })) + '">' + feedWhen(e.at) + "</time>" + (S.admin ? '<button class="fdx" type="button" data-act="feededit" data-id="' + e.id + '" aria-label="Eintrag bearbeiten"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "");
-  const face = who ? '<button class="fda" type="button"' + feedGo("member", who) + ' tabindex="-1" aria-hidden="true" style="--mc:' + esc(who.color) + (who.avatar ? "" : ";background:" + esc(who.color) + ";color:" + textOn(who.color)) + '">' + (who.avatar ? '<img src="' + esc(who.avatar) + '" alt="">' : esc(who.name.slice(0, 1).toUpperCase())) + "</button>" : '<span class="fda"><svg viewBox="0 0 24 24" aria-hidden="true">' + (FDI[v.ic] || '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>') + "</svg></span>";
-  const text = e.n ? feedAuto(e.n, v) : e.k === "rate" ? feedLink("member", who) + ((e.i || {}).late ? ' <span class="mute small">nachträglich</span>' : "") : e.k === "pick" ? (who ? feedLink("member", who) + " hat gewählt" : "Neuer Film") : e.k === "reveal" ? "Aufgedeckt" : v.text;
+  const when = feedTime(e.at) + (S.admin ? '<button class="fdx" type="button" data-act="feededit" data-id="' + e.id + '" aria-label="Eintrag bearbeiten"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "");
+  const face = who ? '<button class="fda" type="button"' + feedGo("member", who) + ' tabindex="-1" aria-hidden="true" style="--mc:' + esc(who.color) + (who.avatar ? "" : ";background:" + esc(who.color) + ";color:" + textOn(who.color)) + '">' + (who.avatar ? '<img src="' + esc(who.avatar) + '" alt="">' : esc(who.name.slice(0, 1).toUpperCase())) + "</button>" : '<button class="fda" type="button"' + feedGo("film", v.f) + ' tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24">' + (FDI[v.ic] || '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>') + "</svg></button>";
+  const text = e.n ? feedAuto(e.n, v) : e.k === "rate" ? feedLink("member", who) + ((e.i || {}).late ? ' <span class="mute small">nachträglich</span>' : "") : e.k === "pick" ? (who ? feedLink("member", who) + " hat gewählt" : "Neuer Film") : e.k === "reveal" ? '<b class="fdk fdo"' + feedGo("film", v.f) + ' title="' + esc(v.f.title) + ' öffnen">Aufgedeckt</b>' : v.text;
   return '<div class="fdr' + (slim ? "" : " wide") + '" data-n="e' + e.id + '">' + face + '<div class="fdm">' + text + (v.badge ? " " + v.badge : "") + (e.k === "shift" && v.sub && !e.n ? '<div class="fds">' + v.sub + "</div>" : "") + "</div>" + when + "</div>";
 }
 function feedGroup(g) {
+  const slim = g.l.filter((x) => feedSlim(x[0])), wide = g.l.filter((x) => !feedSlim(x[0])), line = (l) => l.map((x) => feedLine(x[0], x[1])).join("");
   const f = g.f, s = S.sn.get(f.season_id), n = weekNo(f), open = !f.hid && f.avg !== null && g.l.some((x) => x[0].k === "reveal"), rk = feedRank(f);
-  return '<div class="fgr" data-n="g' + f.id + '"><button type="button" class="kb" data-act="film" data-film="' + f.id + '" aria-label="' + esc(f.title) + ' öffnen">' + posterBox(f) + '</button><div class="fgp"><div class="fgt"><div>' + feedLink("film", f) + ' <span class="mute small">' + (n ? "Woche " + n + " in " : "") + (s ? feedLink("season", s) : "") + (f.week_start && f.week_start > S.data.today ? ", ab " + fmtDay(f.week_start) : "") + "</span></div>" + (open ? '<div class="fgs">' + (rk ? '<span class="mute small">' + rk + "</span>" : "") + '<b style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + "</b></div>" : "") + '</div><div class="fgl">' + g.l.filter((x) => feedSlim(x[0])).concat(g.l.filter((x) => !feedSlim(x[0]))).map((x) => feedLine(x[0], x[1])).join("") + "</div></div></div>";
+  return '<div class="fgr" data-n="g' + f.id + '"><button type="button" class="kb" data-act="film" data-film="' + f.id + '" aria-label="' + esc(f.title) + ' öffnen">' + posterBox(f) + '</button><div class="fgp"><div class="fgt"><div>' + feedLink("film", f) + ' <span class="mute small">' + (n ? "Woche " + n + " in " : "") + (s ? feedLink("season", s) : "") + (f.week_start && f.week_start > S.data.today ? ", ab " + fmtDay(f.week_start) : "") + "</span></div>" + (open ? '<div class="fgs">' + (rk ? '<span class="mute small">' + rk + "</span>" : "") + '<b style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + "</b></div>" : "") + '</div><div class="fgl" style="--r:' + Math.max(3, Math.ceil(slim.length / 2)) + '">' + line(slim) + "</div>" + (wide.length ? '<div class="fgw">' + line(wide) + "</div>" : "") + "</div></div>";
 }
 function devLock() {
   closeAll();
@@ -4454,7 +4481,7 @@ function viewArchive() {
   return h;
 }
 
-const FD = { ev: null, raw: null, t: 0, busy: false, again: false, err: false, cur: "", k: null, newer: false, older: false, first: "", day: "", jump: "" };
+const FD = { ev: null, t: 0, busy: false, again: false, err: false, cur: "", k: null, newer: false, older: false, first: "", day: "", jump: "" };
 const FDAY = /^\d{4}-\d{2}-\d{2}$/;
 const FDI = {
   season_start: '<path d="M8 5.5v13l10-6.5z"/>',
@@ -4486,14 +4513,13 @@ async function feedLoad() {
   const c = FD.cur;
   let ch;
   try {
-    const d = await api("feed", feedQuery(c));
+    const sim = SIM.on && SIM.plan, d = sim ? simPage(c) : await api("feed", feedQuery(c));
     if (c === FD.cur) {
-      if (!c) FD.raw = d.events || [];
-      const ev = c ? d.events || [] : feedMine(simFeed(FD.raw)), was = [FD.ev, FD.newer, FD.older, FD.first];
-      ch = FD.err || FD.k !== c || JSON.stringify(was) !== JSON.stringify([ev, !!d.newer, !!d.older, d.first || ""]);
+      const cut = feedCut(c || sim ? d.events || [] : feedMine(d.events || []), c, !!d.newer, !!d.older), ev = cut.ev, was = [FD.ev, FD.newer, FD.older, FD.first];
+      ch = FD.err || FD.k !== c || JSON.stringify(was) !== JSON.stringify([ev, cut.newer, cut.older, d.first || ""]);
       FD.ev = ev;
-      FD.newer = !!d.newer;
-      FD.older = !!d.older && !(SIM.on && !c);
+      FD.newer = cut.newer;
+      FD.older = cut.older;
       FD.first = d.first || "";
       FD.k = c;
       FD.t = Date.now();
@@ -4519,11 +4545,11 @@ function feedPager() {
   const l = FD.ev, a = l[0], z = l[l.length - 1];
   const b = (p, label, name, on) => '<button class="btn alt sm" type="button" data-act="feedpage" data-p="' + esc(p) + '" title="' + name + '" aria-label="' + name + '"' + (on ? "" : " disabled") + ">" + label + "</button>";
   const from = z && feedDay(z.at), to = a && feedDay(a.at);
-  return '<nav class="row logpg" aria-label="Seiten" style="margin-top:16px;gap:6px;justify-content:center">' + b("", "«", "Neueste Einträge", FD.newer) + b(a ? "a~" + a.at + "~" + a.id : "", "‹", "Neuere Einträge", FD.newer) + '<span class="mute small" style="min-width:96px;text-align:center" aria-current="page">' + (!a ? "" : from === to ? fmtFull(to) : (from.slice(0, 4) === to.slice(0, 4) ? fmtDay(from) : fmtFull(from)) + " bis " + fmtFull(to)) + "</span>" + b(z ? "b~" + z.at + "~" + z.id : "", "›", "Ältere Einträge", FD.older && z) + b("start", "»", "Älteste Einträge", FD.older) + "</nav>";
+  return '<nav class="row logpg" aria-label="Seiten" style="margin-top:16px;gap:6px;justify-content:center">' + b("", "«<span> Neueste</span>", "Neueste Einträge", FD.newer) + b(a ? "a~" + a.at + "~" + a.id : "", "‹<span> Neuere</span>", "Neuere Einträge", FD.newer) + '<span class="mute small" style="min-width:96px;text-align:center" aria-current="page">' + (!a ? "" : from === to ? fmtFull(to) : (from.slice(0, 4) === to.slice(0, 4) ? fmtDay(from) : fmtFull(from)) + " bis " + fmtFull(to)) + "</span>" + b(z ? "b~" + z.at + "~" + z.id : "", "<span>Ältere </span>›", "Ältere Einträge", FD.older && z) + b("start", "<span>Älteste </span>»", "Älteste Einträge", FD.older) + "</nav>";
 }
 function feedHint() {
   const j = FD.jump;
-  if (!j || !FD.ev.length || j > feedDay(Date.now() - (S.skew || 0))) return "";
+  if (!j || !FD.ev.length || j > feedDay(clubNow())) return "";
   const first = feedDay(FD.first);
   if (j < first) return "Die Aktivität beginnt am " + fmtFull(first) + ".";
   return FD.ev.some((e) => feedDay(e.at) === j) ? "" : "Am " + fmtFull(j) + " gab es keine Einträge. Es geht mit den Tagen davor weiter.";
@@ -4537,7 +4563,7 @@ function feedWhen(at) {
 }
 setInterval(() => {
   if (S.route !== "feed" || document.hidden) return;
-  document.querySelectorAll("#view .fdw").forEach((n) => { const v = feedWhen(n.dateTime); if (n.textContent !== v) n.textContent = v; });
+  document.querySelectorAll("#view .fdw").forEach((n) => { const v = feedWhen(n.dateTime), t = n.firstElementChild || n; if (t.textContent !== v) t.textContent = v; });
 }, 60000);
 function feedRank(f) {
   if (f.sp || f.hid || f.n < 3) return "";
@@ -4595,7 +4621,7 @@ function feedPlain(v) {
 function feedRow(e, v) {
   const go = ' tabindex="-1"' + (v.f ? feedGo("film", v.f) : v.m ? feedGo("member", v.m) : feedGo("season", v.sn));
   const text = e.n ? feedAuto(e.n, v) : v.text;
-  const end = '<time class="fdw" datetime="' + esc(e.at) + '" title="' + esc(new Date(e.at).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })) + '">' + feedWhen(e.at) + "</time>" + (S.admin ? '<button class="fdx" type="button" data-act="feededit" data-id="' + e.id + '" aria-label="Eintrag bearbeiten"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "");
+  const end = feedTime(e.at) + (S.admin ? '<button class="fdx" type="button" data-act="feededit" data-id="' + e.id + '" aria-label="Eintrag bearbeiten"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "");
   if (v.big) return '<div class="fdc"' + go + '><div class="fdp"' + (v.pk ? ' style="--mc:' + esc(v.pk.color) + '"' : "") + ">" + posterBox(v.f, false) + '</div><div class="fdb"><div class="fdh">' + text + '</div><div class="fdm"><div class="fdt">' + feedLink("film", v.f) + (v.f.year ? " <span>" + v.f.year + "</span>" : "") + "</div>" + (v.sub ? '<div class="fds">' + v.sub + "</div>" : "") + "</div>" + end + "</div></div>";
   const quiet = text.includes('class="fdk"') || (v.sub && !e.n) ? ' tabindex="-1" aria-hidden="true"' : "";
   const lead = v.m ? '<button class="fda" type="button"' + feedGo("member", v.m) + (quiet || ' aria-label="Profil von ' + esc(v.m.name) + '"') + ' style="--mc:' + esc(v.m.color) + (v.m.avatar ? "" : ";background:" + esc(v.m.color) + ";color:" + textOn(v.m.color)) + '">' + (v.m.avatar ? '<img src="' + esc(v.m.avatar) + '" alt="">' : esc(v.m.name.slice(0, 1).toUpperCase())) + "</button>" : '<button class="fda" type="button"' + (v.f ? feedGo("film", v.f) : feedGo("season", v.sn)) + (quiet || ' aria-label="' + (v.f ? "Film" : "Staffel") + ' öffnen"') + '><svg viewBox="0 0 24 24">' + FDI[v.ic] + "</svg></button>";
@@ -4603,7 +4629,7 @@ function feedRow(e, v) {
 }
 function viewFeed() {
   const ready = FD.ev && FD.k === FD.cur;
-  const head = '<div class="fdj"><h1>Aktivität</h1>' + (FD.first ? '<form id="fdForm" novalidate><input type="date" id="fdDay" aria-label="Datum" min="' + feedDay(FD.first) + '" max="' + feedDay(Date.now() - (S.skew || 0)) + '" value="' + esc(FD.day) + '"><button class="btn alt sm" type="submit">Zum Datum</button></form>' : "") + "</div>";
+  const head = '<div class="fdj"><h1>Aktivität</h1>' + (FD.first ? '<form id="fdForm" novalidate><input type="date" id="fdDay" aria-label="Datum" min="' + feedDay(FD.first) + '" max="' + feedDay(clubNow()) + '" value="' + esc(FD.day) + '"><button class="btn alt sm" type="submit">Zum Datum</button></form>' : "") + "</div>";
   if (!ready) return head + (FD.err ? '<div class="err">Die Aktivität konnte nicht geladen werden. <button class="btn alt sm" type="button" data-act="feedretry" style="margin-left:8px">Erneut versuchen</button></div>' : '<div class="skel" aria-hidden="true">' + '<div class="sk" style="height:62px;margin-bottom:10px"></div>'.repeat(4) + "</div>");
   const list = FD.ev.map((e) => [e, feedInfo(e)]).filter((x) => x[1] && !UNDO.feed.has(x[0].id));
   if (!list.length && !FD.newer && !FD.older) return head + '<div class="card">' + emptyArt("week", "Noch keine Aktivität.") + "</div>";
@@ -6404,10 +6430,9 @@ const H = {
     S.lastRate = { fid, sc, t: Date.now() };
     const newSc = myScore(S.fm.get(fid)) === sc ? null : sc, late = !S.admin && !!sn1 && !!sn1.closed;
     if (newSc === null) { rateUndo(fid, S.me.id, null, false, "Deine Bewertung ist weg."); return; }
-    if (late) { rateUndo(fid, S.me.id, sc, true, "Note " + sc + " eingetragen, in zehn Sekunden ist sie fest."); fxRate(sc); return; }
+    if (late) { rateUndo(fid, S.me.id, sc, true, "Note " + sc + " eingetragen, in zehn Sekunden ist sie fest."); return; }
     setRating(fid, S.me.id, newSc);
     say(newSc === null ? "Bewertung entfernt" : "Bewertung " + newSc + " von 10 gespeichert");
-    if (newSc !== null) fxRate(newSc);
   },
   admrate: (t) => {
     const el = t.closest(".overlay");
