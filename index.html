@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.15">
+<meta name="build" content="2026.12.25.16">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -1328,7 +1328,15 @@ button.mgrip::before{content:"";position:absolute;inset:-7px -6px -7px -4px}
 .mgrip svg,.mmore svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .mmore{flex:none;width:40px;justify-content:center;padding-inline:0}
 .mord.drag,.mord.drag input{user-select:none;-webkit-user-select:none}
-.mord{-webkit-touch-callout:none}
+.mgrip{-webkit-touch-callout:none}
+#view .mord .mrow.pick{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.ordbar{left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;gap:8px;padding:10px 12px 12px}
+.ordbar b{padding-left:4px}
+.ordbar .row{flex-wrap:nowrap}
+.ordbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ordbar [data-dir]{flex:1;min-height:48px;justify-content:center;text-align:center;color:#fff}
+.ordbar [data-dir]:is(:hover,:focus-visible){background:var(--accent)}
+.ordbar [data-dir]:disabled{opacity:.4}
 .mord.drag .mrow{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 #view .mord .mrow.held{z-index:2;transition:none;background:var(--panel2);cursor:grabbing}
 .mord.drag button.mgrip{cursor:grabbing}
@@ -2610,7 +2618,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.15", d: "25.12.2026", items: [
+  { v: "2026.12.25.16", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
     "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel"
   ] },
@@ -3409,6 +3417,7 @@ function refreshMain(ready) {
     wirePosters(neu);
     S.viewHtml = h;
     if (NAV.rec) Object.assign(NAV.rec, navView());
+    if (r === "admin") ordMark();
     if (r === "archive") archSave();
     if (r === "home") { homeCast(); homeMove(was); artSync(); }
     else if (!SOFT.hard && !stack.length) fadeIn(neu);
@@ -5698,8 +5707,8 @@ function discordStatusCard(d) {
   let warnB = "";
   const lb = set.last_backup;
   if (!lb) warnB = "Es gibt noch kein erfolgreiches automatisches Backup.";
-  else if (Date.now() - Date.parse(lb) > 40 * 86400000) warnB = "Das letzte erfolgreiche Backup ist älter als 40 Tage (" + berlinStamp(lb) + ").";
-  return '<h2>Discord-Status</h2><div class="card">' + statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Monatliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup am 1. des Monats.</div></div>';
+  else if (Date.now() - Date.parse(lb) > 8 * 86400000) warnB = "Das letzte erfolgreiche Backup ist älter als 8 Tage (" + berlinStamp(lb) + ").";
+  return '<h2>Discord-Status</h2><div class="card">' + statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Wöchentliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup montags ab 6:00 Uhr.</div></div>';
 }
 
 function memberRow(m, x) {
@@ -5732,7 +5741,7 @@ function viewAdmin() {
   h += '<div class="card madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
   const active = d.members.filter((m) => m.active), order = season ? (S.sm.get(season.id) || []) : [];
   const inn = order.map((id) => S.m.get(id)).filter((m) => m && m.active), out = active.filter((m) => !order.includes(m.id));
-  h += '<div class="card mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: am Griff ziehen oder die Zeile gedrückt halten und ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
+  h += '<div class="card mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: auf die 6 Punkte tippen oder daran ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
   if (out.length) h += (inn.length ? '<div class="msub mute small">Nicht dabei</div>' : "") + out.map((m) => memberRow(m, { on: false, season })).join("");
   const former = d.members.filter((m) => !m.active), viewers = d.viewers || [];
   if (viewers.length) h += '<div class="msub mute small">Leser</div>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span><span class="dot" style="background:' + esc(m.color) + '"></span><b class="mnl">' + esc(m.name) + '</b><span class="mute mrole">' + (m.has_code ? "" : "Code fehlt") + '</span><span class="spacer"></span><button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + esc(m.name) + '" title="Mehr">' + DOTS + "</button></div>").join("");
@@ -5838,6 +5847,8 @@ async function orderSave(ids, id) {
   softThen(() => {
     const n = document.querySelector('[data-grip="' + id + '"]');
     if (n) { n.focus({ preventScroll: true }); say(S.m.get(id).name + ", Platz " + (order.indexOf(id) + 1)); }
+    ordMark();
+    ordShow();
   });
 }
 function dragStart(row, y, touch) {
@@ -5850,36 +5861,92 @@ function dragStart(row, y, touch) {
   dragRoll();
 }
 function dragArm(box) {
+  ordMark();
   if (!box || !box.querySelector("[data-grip]")) return;
-  let x = 0, y = 0, wait = 0, far = false;
-  const stop = () => { clearTimeout(wait); wait = 0; };
+  let x = 0, y = 0, far = false;
   box.addEventListener("touchstart", (e) => {
-    stop();
+    dragEnd(false);
+    const t = e.target.closest("[data-grip]");
+    if (!t || e.touches.length !== 1) return;
+    e.preventDefault();
     far = false;
-    if (e.touches.length !== 1) { dragEnd(false); return; }
-    if (DRAG.on) return;
-    const t = e.target, row = t.closest(".mrow");
     x = e.touches[0].clientX;
     y = e.touches[0].clientY;
-    if (!row) return;
-    if (t.closest("[data-grip]")) { e.preventDefault(); dragStart(row, y, true); }
-    else if (t !== document.activeElement && !t.closest("button,label,input[type=color]")) wait = setTimeout(() => { wait = 0; if (row.isConnected && !DRAG.on) dragStart(row, y, true); }, 300);
+    dragStart(t.closest(".mrow"), y, true);
   }, { passive: false });
   box.addEventListener("touchmove", (e) => {
+    if (!DRAG.on) return;
     const p = e.touches[0];
-    if (Math.hypot(p.clientX - x, p.clientY - y) > 8) { far = true; stop(); }
-    if (DRAG.on) { if (e.cancelable) e.preventDefault(); ptr.on = false; dragMove(p.clientY); }
+    if (Math.hypot(p.clientX - x, p.clientY - y) > 8) far = true;
+    if (e.cancelable) e.preventDefault();
+    ptr.on = false;
+    dragMove(p.clientY);
   }, { passive: false });
   box.addEventListener("touchend", (e) => {
-    stop();
-    if (!DRAG.on) return;
+    const g = DRAG.on;
+    if (!g) return;
     if (e.cancelable) e.preventDefault();
-    dragEnd(true);
-    if (!far && e.target.dataset.act === "mname") e.target.focus();
+    dragEnd(far);
+    if (!far) ordOpen(+g.rows[g.i].dataset.mid);
   }, { passive: false });
-  box.addEventListener("touchcancel", () => { stop(); dragEnd(false); });
+  box.addEventListener("touchcancel", () => dragEnd(false));
   box.addEventListener("contextmenu", (e) => { if (DRAG.on && DRAG.on.touch) e.preventDefault(); });
 }
+const ORD = { id: 0, el: null, q: Promise.resolve() };
+function ordClose() {
+  const m = ORD.el;
+  if (!m) return;
+  ORD.el = null;
+  ORD.id = 0;
+  m.classList.remove("in");
+  m.inert = true;
+  setTimeout(() => m.remove(), fxOff() ? 0 : 160);
+  document.querySelectorAll(".mrow.pick").forEach((n) => n.classList.remove("pick"));
+}
+function ordMark() {
+  if (!ORD.el) return;
+  const o = memberOrder(), i = o.indexOf(ORD.id), row = document.querySelector('.mord [data-mid="' + ORD.id + '"]');
+  if (S.route !== "admin" || i < 0 || !row) { ordClose(); return; }
+  document.querySelectorAll(".mrow.pick").forEach((n) => { if (n !== row) n.classList.remove("pick"); });
+  row.classList.add("pick");
+  ORD.el.querySelector("b").textContent = S.m.get(ORD.id).name + ", Platz " + (i + 1);
+  const l = ORD.el.querySelectorAll("[data-dir]");
+  l[0].disabled = !i;
+  l[1].disabled = i === o.length - 1;
+}
+function ordShow() {
+  const row = document.querySelector(".mrow.pick");
+  if (!ORD.el || !row) return;
+  const r = row.getBoundingClientRect(), low = ORD.el.getBoundingClientRect().top - 12, v = r.top < 80 ? r.top - 80 : r.bottom > low ? r.bottom - low : 0;
+  if (v) window.scrollBy(0, v);
+}
+function ordOpen(id) {
+  if (!ORD.el) {
+    const m = document.createElement("div");
+    m.className = "mpop ordbar";
+    m.setAttribute("role", "group");
+    m.setAttribute("aria-label", "Reihenfolge ändern");
+    m.innerHTML = '<div class="row"><b></b><button type="button" data-end>Fertig</button></div><div class="row"><button type="button" class="btn" data-dir="-1">Nach oben</button><button type="button" class="btn" data-dir="1">Nach unten</button></div>';
+    m.addEventListener("click", (e) => {
+      if (e.target.closest("[data-end]")) { ordClose(); return; }
+      const t = e.target.closest("[data-dir]"), who = ORD.id;
+      if (t) ORD.q = ORD.q.then(() => moveMember(who, +t.dataset.dir)).catch(() => {});
+    });
+    document.body.appendChild(m);
+    ORD.el = m;
+    void m.offsetWidth;
+    m.classList.add("in");
+  }
+  ORD.id = id;
+  ordMark();
+  ordShow();
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-grip]");
+  if (t && e.pointerType !== "mouse") ordOpen(+t.dataset.grip);
+  else if (ORD.el && !ORD.el.contains(e.target)) ordClose();
+});
+window.addEventListener("hashchange", ordClose);
 document.addEventListener("pointerdown", (e) => {
   const t = e.target.closest && e.target.closest("[data-grip]");
   if (!t || e.pointerType === "touch" || e.button || DRAG.on) return;
@@ -5892,6 +5959,7 @@ document.addEventListener("pointerup", () => { if (DRAG.on && !DRAG.on.touch) dr
 document.addEventListener("pointercancel", () => { if (DRAG.on && !DRAG.on.touch) dragEnd(false); });
 document.addEventListener("keydown", (e) => {
   if (DRAG.on && e.key === "Escape") { e.stopPropagation(); dragEnd(false); return; }
+  if (ORD.el && e.key === "Escape") { e.stopPropagation(); ordClose(); return; }
   const t = e.target.closest && e.target.closest("[data-grip]"), v = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
   if (t && v) { e.preventDefault(); moveMember(+t.dataset.grip, v); }
   if (e.target.dataset && e.target.dataset.act === "mname") {
