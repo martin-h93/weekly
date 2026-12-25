@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.12">
+<meta name="build" content="2026.12.25.13">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -1591,20 +1591,23 @@ function errText(e) {
 const SLOW = /^(tmdb_(match|cast|posters)|more_fetch|ext_fetch|import_|restore_|backup_)/;
 function limit(action) { return AbortSignal.timeout ? AbortSignal.timeout(SLOW.test(action) ? 60000 : 20000) : undefined; }
 async function api(action, payload, get, keep) {
+  const pass = LS.get("wk_pass", "");
   if (!S.api || !S.code) { const e = new Error("login"); e.login = true; throw e; }
   let res;
   try {
-    if (get) {
+    if (get && !pass) {
       const u = new URL(S.api);
       u.searchParams.set("action", action);
       res = await fetch(u.toString(), { signal: limit(action), headers: { "X-Code": S.code } });
     } else {
-      res = await fetch(S.api, { method: "POST", keepalive: !!keep, signal: limit(action), headers: { "X-Code": S.code, "Content-Type": "application/json" }, body: JSON.stringify({ action, ...(payload || {}) }) });
+      res = await fetch(S.api, { method: "POST", keepalive: !!keep, signal: limit(action), headers: { "X-Code": S.code, "Content-Type": "application/json" }, body: JSON.stringify({ action, ...(payload || {}), pass: pass || undefined }) });
     }
   } catch (e) { throw new Error("net"); }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 || data.error === "member_inactive") { const e = new Error(data.error === "member_inactive" ? data.error : "unauthorized"); S.lost = e.message; e.login = true; throw e; }
   if (!res.ok) throw new Error(data.error || String(res.status));
+  if (action === "data" && data.pass !== pass) { if (data.pass) LS.set("wk_pass", data.pass); else LS.del("wk_pass"); }
+  delete data.pass;
   return data;
 }
 
@@ -2605,7 +2608,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.12", d: "25.12.2026", items: [
+  { v: "2026.12.25.13", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -6820,7 +6823,7 @@ const H = {
   clearrate: () => { S.f.rb = ""; S.f.rs = ""; S.f.limit = 80; render(); },
   archfilter: (t) => archJump({ sort: "best", [t.dataset.k]: t.dataset.v }),
   distfilter: (t) => archJump({ rb: t.dataset.m, rs: t.dataset.s }),
-  logout: async () => { undoFlush(); await UNDO.q; addonDrop(); moreDrop(); navDrop(); LS.del("wk_code"); S.code = ""; S.data = null; $("#view").innerHTML = ""; const ob = $("#online"); ob.hidden = true; ob.dataset.key = ""; showLogin("Abgemeldet."); },
+  logout: async () => { undoFlush(); await UNDO.q; addonDrop(); moreDrop(); navDrop(); LS.del("wk_code"); LS.del("wk_pass"); S.code = ""; S.data = null; $("#view").innerHTML = ""; const ob = $("#online"); ob.hidden = true; ob.dataset.key = ""; showLogin("Abgemeldet."); },
   retry: () => bootSafe(),
   kflip: (t) => { S.kflip = S.kflip || {}; const k = t.dataset.k; S.kflip[k] = !S.kflip[k]; t.classList.toggle("back", S.kflip[k]); t.setAttribute("aria-pressed", String(S.kflip[k])); t.title = "Antippen für " + (S.kflip[k] ? "die Ansicht" : "die Zahlen"); },
   member: (t, e) => { e.stopPropagation(); closeAll(); location.hash = "#/user/" + memberSlug(S.m.get(+t.dataset.id)); },
@@ -6944,9 +6947,10 @@ const H = {
   glnew: async () => { if (!(await ask({ t: "Neuen Gast-Link erzeugen?", s: "Der alte Link funktioniert danach nicht mehr.", y: "Neuen Link erzeugen" }))) return; await mutate("guest_link", { op: "regenerate" }, "Neuer Gast-Link erzeugt"); },
   gloff: () => { undoable({ msg: "Gast-Link deaktiviert.", action: "guest_link", payload: { op: "disable" }, apply: (d) => { if (d.settings) delete d.settings.guest_code; } }); },
   glcopy: async () => { const i = $("#glUrl"); if (!i) return; try { await navigator.clipboard.writeText(i.value); toast("Link kopiert"); } catch (e) { i.select(); toast("Bitte mit Strg+C kopieren"); } },
-  mguest: async (t) => {
-    const m = S.m.get(+t.dataset.id);
-    await mutate("member_update", { id: m.id, role: m.role === "guest" ? "member" : "guest" }, m.role === "guest" ? m.name + " ist wieder Mitglied" : m.name + " ist jetzt Gast");
+  mguest: (t) => {
+    const m = S.m.get(+t.dataset.id), role = m.role === "guest" ? "member" : "guest", open = S.data.seasons.filter((s) => s.kind === "season" && !s.closed && inSeason(s, m.id)).map((s) => s.id);
+    const film = role === "guest" && S.data.films.some((f) => f.picked_by === m.id && open.includes(f.season_id) && f.week_start > S.data.today && !(S.r.get(f.id) || new Map()).size);
+    undoable({ msg: m.name + (role === "guest" ? " ist jetzt Gast" + (film ? ", der eingetragene Film ist zurückgestellt." : ".") : " ist jetzt Mitglied."), action: "member_update", payload: { id: m.id, role }, apply: (d) => { d.members.forEach((x) => { if (x.id === m.id) x.role = role; }); if (role === "guest") open.forEach((s) => pullFilms(d, s, m.id)); } });
   },
   mdeact: (t) => {
     const m = S.m.get(+t.dataset.id);
@@ -7126,6 +7130,13 @@ const H = {
 };
 
 function lastAdmin(m) { return m.role === "admin" && m.active && S.data.members.filter((x) => x.active && x.role === "admin").length === 1; }
+function pullFilms(d, sid, id) {
+  d.films.filter((f) => f.season_id === sid && f.picked_by === id && f.week_start > d.today && !d.ratings.some((r) => r[0] === f.id)).sort((a, b) => b.week_start.localeCompare(a.week_start)).forEach((f) => {
+    const n = Math.round((Date.parse(f.week_end || addDays(f.week_start, 6)) - Date.parse(f.week_start)) / 86400000) + 1;
+    d.films = d.films.filter((y) => y.id !== f.id).map((y) => y.season_id === sid && y.week_start > f.week_start ? { ...y, week_start: addDays(y.week_start, -n), week_end: addDays(y.week_end || addDays(y.week_start, 6), -n) } : y);
+    if (d.ahead) d.ahead = d.ahead.filter((y) => y.s !== sid || y.m !== id).concat({ s: sid, m: id, t: f.title, y: f.year, i: f.tmdb_id, k: f.media_type, p: f.poster });
+  });
+}
 function memberOff(d, id) {
   d.members.forEach((x) => { if (x.id === id) x.active = 0; });
   d.seasons.filter((s) => !s.closed).forEach((s) => {
@@ -7135,11 +7146,7 @@ function memberOff(d, id) {
     if (s.kind !== "season" || !d.spans) return;
     const z = openFrom(d, s.id), run = d.spans.filter((y) => y.s === s.id && y.m === id && !y.z).pop();
     if (run) Object.assign(run, { z, p: x.pos }); else d.spans.push({ s: s.id, m: id, p: x.pos, a: null, z });
-    d.films.filter((f) => f.season_id === s.id && f.picked_by === id && f.week_start > d.today && !d.ratings.some((r) => r[0] === f.id)).sort((a, b) => b.week_start.localeCompare(a.week_start)).forEach((f) => {
-      const n = Math.round((Date.parse(f.week_end || addDays(f.week_start, 6)) - Date.parse(f.week_start)) / 86400000) + 1;
-      d.films = d.films.filter((y) => y.id !== f.id).map((y) => y.season_id === s.id && y.week_start > f.week_start ? { ...y, week_start: addDays(y.week_start, -n), week_end: addDays(y.week_end || addDays(y.week_start, 6), -n) } : y);
-      if (d.ahead) d.ahead = d.ahead.filter((y) => y.s !== s.id || y.m !== id).concat({ s: s.id, m: id, t: f.title, y: f.year, i: f.tmdb_id, k: f.media_type, p: f.poster });
-    });
+    pullFilms(d, s.id, id);
   });
 }
 async function nameSave(t) {
