@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.21">
+<meta name="build" content="2026.12.25.22">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -600,6 +600,8 @@ table.sheet th.gcol .gtag{display:block;margin:2px auto 0;width:max-content;colo
 .rlpill{display:inline-block;border:1px solid;border-radius:999px;padding:0 8px;font-size:.72rem;font-weight:700;line-height:1.55;margin-left:4px}
 #fx,#fxc,#fxr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 #fxc,#fxr{z-index:9999}
+#fx{transition:opacity .4s}
+.party #fx{opacity:0}
 .hero{perspective:700px}
 .saver{position:fixed;inset:0;z-index:99999;background:#0b0b10;overflow:hidden;opacity:0;transition:opacity 1.4s ease}
 .saver.show{opacity:1}
@@ -1522,6 +1524,238 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 .lz.mit .madd,.lz.mit>.note{padding:14px 16px}
 }
 @media(prefers-reduced-motion:reduce){.mpile,.srd i{transition:none}}
+.rb{--gap:46px}
+.rb>section,.rb>.card,.rpe{margin-top:var(--gap)}
+.rco{display:inline-grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;overflow:hidden;font-style:normal;font-weight:800;font-size:.95rem;line-height:1}
+.rco img{width:100%;height:100%;object-fit:cover}
+.rco.c{background:var(--back);color:#f7f2e6}
+.rco.c svg{width:76%}
+.rhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 30px;align-items:start}
+.rht h1{margin:0;font-size:2.5rem;line-height:1.1;letter-spacing:-.03em}
+.rht h1 span{font-weight:400;color:var(--gm)}
+.rht p{margin-top:8px;font-size:1.06rem;color:var(--gm)}
+.rhs{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.rhs select{width:auto;min-width:9rem;padding:8px 12px}
+.rwh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 4px;padding-top:14px;border-top:1px solid var(--gl)}
+.rwh a{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;color:var(--gm);font-size:.86rem;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.rwh a:hover{color:var(--gt);background:rgba(247,242,230,.08)}
+.rwh a.on{background:var(--panel);color:var(--pt)}
+.rwh .rco{width:1.8rem;height:1.8rem;font-size:.82rem}
+.rb>.rhe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:26px}
+.rb>.rhe>.rfan{align-self:start}
+.rhx h3{margin:0 0 6px;font-size:1.02rem;color:var(--gold)}
+.rhx h2{margin:0 0 14px;font-size:3.3rem;font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.rhx h2 button{font:inherit;letter-spacing:inherit;text-align:left;overflow-wrap:anywhere}
+.rhx :is(h2,li) button:hover,.rct:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.rhx .btn{margin-top:18px}
+.rhp .avg{font-size:1.5rem;min-width:58px;padding:5px 10px;border-radius:10px}
+.rhx ol{margin:22px 0 0;padding:14px 0 0 1.4rem;border-top:1px solid var(--gl);max-width:26rem;color:var(--gm)}
+.rhx li{padding:3px 0 3px 4px}
+.rhx li button{color:var(--gt);font-weight:600;text-align:left}
+.rhx li b{float:right;color:var(--gt);font-variant-numeric:tabular-nums}
+.rfan{--w:172px;position:relative;height:calc(var(--w)*1.78);perspective:1400px}
+.rfan.sm{--w:78px;width:200px;height:142px}
+.rfc{position:absolute;left:50%;top:calc(var(--w)*.1);width:var(--w);margin-left:calc(var(--w)/-2);padding:0;transform:translate(calc(var(--k)*var(--w)*.86),calc(var(--w)*.1)) rotate(calc(var(--k)*8deg));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rfc.r0{z-index:2;transform:translate(calc(var(--k)*var(--w)*.86),0) scale(1.08)}
+.rfan[style*="--n:1"] .rfc.r0{transform:none}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){.rfc:hover{z-index:3;transform:translate(calc(var(--k)*var(--w)*.86),calc(var(--w)*-.03)) rotate(calc(var(--k)*8deg)) scale(1.04)}.rfc.r0:hover{transform:translate(0,calc(var(--w)*-.05)) scale(1.1)}}
+.rff{position:relative;display:block;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .75s cubic-bezier(.4,0,.2,1) calc(var(--i)*260ms)}
+.rfan.open .rff{transform:none}
+.rfr,.rfb{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rfb{position:absolute;inset:0;transform:rotateY(180deg)}
+.rfb .kb{height:100%}
+.rfan .kb{box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 60%,#000)}
+.rfan.sm .kb{padding:3px;border-radius:7px}
+.rfan.sm .avg{top:6px;right:6px;min-width:0;padding:2px 5px;font-size:.78rem}
+.rfan.sm .cr{display:none}
+.rh2{margin:0 0 2px;font-size:1.35rem}
+.rtr{overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.rtr::-webkit-scrollbar{display:none}
+.rtw{--cw:40px;min-width:calc(var(--c)*22px + 60px);padding:34px calc(var(--cw)/2 + 4px) 0 calc(var(--cw)/2 + 30px)}
+.rtp{position:relative;height:300px}
+.rtl{position:absolute;left:calc(var(--cw)/-2 - 30px);right:calc(var(--cw)/-2 - 4px);height:1px;background:var(--gl)}
+.rtl b{position:absolute;left:0;bottom:3px;font-size:.78rem;font-weight:600;color:var(--gm)}
+.rtc{position:absolute;width:var(--cw);margin:0 0 calc(var(--cw)*-.75) calc(var(--cw)/-2);padding:0;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.rtc .kb{padding:2px;border-radius:5px;box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 50%,#000)}
+.rtc .poster{border-radius:3px}
+.rtc>b{position:absolute;left:50%;bottom:100%;translate:-50% -3px;padding:1px 6px;border-radius:6px;color:#fff;font-size:.8rem;opacity:0;transition:opacity .15s;pointer-events:none}
+.rtc:is(:hover,:focus-visible){z-index:5;transform:scale(1.5)}
+.rtc:is(:hover,:focus-visible)>b{opacity:1}
+.rtc .kb.back>span svg{width:70%}
+.rtc.no{width:14px;height:14px;margin:0 0 -7px -7px;border:2px dashed var(--gm);border-radius:50%}
+.rts{position:absolute;width:2px;margin-left:-1px;background:var(--gold);opacity:.55}
+.rta{position:absolute;width:26px;height:4px;margin:0 0 -2px -13px;border-radius:2px;background:var(--gold)}
+.rtw:has(.m){--cw:min(76px,6vw)}
+.rtx{position:relative;height:24px;margin-top:calc(var(--cw)*.75 + 8px);font-size:.8rem;color:var(--gm)}
+.rtx span{position:absolute;top:0}
+.rtx span.m{transform:translateX(-50%)}
+.rtx.rse{height:30px;margin-top:0}
+.rse a{position:absolute;top:0;padding-top:5px;border-top:3px solid var(--gl);color:var(--gm);font-weight:700;text-decoration:none;white-space:nowrap}
+.rse a:hover{color:var(--gold);border-color:var(--gold)}
+.rkey{display:flex;flex-wrap:wrap;gap:4px 18px}
+.rkey span{display:inline-flex;align-items:center;gap:7px}
+.kc1{width:10px;height:15px;border-radius:2px;background:var(--card)}
+.kc2{width:20px;height:4px;border-radius:2px;background:var(--gold)}
+.kc3{width:12px;height:12px;border:2px dashed var(--gm);border-radius:50%}
+.rb .card.rcs{display:grid;padding:0}
+.rcs.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rca{display:grid;grid-template-columns:124px minmax(0,1fr);gap:24px;padding:26px 28px}
+.rca+.rca{border-left:1px solid var(--line)}
+.rcp{align-self:start;padding:0}
+.rca>div{display:flex;flex-direction:column;min-width:0}
+.rca h3{margin:0;font-size:.9rem;font-weight:600;color:var(--mute)}
+.rct{margin:2px 0 4px;text-align:left;font-size:1.5rem;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.rca p{color:var(--mute)}
+.rcp .kb{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.rst{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:end;gap:4px;margin-top:auto;padding-top:18px}
+.rst>div{display:flex;flex-direction:column;align-items:center}
+.rsp{display:flex;flex-direction:column-reverse;align-items:center}
+.rsp .rco{width:1.7rem;height:1.7rem;font-size:.78rem;box-shadow:0 0 0 2px var(--panel)}
+.rsp .rco+.rco{margin-bottom:-.5rem}
+.rsp .dim{opacity:.38}
+.rst.rown .rsp .rco:not(.dim){box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gold);z-index:1}
+.rst>div>b{display:grid;place-items:center;width:100%;margin-top:7px;padding:3px 0;border-radius:6px;background:var(--panel2);color:var(--mute);font-size:.84rem}
+.rli{position:relative;height:calc(var(--l)*66px + 76px);margin-top:14px}
+.rli::before{content:"";position:absolute;left:0;right:0;bottom:44px;height:2px;background:var(--gl)}
+.rlp{position:absolute;bottom:calc(var(--y)*66px + 54px);display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;margin-left:-42px;padding:0;font-size:.82rem;font-weight:600}
+.rlp .rco{width:2.4rem;height:2.4rem}
+.rlp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlp:hover span{color:var(--gold)}
+.rlp.dim{color:var(--gm)}
+.rlp.dim .rco{opacity:.45}
+.rlp.rme .rco{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.rl0{position:absolute;bottom:37px;width:2px;height:16px;margin-left:-1px;background:var(--gold);font-style:normal}
+.rl0 span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.84rem;color:var(--gold)}
+.rle{position:absolute;left:0;bottom:12px;font-size:.84rem;color:var(--gm)}
+.rle.r{left:auto;right:0}
+.rpe{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding-top:22px;border-top:1px solid var(--gl)}
+.rpe>div{min-width:0;padding:0 22px}
+.rpe>div:first-child{padding-left:0}
+.rpe>div+div{border-left:1px solid var(--gl)}
+.rpe h3{margin:0 0 10px;color:var(--gm);font-weight:600;font-size:.9rem}
+.rpe p{margin-top:8px;color:var(--gm);font-size:.92rem}
+.rdu{display:flex;align-items:center;gap:4px 0;min-height:2.6rem}
+.rdu .rco{width:2.6rem;height:2.6rem;font-size:1.1rem;box-shadow:0 0 0 3px var(--bg)}
+.rdu .rco+.rco{margin-left:-.6rem}
+.rdu b{margin-left:12px;font-size:1.1rem}
+.rdu.many{flex-wrap:wrap}
+.rpk{display:flex;gap:8px;margin-top:12px}
+.rpk button{width:56px;padding:0}
+.rpk .kb{padding:2px;border-radius:6px}
+.rpk .kb .poster{border-radius:4px}
+.rpk .kb>.avg{top:4px;right:4px;min-width:0;padding:1px 4px;font-size:.7rem;border-radius:4px}
+.rpk .cr{display:none}
+.rvs{display:flex;align-items:center;gap:12px;min-height:2.6rem;font-size:.84rem;color:var(--gm)}
+.rvs span{display:flex;align-items:center;gap:7px}
+.rvs b{padding:4px 8px;border-radius:8px;color:#fff;font-size:1.05rem}
+.rvs>i{flex:0 1 34px;height:2px;background:var(--gl)}
+.rno{margin-top:30px}
+.rdk{grid-template-columns:repeat(auto-fill,98px);margin-bottom:34px}
+.rdk a{text-decoration:none}
+.rhf{justify-self:end;align-self:center;margin-right:40px}
+.rsk{display:flex;align-items:flex-end;gap:4px;flex:1;height:5.4rem}
+.rsk i{flex:1;min-height:6px;border-radius:3px 3px 0 0}
+@media(min-width:1001px){#view[data-r=home] .rhf .rfan{margin-block:-12px}}
+#view[data-r=home] .wpk>a.btn{text-decoration:none}
+.enter .rtc{animation:rbin .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*14ms)}
+@keyframes rbin{from{opacity:0;transform:translateY(-26px)}}
+@media(max-width:1180px){.rcs.n2{grid-template-columns:minmax(0,1fr)}.rca+.rca{border-left:0;border-top:1px solid var(--line)}.rpe{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}.rpe>div:nth-child(odd){padding-left:0;border-left:0}}
+@media(max-width:760px){
+.rb{--gap:34px}
+.rhd{grid-template-columns:minmax(0,1fr);gap:12px}
+.rht h1{font-size:1.75rem}
+.rht p{font-size:.95rem}
+.rhs{grid-row:1}
+.rhs select{flex:1}
+.rwh{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:12px 14px 0;scrollbar-width:none}
+.rwh::-webkit-scrollbar{display:none}
+.rwh a{flex:none}
+.rb>.rhe{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+.rhe .rfan{grid-row:1;--w:112px}
+.rhx h2{font-size:1.9rem;margin-bottom:10px}
+.rtp{height:230px}
+.rtw{--cw:36px;min-width:calc(var(--c)*20px + 80px)}
+.rtw:has(.m){--cw:42px;min-width:calc(var(--c)*46px + 60px)}
+.rtr{margin:0 -14px;padding:0 14px}
+.rca{grid-template-columns:76px minmax(0,1fr);gap:6px 14px;padding:18px 16px}
+.rca>div{display:contents}
+.rca>div>*{grid-column:2}
+.rcp{grid-row:1/4}
+.rca .rct{font-size:1.2rem}
+.rca>div>.rst{grid-column:1/-1;margin-top:0;gap:3px}
+.rsp .rco{width:1.55rem;height:1.55rem}
+.rli{height:calc(var(--l)*56px + 76px)}
+.rlp{bottom:calc(var(--y)*56px + 54px);width:54px;margin-left:-27px;font-size:.72rem}
+.rlp .rco{width:2rem;height:2rem}
+.rpe{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+.rpe>div:nth-child(n){padding:18px 0;border-left:0}
+.rpe>div+div{border-top:1px solid var(--gl)}
+.rdk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rhf{align-self:center;margin:22px 0 0}
+.rdk .dkt span{display:none}
+.rsk{gap:2px;height:4rem}
+.wpan .wpk>.btn{flex:1 1 40%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.rfc,.rff,.rtc{transition:none}.enter .rtc{animation:none}}
+@media(min-width:1001px){#view[data-r=home] .wpk>.btn{padding:.42rem 14px;font-size:.92rem}}
+.wcd[data-n=yr] .kb.back>span{font-size:1.15rem;transition:font-size .45s}.wcd.on[data-n=yr] .kb.back>span{font-size:1.7rem}
+.rmi{display:flex;align-items:center;gap:14px;padding:0;text-align:left}
+.rmi .kb{flex:none;width:64px;padding:3px;border-radius:6px}
+.rmi .kb>.avg{top:5px;right:5px;min-width:0;padding:1px 4px;font-size:.72rem;border-radius:4px}
+.rmi .cr{display:none}
+.rmi b{display:block;font-size:1.1rem;line-height:1.25}
+.rmi small{display:block;margin-top:4px;font-size:.92rem;color:var(--gm)}
+.rmi:hover b{color:var(--gold)}
+.rhx a.btn{text-decoration:none}
+.wpan.gift{overflow:hidden}
+.rgf,.rgk{--rib:#f3ead6;--ribd:#cdbf9f;--pap:radial-gradient(circle at 50% 50%,rgba(247,242,230,.2) 0 3px,transparent 3.6px) 0 0/34px 34px,radial-gradient(circle at 50% 50%,rgba(247,242,230,.2) 0 3px,transparent 3.6px) 17px 17px/34px 34px,var(--back)}
+.rgf{position:absolute;inset:-1px;z-index:4;padding:0;border-radius:inherit;overflow:hidden;perspective:1800px;animation:rgin .35s}
+@keyframes rgin{from{opacity:0}}
+.rgp{position:absolute;top:0;bottom:0;width:50.1%;background:var(--pap);transition:transform .85s cubic-bezier(.5,0,.3,1) .55s}
+.rgp.a{left:0;transform-origin:0 50%;box-shadow:inset -50px 0 60px -50px rgba(0,0,0,.5)}
+.rgp.b{right:0;transform-origin:100% 50%;background-position:right 0 top 0,right 17px top 17px;box-shadow:inset 50px 0 60px -50px rgba(0,0,0,.28)}
+.rgs{position:absolute;background:var(--rib);transition:transform .45s cubic-bezier(.5,0,.8,.5) .2s}
+.rgs.h{left:0;right:0;top:50%;height:34px;margin-top:-17px;background:linear-gradient(var(--ribd) 0 2px,var(--rib) 2px 32px,var(--ribd) 32px)}
+.rgs.v{top:0;bottom:0;left:50%;width:34px;margin-left:-17px;background:linear-gradient(90deg,var(--ribd) 0 2px,var(--rib) 2px 32px,var(--ribd) 32px)}
+.rgb{overflow:visible;fill:var(--rib);stroke:var(--ribd);stroke-width:2;stroke-linejoin:round}
+.rgb .in{fill:var(--ribd);stroke:none}
+.rgb g{transform-origin:100px 60px;transition:transform .4s cubic-bezier(.5,0,.8,.4),opacity .15s .3s}
+.rgb .kn{transform-origin:100px 60px;transition:transform .25s .2s}
+.rgf .rgb{position:absolute;left:50%;top:50%;width:210px;margin:-63px 0 0 -105px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rgn{position:absolute;left:calc(50% + 122px);top:min(calc(50% + 22px),calc(100% - 154px));display:grid;justify-items:start;padding:12px 18px 14px 34px;border-radius:26px 8px 8px 26px;background:#fbf6ea;color:#26211a;text-align:left;box-shadow:0 8px 18px -6px rgba(0,0,0,.5);transform:rotate(3deg);transform-origin:0 0;transition:transform .35s cubic-bezier(.5,0,.8,.5),opacity .3s}
+.rgn::before{content:"";position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--back)}
+.rgn b{font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}
+.rgn small{font-size:.95rem;color:#5f574a}
+.rgn .btn{margin-top:9px}
+.rgf.off{pointer-events:none}
+.rgf.off .rgl{transform:rotate(-25deg) scale(0)}
+.rgf.off .rgr{transform:rotate(25deg) scale(0)}
+.rgf.off .rgt{transform:translateY(60px) scale(.6);opacity:0}
+.rgf.off .kn{transform:scale(0)}
+.rgf.off .rgn{transform:translateY(60px) rotate(14deg);opacity:0}
+.rgf.off .rgs.h{transform:scaleX(0)}
+.rgf.off .rgs.v{transform:scaleY(0)}
+.rgf.off .rgb{filter:none}
+.rgf.off .rgp.a{transform:rotateY(-96deg)}
+.rgf.off .rgp.b{transform:rotateY(96deg)}
+.kb.rgk>span{position:relative;overflow:hidden;background:var(--pap);background-size:16px 16px,16px 16px,auto;background-position:0 0,8px 8px,0 0}
+.rgk i{position:absolute;background:var(--rib)}
+.rgk i:first-child{left:0;right:0;top:calc(50% - 5%);height:10%}
+.rgk i+i{top:0;bottom:0;left:43%;width:14%}
+.kb.back.rgk .rgb{position:absolute;left:14%;top:50%;width:72%;translate:0 -46%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.wcd[data-n=yr]:not(.on) .rgk{animation:rgw .7s 1.6s 2}
+@keyframes rgw{20%{transform:rotate(-3deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-1.5deg)}}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){.rgf:not(.off):hover .rgb{transform:scale(1.05)}.rgf:not(.off):hover .rgn{transform:rotate(1deg)}}
+@media(max-width:760px){.rgf .rgb{top:34%;width:170px;margin:-51px 0 0 -85px}.rgs.h{top:34%}.rgn{left:50%;top:calc(34% + 62px);transform:translateX(-50%) rotate(-2deg)}.rgf.off .rgn{transform:translate(-50%,60px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.rgp,.rgs,.rgb,.rgb *,.rgn{transition:none}}
+.wkw:has(+.gift) .warr{opacity:0}
+.rhx h2.tie{margin:0 0 8px;font-size:2.3rem}
+.rhp+h2.tie{margin-top:18px}
+@media(max-width:760px){.rhx h2.tie{font-size:1.6rem}}
+.wcd[data-n=pz] .kb.back>span{font-size:1.15rem;transition:font-size .45s}.wcd.on[data-n=pz] .kb.back>span{font-size:1.7rem}
+.rfan.sm span.rfc{display:block}
+.rms{gap:8px;flex-wrap:wrap}
+.wpk .btn{justify-content:center;text-align:center}
 </style>
 </head>
 <body>
@@ -1978,7 +2212,7 @@ function fxResize() {
   const cv = FX.cv;
   if (!cv || !FX.kind || FX.kind === "f13") return;
   const w = window.innerWidth, h = window.innerHeight, seed = w !== FX.w || !FX.parts.length;
-  FX.dpr = fxDpr() * CLK_Q[CLK.lvl][1];
+  FX.dpr = (FX.kind === "fireworks" ? fxArea(1.3e6) : fxDpr()) * CLK_Q[CLK.lvl][1];
   FX.w = w; FX.h = h;
   cv.width = Math.round(w * FX.dpr); cv.height = Math.round(h * FX.dpr);
   FX.ctx.setTransform(FX.dpr, 0, 0, FX.dpr, 0, 0);
@@ -2189,6 +2423,7 @@ const CALM_MS = 60000;
 function clkFps() {
   if (document.hidden) return 0;
   if (SAVER.on) return 24;
+  if (FXC.hold) return 0;
   if (stack.length || fxOff()) return 0;
   return (FX_FPS[FX.kind] || 6) * CLK_Q[CLK.lvl][0] * CLK.sp;
 }
@@ -2236,43 +2471,117 @@ function clkWake() {
   CLK.raf = requestAnimationFrame(clkTick);
 }
 document.addEventListener("visibilitychange", clkWake);
-const FXC = { raf: 0, parts: [], cv: null, ctx: null, last: 0, w: 0, h: 0 };
-function fxConfetti() {
+const FXC = { raf: 0, parts: [], cv: null, ctx: null, last: 0, w: 0, h: 0, avg: 16, lvl: 0, hold: 0 };
+const FXC_MAX = [240, 130, 60];
+function fxArea(px) { return Math.min(fxDpr(), Math.sqrt(px / (window.innerWidth * window.innerHeight))); }
+function fxHold(ms) {
+  if (fxOff()) return;
+  const de = document.documentElement;
+  clearTimeout(FXC.hold);
+  de.classList.add("party");
+  FXC.hold = setTimeout(() => { FXC.hold = 0; de.classList.remove("party"); clkWake(); }, ms);
+}
+function fxcOpen() {
+  if (!FXC.cv) { FXC.cv = document.getElementById("fxc"); FXC.ctx = FXC.cv.getContext("2d"); }
+  const w = window.innerWidth, h = window.innerHeight, k = fxArea([1.1e6, 6e5, 3.5e5][FXC.lvl]);
+  if (FXC.w !== w || FXC.h !== h || FXC.cv.width !== Math.round(w * k)) {
+    FXC.w = w; FXC.h = h;
+    FXC.cv.width = Math.round(w * k); FXC.cv.height = Math.round(h * k);
+  }
+  FXC.k = k;
+  FXC.ctx.setTransform(k, 0, 0, k, 0, 0);
+}
+function fxcRoom(n) { return Math.max(0, Math.min(Math.round(n * [1, 0.6, 0.35][FXC.lvl]), FXC_MAX[FXC.lvl] - FXC.parts.length)); }
+function fxcGo() { if (!FXC.raf) { FXC.last = 0; FXC.raf = requestAnimationFrame(fxcFrame); } }
+function fxRocket(x, y, cols, big) {
+  if (fxOff() || document.hidden) return;
+  fxcOpen();
+  const t = 0.5 + Math.random() * 0.12, y0 = FXC.h + 6, dx = (Math.random() - 0.5) * 90;
+  if (!fxcRoom(9)) return;
+  FXC.parts.push({ k: "r", x: x - dx, y: y0, vx: dx / t, vy: (y - y0) / t, c: cols[0], cols, big, life: 0, max: t });
+  fxcGo();
+}
+function fxPuff(x, y, cols, n) {
+  if (fxOff() || document.hidden) return;
+  fxcOpen();
+  n = fxcRoom(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = 160 + Math.random() * 260;
+    FXC.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, w: 5 + Math.random() * 5, h: 3 + Math.random() * 3, c: cols[i % cols.length], life: 0, max: 1.3 + Math.random() * 0.7 });
+  }
+  fxcGo();
+}
+function fxPop(p) {
+  const slim = FXC.w < 700, n = fxcRoom((p.big ? 56 : 36) * (slim ? 0.7 : 1)), sp = (p.big ? 330 : 240) * (slim ? 0.72 : 1);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = sp * (0.3 + Math.random() * 0.7);
+    FXC.parts.push({ k: "s", x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: p.cols[i % p.cols.length], life: 0, max: 0.9 + Math.random() * 0.8 });
+  }
+}
+function fxcSparks(c, dt) {
+  const lot = new Map();
+  FXC.parts.forEach((p) => {
+    if (!p.k) return;
+    if (p.k === "s") { p.vy += 130 * dt; p.vx *= 1 - 1.7 * dt; p.vy *= 1 - 1.7 * dt; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    const a = p.k === "r" ? 5 : Math.ceil((1 - p.life / p.max) * 5), key = p.c + "|" + a;
+    if (!lot.has(key)) lot.set(key, [p.c, a, []]);
+    lot.get(key)[2].push(p);
+  });
+  lot.forEach(([col, a, list]) => {
+    c.globalAlpha = a / 5; c.strokeStyle = col; c.lineWidth = 1.4 + a * 0.26;
+    c.beginPath();
+    list.forEach((p) => { c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 0.05, p.y - p.vy * 0.05); });
+    c.stroke();
+  });
+}
+function fxcSlow() {
+  FXC.avg += (FXC.gap - FXC.avg) * 0.12;
+  if (FXC.avg < 27 || FXC.lvl > 1) return;
+  FXC.lvl++; FXC.avg = 16;
+  FXC.parts = FXC.parts.filter((p, i) => p.k === "r" || i % 2);
+  fxcOpen();
+}
+function fxConfetti(tint) {
   try {
     if (fxOff()) return;
-    if (!FXC.cv) { FXC.cv = document.getElementById("fxc"); FXC.ctx = FXC.cv.getContext("2d"); }
-    const dpr = fxDpr();
-    FXC.w = window.innerWidth; FXC.h = window.innerHeight;
-    FXC.cv.width = Math.round(FXC.w * dpr); FXC.cv.height = Math.round(FXC.h * dpr);
-    FXC.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cols = ["#ff3d4a", "#ff8a1f", "#ffd23f", "#3ddc84", "#4db8ff", "#b46bff", "#ff6bd6"];
+    fxcOpen();
+    const cols = tint || ["#ff3d4a", "#ff8a1f", "#ffd23f", "#3ddc84", "#4db8ff", "#b46bff", "#ff6bd6"];
     for (let side = 0; side < 2; side++) {
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0, n = Math.round(fxcRoom(tint ? 90 : 160) / (2 - side)); i < n; i++) {
         const ang = side ? -Math.PI / 2 - 0.15 - Math.random() * 0.9 : -Math.PI / 2 + 0.15 + Math.random() * 0.9;
         const v = 520 + Math.random() * 520;
         FXC.parts.push({ x: side ? FXC.w + 4 : -4, y: FXC.h * 0.92, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[Math.floor(Math.random() * cols.length)], life: 0, max: 2.6 + Math.random() * 1.2 });
       }
     }
-    if (!FXC.raf) { FXC.last = 0; FXC.raf = requestAnimationFrame(fxcFrame); }
+    fxcGo();
   } catch (e) {}
 }
 function fxcFrame(now) {
   if (now - FXC.last < 12) { FXC.raf = requestAnimationFrame(fxcFrame); return; }
-  const dt = Math.min((now - (FXC.last || now)) / 1000, 0.05);
+  FXC.gap = Math.min(FXC.last ? now - FXC.last : 16, 60);
+  const dt = Math.min(FXC.gap / 1000, 0.05);
   FXC.last = now;
-  const c = FXC.ctx;
+  fxcSlow();
+  const c = FXC.ctx, k = FXC.k;
   c.clearRect(0, 0, FXC.w, FXC.h);
-  FXC.parts = FXC.parts.filter((p) => (p.life += dt) < p.max && p.y < FXC.h + 20);
+  const pop = [];
+  FXC.parts = FXC.parts.filter((p) => { const on = (p.life += dt) < p.max; if (!on && p.k === "r") pop.push(p); return on && p.y < FXC.h + 20; });
+  pop.forEach(fxPop);
+  fxcSparks(c, dt);
   FXC.parts.forEach((p) => {
+    if (p.k) return;
     p.vy += 900 * dt; p.vx *= 1 - 1.6 * dt; p.vy *= 1 - 0.6 * dt;
     p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    const s = Math.sin(p.rot) * k, o = Math.cos(p.rot) * k, f = Math.abs(Math.cos(p.rot * 1.3)) * 0.8 + 0.2;
+    c.setTransform(o, s, -s * f, o * f, p.x * k, p.y * k);
     c.globalAlpha = Math.min(1, (p.max - p.life) / 0.6);
-    c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(1, Math.abs(Math.cos(p.rot * 1.3)) * 0.8 + 0.2);
-    c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore();
+    c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
   });
+  c.setTransform(k, 0, 0, k, 0, 0);
   c.globalAlpha = 1;
   if (FXC.parts.length) FXC.raf = requestAnimationFrame(fxcFrame);
-  else { FXC.raf = 0; FXC.cv.width = FXC.cv.height = 0; }
+  else { FXC.raf = 0; FXC.avg = 16; FXC.cv.width = FXC.cv.height = 0; }
 }
 setInterval(fxSync, 60000);
 const RETRO = { seq: ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"], pos: 0 };
@@ -2769,13 +3078,13 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.21", d: "25.12.2026", items: [
+  { v: "2026.12.25.22", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
     "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel",
     "Menü am PC zeigt die Namen dauerhaft, neues Anmeldefenster, Eingabefelder besser erkennbar, gleich breite Spalten in der Staffeltabelle",
     "Datenschutzhinweis und TMDB-Logo ergänzt, Kacheln auf der Startseite heben sich weicher, Namen per Tastatur erreichbar",
-    "Mitgliederseite neu gestaltet: Noten als Kartenstapel, Filme im Regal mit Zeitstrahl. Profil aufgeräumt, Startseite passt auf Laptops ohne Scrollen.",
-    "Neue Handy-Meldung, wenn du mit dem Pick dran bist. Archiv zeigt deine eigene Note und sortiert danach. Staffelauswahl in der Statistik am Handy zum Wischen. Zeitstrahl auf der Startseite bleibt auch am Montagabend übersichtlich."
+    "Mitgliederseite neu gestaltet: Bewertungen als Kartenstapel, Filme im Regal mit Zeitstrahl. Profil aufgeräumt, Startseite passt auf Laptops ohne Scrollen.",
+    "Neue Handy-Meldung, wenn du mit dem Pick dran bist. Archiv zeigt deine eigene Bewertung und sortiert danach. Staffelauswahl in der Statistik am Handy zum Wischen. Zeitstrahl auf der Startseite bleibt auch am Montagabend übersichtlich."
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
     "Grundlegend überarbeitete Oberfläche mit Kartenlayout, Symbolnavigation, saisonabhängigem Farbschema und durchgängigen Überblendungen auf Basis der View Transitions API",
@@ -3300,8 +3609,8 @@ function ratingWidget(f) {
   let h = '<div class="rate10">';
   for (let i = 1; i <= 10; i++) h += '<button data-act="rate" data-film="' + f.id + '" data-score="' + i + '" aria-label="Bewertung ' + i + ' von 10" aria-pressed="' + (cur === i) + '"' + (ok ? "" : " disabled") + (cur === i ? ' class="sel" style="background:' + heat(i) + '"' : "") + ">" + i + "</button>";
   h += "</div>";
-  if (ok && sn && sn.closed && !S.admin) h += '<div class="mute small">Staffel abgeschlossen. Nachträglich bewerten geht einmal, danach ist die Note fest.</div>';
-  else if (ok) h += '<div class="mute small rhin' + (cur === undefined ? ' off" aria-hidden="true' : "") + '">Note erneut antippen nimmt sie zurück.</div>';
+  if (ok && sn && sn.closed && !S.admin) h += '<div class="mute small">Staffel abgeschlossen. Nachträglich bewerten geht einmal, danach ist die Bewertung fest.</div>';
+  else if (ok) h += '<div class="mute small rhin' + (cur === undefined ? ' off" aria-hidden="true' : "") + '">Zahl erneut antippen nimmt die Bewertung zurück.</div>';
   return h;
 }
 
@@ -3944,7 +4253,7 @@ function filmHtml(f) {
     const normT = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
     const twins = S.data.films.filter((o) => o.id !== f.id && ((f.tmdb_id && o.tmdb_id === f.tmdb_id) || (normT(o.title) === normT(f.title) && (o.year || 0) === (f.year || 0))));
     if (twins.length) h += '<h3>Admin: Doppelter Eintrag?</h3><div class="mute small" style="margin-bottom:8px">Fasst die Bewertungen dieses Eintrags mit dem gewählten Film zusammen. Dieser Eintrag wird danach gelöscht.</div><div class="row"><select id="mergeT" aria-label="Zusammenführen mit" style="max-width:260px">' + twins.map((o) => '<option value="' + o.id + '">' + esc((S.sn.get(o.season_id) || {}).name || "") + (o.week_start ? " · " + fmtDay(o.week_start) : "") + (S.m.get(o.picked_by) ? " · Pick " + esc(S.m.get(o.picked_by).name) : "") + "</option>").join("") + '</select><button class="btn alt sm" data-act="filmmerge" data-film="' + f.id + '">In diesen Film zusammenführen</button></div>';
-    h += '<h3>Admin: Bewertung setzen</h3><div class="row"><select id="admM" aria-label="Mitglied" style="max-width:170px">' + ids.filter((mid) => isFixed(S.m.get(mid))).map((mid) => "<option value=\"" + mid + "\">" + esc(S.m.get(mid).name) + "</option>").join("") + '</select><select id="admS" aria-label="Note" style="max-width:110px"><option value="">–</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => "<option>" + i + "</option>").join("") + '</select><button class="btn alt sm" data-act="admrate" data-film="' + f.id + '">Speichern</button></div>';
+    h += '<h3>Admin: Bewertung setzen</h3><div class="row"><select id="admM" aria-label="Mitglied" style="max-width:170px">' + ids.filter((mid) => isFixed(S.m.get(mid))).map((mid) => "<option value=\"" + mid + "\">" + esc(S.m.get(mid).name) + "</option>").join("") + '</select><select id="admS" aria-label="Bewertung" style="max-width:110px"><option value="">–</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => "<option>" + i + "</option>").join("") + '</select><button class="btn alt sm" data-act="admrate" data-film="' + f.id + '">Speichern</button></div>';
     h += "</div>";
   }
   h += "</div></div>";
@@ -3993,7 +4302,7 @@ function avgBadge(f) {
 }
 function ownBadge(f) {
   const v = S.viewer ? undefined : myScore(f);
-  return v === undefined ? "" : '<span class="own" title="Deine Note">Du <b>' + v + "</b></span>";
+  return v === undefined ? "" : '<span class="own" title="Deine Bewertung">Du <b>' + v + "</b></span>";
 }
 function filmItem(f, extra, own) {
   const pk = S.m.get(f.picked_by);
@@ -4001,20 +4310,25 @@ function filmItem(f, extra, own) {
 }
 
 function viewHome() {
-  const season = activeSeason(), cur = currentFilm();
+  const season = rbHome(), cur = currentFilm();
   HF.ev = HF.raw && feedMine(HF.raw);
   const weeks = season ? weekFilms(season).filter((f) => f.week_start || season.kind === "special").map((f) => ({ k: "f" + f.id, f, m: S.m.get(f.picked_by) })).concat(openSlots(season).map((o) => ({ k: "o" + o.m.id, o, m: o.m }))) : [];
   if (!weeks.length) return "<h1>" + (season ? '<a class="shl" href="#/season/' + season.id + '">' + esc(seasonTitle(season)) + "</a>" : "Diese Woche") + '</h1><div class="card">' + emptyArt("week", "Für diese Woche ist noch kein Film eingetragen.") + "</div>";
   const fx = seasonFacts(season, weeks, cur);
-  if (season.closed && season.kind === "season") weeks.push({ k: "pz", p: true });
-  const next = weeks.findIndex((w) => w.o || (w.f && weekSoon(w.f, cur))), at = [weeks.findIndex((w) => w.k === S.wk), weeks.findIndex((w) => w.f && w.f === cur), next, weeks.length - 1].find((i) => i >= 0), on = weeks[at];
-  let h = '<div class="hsea"><a class="shl" href="#/season/' + season.id + '" title="Zur Staffelseite"><h1>' + esc(seasonTitle(season)) + '</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="hfac">' + fx.l.map((x) => (x[3] ? '<button type="button"' + x[3] : "<div") + ' class="hf hf-' + x[0] + '" data-t="f' + x[0] + '"' + (x[0] === "cd" ? " data-q" : "") + "><b>" + x[1] + "</b><span>" + x[2] + "</span>" + (x[3] ? "</button>" : "</div>")).join("") + "</div>" + turnBar(weeks, season) + '<i class="hprog" style="--p:' + fx.p.toFixed(4) + '"></i></div>';
+  if (season.kind === "season" && rbDue(season)) weeks.push({ k: "pz", p: true });
+  const yr = rbNow();
+  if (yr) { const cut = rbLastDay(yr.y), i = weeks.findIndex((w) => (w.o ? w.o.end : w.f ? rbEnd(w.f) || "9" : "9") > cut); weeks.splice(i < 0 ? weeks.length : i, 0, { k: "yr", y: yr }); }
+  if (cur && cur.sp && season.kind === "season") weeks.push({ k: "f" + cur.id, f: cur, m: S.m.get(cur.picked_by) });
+  const soon = rbNext(season);
+  if (soon) weekFilms(soon).filter((f) => f.week_start).forEach((f) => weeks.push({ k: "f" + f.id, f, m: S.m.get(f.picked_by), n: true }));
+  const next = season.kind === "season" && rbDue(season) ? weeks.findIndex((w) => w.p) : weeks.findIndex((w) => w.o || (w.f && weekSoon(w.f, cur))), at = [weeks.findIndex((w) => w.k === S.wk), weeks.findIndex((w) => w.f && w.f === cur), next, weeks.length - 1].find((i) => i >= 0), on = weeks[at];
+  let h = '<div class="hsea"><a class="shl" href="#/season/' + season.id + '" title="Zur Staffelseite"><h1>' + esc(seasonTitle(season)) + '</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="hfac">' + fx.l.map((x) => (x[3] ? '<button type="button"' + x[3] : "<div") + ' class="hf hf-' + x[0] + '" data-t="f' + x[0] + '"' + (x[0] === "cd" ? " data-q" : "") + "><b>" + x[1] + "</b><span>" + x[2] + "</span>" + (x[3] ? "</button>" : "</div>")).join("") + "</div>" + turnBar(rbNext(season) ? openSlots(rbNext(season)).map((o) => ({ o })) : weeks, rbNext(season) || season) + '<i class="hprog" style="--p:' + fx.p.toFixed(4) + '"></i></div>';
   h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";--i:" + at + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
   weeks.forEach((w, i) => {
-    const now = !!w.f && w.f === cur, day = w.p ? "Pause" : w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : (season.closed ? fmtDay(w.f.week_start) : dayNear(w.f.week_start)) || "Event") : dayNear(w.o.week);
-    h += '<div class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-n="' + w.k + '"><button type="button" class="wcb" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(w.p ? "Staffelpause" : day + ": " + (w.f ? w.f.title : w.o.pre ? w.o.pre.t + ", noch verdeckt" : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : w.o && w.o.pre ? preFace(w.o.pre) : cardBack("", w.m)) + "</button>" + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</div>";
+    const now = !!w.f && w.f === cur, day = w.y ? (rbGift(w.y) ? "Für dich" : "Rückblick") : w.p ? "Rückblick" : w.n ? "ab " + fmtDay(w.f.week_start) : w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : (season.closed ? fmtDay(w.f.week_start) : dayNear(w.f.week_start)) || "Event") : dayNear(w.o.week);
+    h += '<div class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-n="' + w.k + '"><button type="button" class="wcb" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(w.y ? "Jahresrückblick " + w.y.y + (rbGift(w.y) ? ", noch verpackt" : "") : w.p ? "Rückblick " + seasonTitle(season) : day + ": " + (w.f ? w.f.title : w.o.pre ? w.o.pre.t + ", noch verdeckt" : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : w.o && w.o.pre ? preFace(w.o.pre) : w.y ? rbFace(w.y) : cardBack(w.p ? season.name : "", w.m)) + "</button>" + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</div>";
   });
-  return h + '<i class="warr" aria-hidden="true"></i></div></div>' + (on.p ? weekPause(season) : on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season));
+  return h + '<i class="warr" aria-hidden="true"></i></div></div>' + (on.y ? weekYear(on.y) : on.p ? weekPause(season) : on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season));
 }
 
 function clubNow() { return Date.now() - (S.skew || 0); }
@@ -4532,11 +4846,21 @@ function pickStrip(list, room) {
   return '<div class="castw pkw">' + castNav(-1, "Zurück", "M15 5l-7 7 7 7") + '<div class="cast pkp">' + list.map((f, i) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '"' + (i < room ? ' data-t="p' + i + '"' : "") + ' title="' + esc(filmTitle(f)) + '">' + cardFace(f) + "</button>").join("") + "</div>" + castNav(1, "Weiter", "M9 5l7 7-7 7") + "</div>";
 }
 
+function rbNext(s) { const n = activeSeason(); return s.kind !== "season" || !rbDue(s) ? null : n && n !== s && rbFresh(n) ? n : S.data.seasons.find((x) => x !== s && rbFresh(x)) || null; }
 function weekPause(s) {
-  const l = weekFilms(s).filter((f) => f.avg !== null).sort((a, b) => b.avg - a.avg), top = l[0], pk = top && S.m.get(top.picked_by);
-  let h = '<div class="card wpan" data-w="pz" data-fid="' + (top ? top.id : 0) + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>Staffelpause</span></h2><div class="mute" data-t="z1">' + esc(seasonTitle(s)) + ' ist abgeschlossen.</div><div class="mute" data-t="z2">Die nächste ist noch nicht angelegt.</div>' + (top ? '<div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + top.id + '">♕ ' + esc(top.title) + "</button>" + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + "</div>" : "") + "</div>";
-  if (S.admin) h += '<div class="row wact" data-t="so"><button class="btn" data-act="newseason">Neue Staffel anlegen</button></div>';
-  return h + '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + "Rangliste " + esc(seasonTitle(s)) + '</h3><span class="mute small" data-t="gr">' + (l.length ? "Ø " + fmtNum(seasonMean(l)) + (l.length === 1 ? " aus 1 Film" : " aus " + l.length + " Filmen") : "") + '</span></div><div class="wpv">' + (l.length ? pickStrip(l, pickRoom()) : '<span class="mute" data-t="p0">Noch keine Bewertungen.</span>') + "</div></div></div>";
+  const l = weekFilms(s).filter((f) => f.avg !== null), sc = rbScope("s-" + s.id), d = rbData(sc), wait = !rbOver(s), next = rbNext(s), last = weekFilms(s).filter((f) => f.week_start).pop(), top = d.top[0] || l[0], tie = d.top.length ? rbTies(d) : [], first = next && ((S.fs.get(next.id) || []).map((f) => f.week_start).filter(Boolean).sort()[0] || next.start_date);
+  const slot = next && openSlots(next).find((o) => o.m.id === S.me.id), mine = slot && !slot.first && aheadMay(S.me.id) ? slot : null, lead = next && openSlots(next)[0];
+  let h = '<div class="card wpan" data-w="pz" data-fid="' + (!wait && top ? top.id : 0) + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>Das war ' + esc(seasonTitle(s)) + '</span></h2><div class="mute" data-t="z1">';
+  if (wait) h += "„" + esc(last.title) + '“ ist noch verdeckt.</div><div class="mute" data-t="z2">Der Rückblick öffnet, sobald der Film aufgedeckt ist, spätestens um Mitternacht.</div><div class="row wpk"><button class="btn alt" data-act="week" data-n="f' + last.id + '">Zum letzten Film</button></div></div><div class="rhf" data-t="so">' + rbShade() + "</div>";
+  else h += (tie.length ? (tie.length > 1 ? "Filme" : "Film") + " der Staffel: " + rbNames(tie) : rbLead({ ...sc, done: false }, d)) + '</div><div class="mute" data-t="z2">' + (next ? '<a class="slink" href="#/season/' + next.id + '">' + esc(seasonTitle(next)) + "</a>" + (first ? " beginnt am " + fmtDay(first) : " ist angelegt.") : s.closed ? "Die nächste Staffel ist noch nicht angelegt." : rbMiss(s).length ? "Noch ohne Film: " + rbMiss(s).map((m) => esc(m.name)).join(", ").replace(/, ([^,]*)$/, " und $1") + ". Kommt noch einer dazu, zählt er mit." : "Neue Bewertungen zählen noch mit, bis die Staffel abgeschlossen ist.") + '</div><div class="row wpk">' + (top ? rbBtns(sc) : "") + (mine ? '<button class="btn alt" data-act="addahead" data-m="' + S.me.id + '" data-season="' + next.id + '">' + (mine.pre ? "Meinen Film ändern" : "Meinen Film eintragen") + "</button>" : "") + (S.admin ? (next ? (lead && lead.m.id !== S.me.id ? '<button class="btn alt" data-act="addfilm" data-season="' + next.id + '">Film für ' + esc(lead.m.name) + " eintragen</button>" : "") : '<button class="btn alt" data-act="newseason">Neue Staffel anlegen</button>') : "") + "</div></div>" + (d.top.length > 3 ? '<div class="rhf" data-t="so">' + rbFan(d.top.slice(0, 3), false, true) + "</div>" : "");
+  h += '</div><div class="wp2"><div class="wph">';
+  if (wait && S.viewer) return h + '<h3 data-t="gh">Bewertungen</h3></div><div class="wpv bl"><span class="mute" data-t="p0">Sichtbar, sobald sie aufgedeckt sind.</span></div></div></div>';
+  if (wait) {
+    const r = S.r.get(last.id) || new Map(), miss = voters(last).filter((id) => !r.has(id)).map((id) => S.m.get(id)).filter(Boolean);
+    return h + '<h3 data-t="gh">' + (miss.length ? "Noch ohne Bewertung" : "Alle Bewertungen sind da") + '</h3></div><div class="wpv"><div class="row rms" data-t="p0">' + (miss.length ? miss.map((m) => mchip(m)).join("") : '<span class="mute">Der Film kann aufgedeckt werden.</span>') + "</div></div></div></div>";
+  }
+  l.sort((a, b) => b.avg - a.avg || b.crown - a.crown);
+  return h + '<h3 data-t="gh">Rangliste ' + esc(seasonTitle(s)) + '</h3><span class="mute small" data-t="gr">' + (l.length ? "Ø " + fmtNum(seasonMean(l)) + (l.length === 1 ? " aus 1 Film" : " aus " + l.length + " Filmen") : "") + '</span></div><div class="wpv">' + (l.length ? pickStrip(l, pickRoom()) : '<span class="mute" data-t="p0">Noch keine Bewertungen.</span>') + "</div></div></div>";
 }
 function weekOpen(o, season) {
   const mine = !S.viewer && o.m.id === S.me.id, pre = o.pre, later = !pre && !mine && !o.first, long = pre ? pre.t.length : later ? o.m.name.length + 19 : 0, sid = ' data-season="' + season.id + '">', mid = ' data-m="' + o.m.id + '"' + sid, act = [], past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past), room = pickRoom();
@@ -5001,7 +5325,7 @@ function viewSeasons() {
   };
   const reg = d.seasons.filter((s) => s.kind !== "special").reverse();
   const sp = d.seasons.filter((s) => s.kind === "special").reverse();
-  let h = '<h1>Staffeln</h1><div class="list">' + reg.map(card).join("") + "</div>";
+  let h = '<h1>Staffeln</h1><div class="list">' + reg.map(card).join("") + "</div>" + rbDecks();
   if (sp.length) h += '<h2>Sonderformate</h2><div class="mute small" style="margin-bottom:10px">Events zählen nicht in Statistik und Profilen.</div><div class="list">' + sp.map(card).join("") + "</div>";
   return h;
 }
@@ -5018,7 +5342,7 @@ function viewSeason(id) {
   const ids = seasonCols(s, films);
   const slim = innerWidth <= 760, mem = ids.map((i) => S.m.get(i)).filter(Boolean), put = (a, z) => (slim ? z + a : a + z);
   if (slim) mem.sort((a, b) => (b.id === S.me.id) - (a.id === S.me.id));
-  let h = '<div class="row"><a href="#/seasons" class="btn alt sm" style="text-decoration:none">‹ Staffeln</a><span class="spacer"></span>';
+  let h = '<div class="row"><a href="#/seasons" class="btn alt sm" style="text-decoration:none">‹ Staffeln</a><span class="spacer"></span>' + (s.kind === "season" && films.some((f) => f.avg !== null) ? '<a href="#/recap/s-' + s.id + '" class="btn sm" style="text-decoration:none;margin-right:8px">Rückblick</a>' : "");
   if (s.kind === "special" && !s.closed && (S.admin || inSeason(s, S.me.id))) h += '<button class="btn sm" data-act="addfilm" data-season="' + s.id + '" style="margin-right:8px">Film eintragen</button>';
   if (S.admin) h += '<span class="row" style="gap:8px">' + (s.kind === "season" && !s.closed && films.length && seasonFull(s) ? '<button class="btn alt sm" data-act="addfilm" data-season="' + s.id + '">Zusätzlichen Film eintragen</button>' : "") + seasonActs(s) + '<button class="btn alt sm" data-act="toggleclose" data-season="' + s.id + '">' + (s.closed ? "Wieder öffnen" : "Staffel abschließen") + "</button></span>";
   const sf = films.filter((f) => f.avg !== null);
@@ -5325,12 +5649,12 @@ function viewCompare(p) {
     const gap = (o) => { let d = 0, c = 0; for (let i = 0; i < o.n; i++) for (let j = i + 1; j < o.n; j++) { d += Math.abs(o.own[i] - o.own[j]); c++; } return d / c; };
     const mad = avg(rows.map(gap)), same = rows.filter((o) => o.lo === o.hi).length, near = rows.filter((o) => o.hi - o.lo <= 1).length;
     const cor = duo.map((o) => pearson(o.x, o.y)).filter((c) => c !== null), mean = (i) => avg(rows.map((o) => o.v[i]));
-    tiles.push(kp("Übereinstimmung", pct(mad) + " %", "mittlere Abweichung " + fmtNum(mad, 2) + " Punkte"), kp("Gleiche Note", Math.round(same / n * 100) + " %", same + " von " + n + " Filmen"), kp("Maximal 1 Punkt Abstand", Math.round(near / n * 100) + " %", near + " von " + n + " Filmen"), kp("Korrelation", cor.length ? fmtNum(avg(cor), 2) : "–", k === 2 ? "Ø " + esc(list[0].name) + " " + fmtNum(mean(0)) + " · Ø " + esc(list[1].name) + " " + fmtNum(mean(1)) : "Mittel aus " + cor.length + " Paaren"));
+    tiles.push(kp("Übereinstimmung", pct(mad) + " %", "mittlere Abweichung " + fmtNum(mad, 2) + " Punkte"), kp("Gleiche Bewertung", Math.round(same / n * 100) + " %", same + " von " + n + " Filmen"), kp("Maximal 1 Punkt Abstand", Math.round(near / n * 100) + " %", near + " von " + n + " Filmen"), kp("Korrelation", cor.length ? fmtNum(avg(cor), 2) : "–", k === 2 ? "Ø " + esc(list[0].name) + " " + fmtNum(mean(0)) + " · Ø " + esc(list[1].name) + " " + fmtNum(mean(1)) : "Mittel aus " + cor.length + " Paaren"));
     if (k > 2) {
       const far = pairs[pairs.length - 1];
       const heads = list.map((m, i) => ({ m, d: rows.filter((o) => o.v[i] !== undefined).map((o) => o.v[i] - (o.sum - o.v[i]) / (o.n - 1)) })).filter((o) => o.d.length >= 3).map((o) => ({ m: o.m, b: avg(o.d), w: avg(o.d.map(Math.abs)) }));
       const top = (fn) => heads.reduce((a, b) => (fn(b) > fn(a) ? b : a)), low = top((o) => -o.b), high = top((o) => o.b), odd = top((o) => o.w);
-      tiles.push(kp("Am einigsten", pairs[0].m + " %", both(pairs[0])), kp("Am weitesten auseinander", far.m + " %", both(far)), kp("Strengste Noten", sign(low.b), cmpDot(low.m) + ", Ø gegen die anderen"), kp("Mildeste Noten", sign(high.b), cmpDot(high.m) + ", Ø gegen die anderen"), kp("Eigener Kopf", fmtNum(odd.w), cmpDot(odd.m) + ", Ø Abstand zu den anderen"));
+      tiles.push(kp("Am einigsten", pairs[0].m + " %", both(pairs[0])), kp("Am weitesten auseinander", far.m + " %", both(far)), kp("Bewertet am strengsten", sign(low.b), cmpDot(low.m) + ", Ø gegen die anderen"), kp("Bewertet am mildesten", sign(high.b), cmpDot(high.m) + ", Ø gegen die anderen"), kp("Eigener Kopf", fmtNum(odd.w), cmpDot(odd.m) + ", Ø Abstand zu den anderen"));
     }
   } else if (k > 2 && pairs.length > 1) tiles.push(kp("Am einigsten", pairs[0].m + " %", both(pairs[0])), kp("Am weitesten auseinander", pairs[pairs.length - 1].m + " %", both(pairs[pairs.length - 1])));
   h += '<div class="kpis cmpk' + (tiles.length === 10 ? " ten" : "") + '">' + tiles.join("") + "</div>";
@@ -5358,7 +5682,7 @@ function viewCompare(p) {
   return h + '<div style="margin-top:14px">' + box(who + " fanden schlecht", hate, "Keine Treffer.") + "</div>";
 }
 
-const MTAB = { hoch: "Höchste Noten", tief: "Niedrigste Noten", mehr: "Mehr gemocht als der Rest", wen: "Weniger gemocht", pb: "Beste Picks", pw: "Schlechteste Picks", pa: "Alle Picks" };
+const MTAB = { hoch: "Höchste Bewertungen", tief: "Niedrigste Bewertungen", mehr: "Mehr gemocht als der Rest", wen: "Weniger gemocht", pb: "Beste Picks", pw: "Schlechteste Picks", pa: "Alle Picks" };
 function memberTabs(d) {
   const title = (a, b) => a.f.title.localeCompare(b.f.title, "de"), top = (f) => d.rows.slice().sort(f).slice(0, 8), dr = d.rows.filter((r) => r.diff !== null), ps = d.picks.slice().sort((a, b) => b.avg - a.avg);
   const mine = (r) => ({ f: r.f, sc: r.sc, sub: r.f.avg === null ? "" : "Club Ø " + fmtNum(r.f.avg) }), rest = (r) => ({ f: r.f, sc: r.sc, sub: "Andere Ø " + fmtNum(r.oa) });
@@ -5450,7 +5774,7 @@ function memberFacts(m, d, club) {
     c === null ? "" : fact("Geschmack wie der Club", c >= 0.6 ? "hoch" : c >= 0.35 ? "mittel" : c >= 0.1 ? "niedrig" : "kaum", fmtNum(c, 2) + " von 1, mag " + (c >= 0.6 ? "meist dieselben" : c >= 0.35 ? "oft dieselben" : c >= 0.1 ? "nur manchmal dieselben" : "oft andere") + " Filme"),
     fact("Bewertungen", d.n, d.possible ? Math.round(d.partRated / d.possible * 100) + " % der möglichen Filme, " + Math.max(0, d.possible - d.partRated) + " verpasst" : ""),
     fact("Serie", st.cur, (st.cur === 1 ? "Film" : "Filme") + " in Folge bewertet, längste " + st.best),
-    fact("Notenschnitt", pos >= 0 ? pos + 1 + ". strengster von " + rank.length : fmtNum(d.avg, 2), "Median " + fmtNum(med, 1) + ", Streuung ±" + fmtNum(sd, 1)),
+    fact("Schnitt", pos >= 0 ? pos + 1 + ". strengster von " + rank.length : fmtNum(d.avg, 2), "Median " + fmtNum(med, 1) + ", Streuung ±" + fmtNum(sd, 1)),
     d.picks.length ? fact("Eigene Picks", "Ø " + fmtNum(d.pickAvg, 2), d.picks.length + (d.picks.length === 1 ? " bewerteter Film" : " bewertete Filme")) : ""
   ].join("") + "</div>";
 }
@@ -5459,7 +5783,7 @@ function viewMember(id) {
   if (!m) return '<div class="err">Mitglied nicht gefunden.</div>';
   if (/^\d+$/.test(String(id))) { try { navUrl("#/user/" + memberSlug(m)); } catch (e) {} }
   const d = memberData(m);
-  let h = '<div class="row"><a href="#/stats" class="btn alt sm" style="text-decoration:none">‹ Statistik</a><span class="spacer"></span>' + (isFixed(m) ? '<a href="#/compare/' + memberSlug(m) + '" class="btn alt sm" style="text-decoration:none">Vergleichen mit …</a>' : "") + "</div>";
+  let h = '<div class="row"><a href="#/stats" class="btn alt sm" style="text-decoration:none">‹ Statistik</a><span class="spacer"></span>' + (d.n ? rbYears().filter((y) => rbScope(String(y)).films.some((f) => (S.rv.get(f.id) || new Map()).has(m.id))).slice(0, 1).map((y) => '<a href="' + rbHref(y, m) + '" class="btn alt sm" style="text-decoration:none">Rückblick ' + y + '</a>').join("") : "") + (isFixed(m) ? '<a href="#/compare/' + memberSlug(m) + '" class="btn alt sm" style="text-decoration:none">Vergleichen mit …</a>' : "") + "</div>";
   h += '<div class="mhead"><div class="avwrap"><div class="avatar" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : esc(m.name.slice(0, 1).toUpperCase())) + '</div><span class="pres" data-pid="' + m.id + '"></span></div><div><h1 style="margin:0">' + esc(m.name) + gTag(m) + (m.role === "admin" ? ' <span class="rlpill" style="vertical-align:middle;margin-left:8px;background:#ffd23f;color:#1a1300;border-color:#ffd23f">★ Admin</span>' : "") + "</h1><div class=\"mute small\">" + (m.active ? "aktives Mitglied" : "ehemaliges Mitglied") + (memberSince(m) ? " · dabei seit " + fmtFull(memberSince(m)) : "") + (m.id === S.me.id ? " · das bist du" : "") + ' · <span class="pstat" data-pid="' + m.id + '"></span></div></div></div>';
   if (!d.n) return h + '<div class="card" style="margin-top:14px">' + emptyArt("rate", "Noch keine Bewertungen.") + "</div>";
   let cs = 0, cn = 0;
@@ -5541,7 +5865,7 @@ function viewStats() {
   const chip = (id, label) => '<button class="fchip' + (sel.includes(String(id)) ? " on" : "") + '" data-act="sttoggle" data-s="' + id + '">' + esc(label) + "</button>";
   const regS = d.seasons.filter((s) => s.kind !== "special").slice().reverse();
   const spS = d.seasons.filter((s) => s.kind === "special").slice().reverse();
-  let h = '<div class="row"><h1 style="margin:0">Statistiken</h1><span class="spacer"></span><a href="#/compare" class="btn alt sm" style="text-decoration:none">Mitglieder vergleichen</a></div><div class="row strow"><button class="fchip' + (sel.length ? "" : " on") + '" data-act="stclear">Alle Staffeln</button>' + regS.map((s) => chip(s.id, s.name)).join("") + (spS.length ? '<span class="mute small" style="margin:0 4px 0 8px">Sonderformate:</span>' + spS.map((s) => chip(s.id, s.name)).join("") : "") + '</div><div class="mute small" style="margin-bottom:6px">' + (sel.length ? sel.length + " ausgewählt, " : "") + films.length + " Filme, " + films.reduce((a, f) => a + f.n, 0) + " Bewertungen" + (sel.length ? ' · <a href="#/stats" data-act="stclear" style="color:inherit">Auswahl aufheben</a>' : "") + "</div>";
+  let h = '<div class="row"><h1 style="margin:0">Statistiken</h1><span class="spacer"></span>' + rbStat(sel) + '<a href="#/compare" class="btn alt sm" style="text-decoration:none">Mitglieder vergleichen</a></div><div class="row strow"><button class="fchip' + (sel.length ? "" : " on") + '" data-act="stclear">Alle Staffeln</button>' + regS.map((s) => chip(s.id, s.name)).join("") + (spS.length ? '<span class="mute small" style="margin:0 4px 0 8px">Sonderformate:</span>' + spS.map((s) => chip(s.id, s.name)).join("") : "") + '</div><div class="mute small" style="margin-bottom:6px">' + (sel.length ? sel.length + " ausgewählt, " : "") + films.length + " Filme, " + films.reduce((a, f) => a + f.n, 0) + " Bewertungen" + (sel.length ? ' · <a href="#/stats" data-act="stclear" style="color:inherit">Auswahl aufheben</a>' : "") + "</div>";
   h += "<!--T:films-->";
   const cards = (t, arr, sub) => '<div class="dkh"><h2>' + t + '</h2></div><div class="crow">' + arr.map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '">' + cardFace(f) + '<span class="kt">' + esc(f.title) + "<small>" + sub(f) + "</small></span></button>").join("") + "</div>";
   h += trendMembers(sel);
@@ -5616,6 +5940,277 @@ function viewStats() {
   return head + '<div class="stabs">' + order.map((k) => '<button class="fchip' + (k === tab ? " on" : "") + '" data-act="sttab" data-k="' + k + '">' + LABELS[k] + "</button>").join("") + '</div><div class="stv" data-n="' + tab + '">' + segs.filter((x) => x.k === tab).map((x) => x.html).join("") + "</div>";
 }
 
+const RB = { min: 4 };
+function rbEnd(f) {
+  if (f.week_start) return f.week_end && f.week_end >= f.week_start && f.week_end < addDays(f.week_start, 60) ? f.week_end : addDays(f.week_start, 6);
+  const s = S.sn.get(f.season_id);
+  return s && s.start_date ? addDays(s.start_date, 7 * S.fs.get(s.id).indexOf(f) + 6) : "";
+}
+function rbLastDay(y) { return addDays(mondayOf(y + 1 + "-01-01"), -1); }
+function rbYears() {
+  const ys = new Set(S.data.films.filter((f) => !f.sp && f.avg !== null && rbEnd(f)).map((f) => +rbEnd(f).slice(0, 4)));
+  return [...ys].filter((y) => S.data.today > addDays(rbLastDay(y), 1)).sort((a, b) => b - a);
+}
+function rbDue(s) {
+  if (s.closed || s.kind !== "season") return !!s.closed;
+  const l = weekFilms(s).filter((f) => f.week_start), end = l.map(rbEnd).sort().pop();
+  if (!end) return false;
+  const n = rbMiss(s).length, stop = (S.data.pauses || {})[s.id] || "", from = addDays(end, 1), day = n ? addDays(stop > from ? stop : from, 7 * n) : from;
+  return clubNow() >= berlinInstant(day, DEADLINE_HOUR);
+}
+function rbMiss(s) { return openSlots(s).filter((o) => !o.extra).map((o) => o.m); }
+function rbOver(s) { return rbDue(s) && (!!s.closed || !weekFilms(s).some((f) => f.hid)); }
+function rbFresh(s) { return !s.closed && s.kind === "season" && !(S.fs.get(s.id) || []).some((f) => f.week_start && f.week_start <= S.data.today) && (seasonState(s) === "geplant" || (!s.start_date && !(S.fs.get(s.id) || []).length)); }
+function rbHome() {
+  const s = activeSeason(), cur = currentFilm();
+  if (s && cur && cur.sp) {
+    const last = S.data.seasons.filter((x) => x.kind === "season" && !rbFresh(x) && weekFilms(x).length).pop();
+    return last && rbDue(last) ? last : s;
+  }
+  if (!s || cur || !rbFresh(s)) return s;
+  const l = S.data.seasons.filter((x) => x.kind === "season" && x !== s && rbDue(x) && weekFilms(x).length);
+  return l[l.length - 1] || s;
+}
+function rbTies(d) { return d.top.filter((f) => f.avg === d.top[0].avg); }
+function rbNames(l) { return l.map((f) => esc(f.title)).join(", ").replace(/, ([^,]*)$/, " und $1"); }
+function rbPlace(d, f, pre) { const i = d.top.indexOf(f) + 1; return i && i <= Math.ceil(d.top.length / 2) ? pre + "Platz " + i + " von " + d.top.length : ""; }
+function rbScope(key) {
+  const s = /^s-(\d+)$/.exec(key || "") && S.sn.get(+key.slice(2));
+  if (s) return s.kind !== "season" ? null : { key, s, name: seasonTitle(s), done: rbOver(s), films: weekFilms(s).filter((f) => !f.week_start || f.week_start <= S.data.today) };
+  if (!/^\d{4}$/.test(key || "")) return null;
+  const y = +key, films = S.data.films.filter((f) => !f.sp && rbEnd(f).slice(0, 4) === key && (!f.week_start || f.week_start <= S.data.today)).sort((a, b) => rbEnd(a).localeCompare(rbEnd(b)) || seasonSort(a) - seasonSort(b) || (a.sort || 0) - (b.sort || 0));
+  return { key, y, name: key, done: S.data.today > addDays(rbLastDay(y), 1), films };
+}
+function rbSince(sc, m) {
+  const was = (f) => dueIn(f, m.id) || (S.r.get(f.id) || new Map()).has(m.id), l = sc.films.filter((f) => f.week_start), own = l.filter(was);
+  if (!own.length) return "";
+  const M = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"], a = own[0], z = own[own.length - 1], say = (iso) => (sc.y ? M[+iso.slice(5, 7) - 1] : fmtDay(iso));
+  const late = a !== l[0] && !(sc.y && a.week_start.slice(5, 7) === "01"), gone = z !== l[l.length - 1] && !(sc.y && rbEnd(z).slice(5, 7) === "12");
+  const back = late && S.data.films.some((f) => !f.sp && f.week_start && f.week_start < l[0].week_start && was(f)), from = say(a.week_start), to = say(rbEnd(z));
+  if (own.length === 1 && sc.s && (late || gone)) return " Nur in der Woche ab " + from + " dabei.";
+  if (late && gone) return from === to ? " Nur im " + from + " dabei." : " Von " + from + " bis " + to + (back ? " wieder" : "") + " dabei.";
+  return late ? " Seit " + from + (back ? " wieder" : "") + " dabei." : gone ? " Bis " + to + " dabei." : "";
+}
+function rbMean(l) { return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; }
+function rbHref(key, m) { return "#/recap/" + key + (m ? "/" + memberSlug(m) : ""); }
+function rbSeen(key) { return LS.get("wk_rbo", []).includes(S.me.id + ":" + key); }
+function rbShut(sc) { return !!sc.y && sc.done && !rbSeen(sc.key) && !rbYears().some((y) => y > sc.y && rbScope(String(y)).done) && sc.films.filter((f) => f.n >= 3).length > 3; }
+function rbData(sc) {
+  const films = sc.films.filter((f) => f.avg !== null), enough = films.filter((f) => f.n >= 3), top = enough.slice().sort((a, b) => b.avg - a.avg || b.crown - a.crown || b.n - a.n), need = Math.max(3, Math.ceil(films.length * (sc.y ? 0.25 : 0.4)));
+  const people = S.data.members.map((m) => {
+    const own = films.filter((f) => S.r.get(f.id) && S.r.get(f.id).has(m.id)).map((f) => {
+      const r = S.r.get(f.id), rest = [...r].filter(([k]) => k !== m.id).map(([, v]) => v);
+      return { f, v: r.get(m.id), o: rest.length >= 2 ? rbMean(rest) : null };
+    });
+    const due = films.filter((f) => dueIn(f, m.id)).length, picks = films.filter((f) => f.picked_by === m.id), d = own.filter((x) => x.o !== null);
+    return { m, own, due, n: own.length, avg: rbMean(own.map((x) => x.v)), bias: rbMean(d.map((x) => x.v - x.o)), picks, pick: rbMean(picks.map((f) => f.avg)) };
+  }).filter((p) => p.n || p.picks.length);
+  const rank = people.filter((p) => p.n >= need && p.bias !== null).sort((a, b) => a.bias - b.bias), pairs = [];
+  if (films.length >= 6) for (let i = 0; i < rank.length; i++) for (let j = i + 1; j < rank.length; j++) {
+    const a = rank[i], b = rank[j], bv = new Map(b.own.map((x) => [x.f.id, x.v])), both = a.own.filter((x) => bv.has(x.f.id));
+    if (both.length >= Math.max(4, Math.ceil(films.length * 0.3))) pairs.push({ a, b, n: both.length, d: rbMean(both.map((x) => Math.abs(x.v - bv.get(x.f.id)))) });
+  }
+  pairs.sort((a, b) => a.d - b.d);
+  const split = enough.filter((f) => f.n >= 4).sort((a, b) => b.sd - a.sd)[0] || null, wow = enough.filter((f) => S.m.has(f.picked_by)).map((f) => {
+    const old = S.data.films.filter((x) => x.picked_by === f.picked_by && !x.sp && x.avg !== null && rbEnd(x) < rbEnd(f));
+    return old.length >= 2 ? { f, n: old.length, old: seasonMean(old), up: f.avg - seasonMean(old) } : null;
+  }).filter((x) => x && x.up >= 0.8 && x.f.avg !== top[0].avg && x.f !== split).sort((a, b) => b.up - a.up)[0] || null;
+  return { films, top, need, people, rank, pairs, wow, split, votes: films.reduce((a, f) => a + f.n, 0), mean: seasonMean(films) };
+}
+function rbCoin(m, cls) { return '<i class="rco' + (cls ? " " + cls : "") + '" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '" title="' + esc(m.name) + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : esc(m.name.slice(0, 1).toUpperCase())) + "</i>"; }
+function rbFan(list, shut, small) {
+  const place = [1, 0, 2].filter((i) => i < list.length);
+  return '<div class="rfan' + (small ? " sm" : "") + (shut ? "" : " open") + '" style="--n:' + place.length + '">' + place.map((i, k) => {
+    const x = list[i], f = x.f || x;
+    return '<button type="button" class="rfc r' + i + '" style="--k:' + (k - (place.length - 1) / 2) + ";--i:" + (list.length - 1 - i) + '" data-act="' + (shut ? "rbopen" : "film") + '" data-film="' + f.id + '" aria-label="' + (shut ? "Karte aufdecken" : esc(f.title)) + '"><span class="rff"><span class="rfr">' + (x.v ? '<span class="kb">' + posterBox(f) + scoreBadge(x.v) + "</span>" : cardFace({ ...f, crown: f.avg === list[0].avg })) + '</span><span class="rfb">' + cardBack("", null) + "</span></span></button>";
+  }).join("") + "</div>";
+}
+function rbBacks(key, small) { return '<div class="rfan' + (small ? " sm" : "") + '" style="--n:3">' + [1, 0, 2].map((i, k) => '<button type="button" class="rfc r' + i + '" style="--k:' + (k - 1) + ";--i:" + (2 - i) + '" data-act="rbgo" data-k="' + key + '" aria-label="Zu den verdeckten Karten"><span class="rff"><span class="rfb">' + cardBack("", null) + '</span><span class="rfr" style="visibility:hidden">' + cardBack("", null) + "</span></span></button>").join("") + "</div>"; }
+function rbShade() { return '<div class="rfan sm" style="--n:3" aria-hidden="true">' + [1, 0, 2].map((i, k) => '<span class="rfc r' + i + '" style="--k:' + (k - 1) + '">' + cardBack("", null) + "</span>").join("") + "</div>"; }
+function rbParty(fan) {
+  if (fxOff()) return;
+  const css = getComputedStyle(document.documentElement), cols = ["--gold", "--gt", "--accent", "--tilem"].map((k) => css.getPropertyValue(k).trim()).filter(Boolean), key = String(S.param || "").split("/")[0];
+  const pos = [2, 1, 0].map((i) => fan.querySelector(".r" + i)).filter(Boolean).map((n) => { const b = n.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height * 0.4, w: b.width }; });
+  const sky = (k) => innerHeight * k, go = (ms, fn) => setTimeout(() => { if (S.route === "recap" && String(S.param || "").split("/")[0] === key) fn(); }, ms), end = pos.length - 1, top = pos[end];
+  fxHold(end * 260 + 4300);
+  pos.forEach((o, i) => { go(i * 260 + 330, () => fxPuff(o.x, o.y, cols, i < end ? 22 : 40)); if (i < end) go(i * 260, () => fxRocket(o.x, sky(0.2 + i * 0.05), cols)); });
+  go(end * 260 + 900, () => fxRocket(top.x, sky(0.13), cols, true));
+  go(end * 260 + 1150, () => fxConfetti(cols));
+  [[-1.5, 0.24, 1350], [1.35, 0.2, 1700], [-2.6, 0.16, 2100]].forEach(([d, y, ms]) => go(end * 260 + ms, () => fxRocket(Math.max(30, Math.min(innerWidth - 30, top.x + d * top.w)), sky(y), cols)));
+}
+function rbTrail(sc, films, me) {
+  if (films.some((f) => !rbEnd(f))) return "";
+  const val = new Map(films.map((f) => [f.id, me ? (S.r.get(f.id) || new Map()).get(me.id) : f.avg])), vs = films.flatMap((f) => [val.get(f.id), f.avg]).filter((v) => v !== undefined && v !== null);
+  if (!vs.length) return "";
+  const day = (iso) => Date.parse(iso + "T12:00:00Z"), a = sc.y && sc.done ? day(sc.y + "-01-01") : day(addDays(rbEnd(films[0]), -5)), z = sc.y && sc.done ? day(rbLastDay(sc.y)) : day(rbEnd(films[films.length - 1])), lo = Math.floor(Math.min(...vs) - 0.4), hi = Math.ceil(Math.max(...vs) + 0.2);
+  const x = (iso) => (Math.max(0, Math.min(1, (day(iso) - a) / Math.max(1, z - a))) * 100).toFixed(2), y = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
+  let h = '<div class="rtr' + (me ? " rown" : "") + '" tabindex="0" role="region" aria-label="Filme nach Datum und Bewertung"><div class="rtw" style="--c:' + films.length + '"><div class="rtp">';
+  for (let v = Math.max(1, lo); v <= Math.min(10, hi); v++) h += '<span class="rtl" style="bottom:' + y(v) + '%"><b>' + v + "</b></span>";
+  films.forEach((f, i) => {
+    const v = val.get(f.id), hid = f.avg === null, at = "left:" + x(rbEnd(f)) + "%;";
+    if (hid && !f.hid) return;
+    if (hid) { h += '<span class="rtc" style="' + at + "bottom:" + y((lo + hi) / 2) + '%" title="Noch verdeckt">' + cardBack("", null) + "</span>"; return; }
+    if (me && v === undefined && !dueIn(f, me.id)) return;
+    if (me && v === undefined) { h += '<button type="button" class="rtc no" data-act="film" data-film="' + f.id + '" style="' + at + 'bottom:0" title="' + esc(f.title) + ', nicht bewertet"></button>'; return; }
+    if (me) h += '<i class="rts" style="' + at + "bottom:" + y(Math.min(v, f.avg)) + "%;height:" + (Math.abs(v - f.avg) / (hi - lo) * 100).toFixed(1) + '%"></i><i class="rta" style="' + at + "bottom:" + y(f.avg) + '%"></i>';
+    h += '<button type="button" class="rtc" data-act="film" data-film="' + f.id + '" style="' + at + "bottom:" + y(v) + "%;--i:" + i + '" title="' + esc(f.title) + ", " + (me ? v + ", Club " : "") + "Ø " + fmtNum(f.avg) + '" aria-label="' + esc(f.title) + ", " + fmtNum(v, me ? 0 : 1) + '"><span class="kb">' + posterBox(f, films.length > 20) + '</span><b style="background:' + heat(v) + '">' + fmtNum(v, me ? 0 : 1) + "</b></button>";
+  });
+  h += '</div><div class="rtx">';
+  if (sc.y) {
+    const M = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+    M.forEach((n, i) => { const d = sc.y + "-" + pad2(i + 1) + "-01"; if (day(d) >= a - 864e5 && day(d) < z) h += '<span style="left:' + x(d) + '%">' + n + "</span>"; });
+    h += '</div><div class="rtx rse">';
+    [...new Set(films.map((f) => f.season_id))].forEach((id) => {
+      const l = films.filter((f) => f.season_id === id), p = +x(l[0].week_start || rbEnd(l[0])), q = +x(rbEnd(l[l.length - 1]));
+      h += '<a href="' + rbHref("s-" + id, me) + '" style="left:' + p + "%;width:" + Math.max(2, q - p) + '%" title="Rückblick ' + esc(seasonTitle(S.sn.get(id))) + '">' + esc(S.sn.get(id).name) + "</a>";
+    });
+  } else films.forEach((f) => { h += '<span class="m" style="left:' + x(rbEnd(f)) + '%">' + fmtDay(f.week_start || addDays(rbEnd(f), -6)) + "</span>"; });
+  return h + "</div></div></div>";
+}
+function rbStrip(f, me) {
+  const r = [...(S.r.get(f.id) || new Map())].map(([id, v]) => ({ m: S.m.get(id), v })).filter((x) => x.m).sort((a, b) => (b.m.id === (me || {}).id) - (a.m.id === (me || {}).id) || a.m.name.localeCompare(b.m.name, "de"));
+  return '<div class="rst' + (me ? " rown" : "") + '" role="img" aria-label="' + esc(r.map((x) => x.m.name + " " + x.v).join(", ")) + '">' + Array.from({ length: 10 }, (_, i) => { const l = r.filter((x) => x.v === i + 1); return '<div><span class="rsp">' + l.map((x) => rbCoin(x.m, me && x.m.id !== me.id ? "dim" : "")).join("") + '</span><b' + (l.length ? ' style="background:' + heat(i + 1) + ';color:#fff"' : "") + ">" + (i + 1) + "</b></div>"; }).join("") + "</div>";
+}
+function rbCase(head, f, text, me) {
+  return '<section class="rca"><button type="button" class="rcp" data-act="film" data-film="' + f.id + '" aria-label="' + esc(f.title) + '">' + (cardFace(f)) + '</button><div><h3>' + head + '</h3><button type="button" class="rct" data-act="film" data-film="' + f.id + '">' + esc(f.title) + "</button><p>" + text + "</p>" + rbStrip(f, me) + "</div></section>";
+}
+function rbLine(rank, me) {
+  if (rank.length < 3) return "";
+  const lo = Math.min(-0.3, rank[0].bias), hi = Math.max(0.3, rank[rank.length - 1].bias), slim = innerWidth <= 760, gap = slim ? 13.5 : 6.2, lane = [];
+  const at = (v) => 4 + (v - lo) / (hi - lo) * 92;
+  const pts = rank.map((p) => { const x = at(p.bias); let l = lane.findIndex((e) => x - e >= gap); if (l < 0) l = lane.length; lane[l] = x; return { p, x, l }; });
+  return '<div class="rli" style="--l:' + lane.length + '"><i class="rl0" style="left:' + at(0).toFixed(2) + '%"><span>wie der Club</span></i>' + pts.map(({ p, x, l }) => '<button type="button" class="rlp' + (me && p.m.id === me.id ? " rme" : me ? " dim" : "") + '" data-act="rbwho" data-id="' + p.m.id + '" style="left:' + x.toFixed(2) + "%;--y:" + l + '" title="' + esc(p.m.name) + ", " + (p.bias > 0 ? "+" : "") + fmtNum(p.bias) + ' Punkte zum Rest">' + rbCoin(p.m) + "<span>" + esc(p.m.name) + "</span></button>").join("") + '<span class="rle">strenger</span><span class="rle r">milder</span></div>';
+}
+function rbDuo(head, a, b, text) { return "<div><h3>" + head + '</h3><div class="rdu">' + rbCoin(a) + (b ? rbCoin(b) : "") + "<b>" + esc(a.name) + (b ? " und " + esc(b.name) : "") + "</b></div><p>" + text + "</p></div>"; }
+function rbPicks(list) { return '<div class="rpk">' + list.slice().sort((a, b) => b.avg - a.avg).slice(0, 5).map((f) => '<button type="button" data-act="film" data-film="' + f.id + '" title="' + esc(f.title) + '">' + cardFace(f) + "</button>").join("") + "</div>"; }
+function rbHead(sc, d, me) {
+  const mine = me && me.id === S.me.id && !S.viewer, ys = rbYears(), ss = S.data.seasons.filter((s) => s.kind === "season" && (S.fs.get(s.id) || []).some((f) => f.avg !== null)).reverse(), opt = (k, l) => '<option value="' + k + '"' + (k === sc.key ? " selected" : "") + ">" + esc(l) + "</option>";
+  const who = d.people.filter((p) => p.n).map((p) => p.m).sort((a, b) => (b.id === S.me.id) - (a.id === S.me.id) || isFixed(b) - isFixed(a) || a.name.localeCompare(b.name, "de"));
+  const t = me ? (mine ? (sc.y ? "Dein Jahr " : "Deine ") + esc(sc.name) : esc(me.name) + ", " + esc(sc.name)) : (sc.y ? (S.viewer ? "Das Jahr " : "Euer Jahr ") : "") + esc(sc.name);
+  return '<div class="rhd"><div class="rht"><h1>' + t + (sc.done ? "" : ' <span>bisher</span>') + "</h1><p>" + rbLead(sc, d, me, mine) + '</p></div><label class="rhs"><span class="mute small">Rückblick auf</span><select data-rb="1" aria-label="Zeitraum">' + (ys.length ? '<optgroup label="Jahre">' + ys.map((y) => opt(String(y), String(y))).join("") + "</optgroup>" : "") + '<optgroup label="Staffeln">' + ss.map((s) => opt("s-" + s.id, seasonTitle(s))).join("") + '</optgroup></select></label><nav class="rwh" aria-label="Für wen">' + '<a href="' + rbHref(sc.key) + '"' + (me ? "" : ' class="on"') + '><i class="rco c">' + RING + "</i><span>Club</span></a>" + who.map((m) => '<a href="' + rbHref(sc.key, m) + '"' + (me && me.id === m.id ? ' class="on"' : "") + ' title="' + esc(m.name) + '" aria-label="' + esc(m.name) + '">' + rbCoin(m) + "<span>" + (m.id === S.me.id && !S.viewer ? "Du" : esc(m.name)) + "</span></a>").join("") + "</nav></div>";
+}
+function rbLead(sc, d, me, mine) {
+  if (!d.films.length) return "Noch kein aufgedeckter Film.";
+  const n = d.films.length, films = n === 1 ? "1 Film" : n + " Filme";
+  if (me) {
+    const p = d.people.find((x) => x.m.id === me.id), sub = mine ? "Du hast " : esc(me.name) + " hat ";
+    if (!p || !p.n) return sub + "hier keinen Film bewertet.";
+    const pos = d.rank.indexOf(p), k = d.rank.length, near = Math.abs(p.bias) < 0.15;
+    const of = Math.max(p.n, p.due);
+    return sub + p.n + " von " + of + (of === 1 ? " Film" : " Filmen") + " bewertet, im Schnitt mit " + fmtNum(p.avg) + "." + (pos < 0 || k < 3 ? "" : near ? " Das liegt genau auf Clublinie." : pos === 0 ? " Strenger war niemand." : pos === k - 1 ? " Milder war niemand." : " Das ist " + fmtNum(Math.abs(p.bias)) + " Punkte" + (p.bias < 0 ? " strenger" : " milder") + " als der Rest.") + rbSince(sc, me);
+  }
+  let cmp = "";
+  if (sc.y && sc.done) { const o = rbScope(String(sc.y - 1)), m = o && seasonMean(o.films); if (m && o.films.length >= 8) cmp = Math.abs(d.mean - m) < 0.05 ? " So wie " + (sc.y - 1) + "." : " Das sind " + fmtNum(Math.abs(d.mean - m)) + " Punkte" + (d.mean > m ? " mehr" : " weniger") + " als " + (sc.y - 1) + "."; }
+  if (sc.s && sc.done) { const l = S.data.seasons.filter((s) => s.kind === "season" && rbOver(s)).map((s) => ({ s, v: seasonMean(S.fs.get(s.id) || []) })).filter((x) => x.v !== null).sort((a, b) => b.v - a.v), i = l.findIndex((x) => x.s.id === sc.s.id); if (i >= 0 && l.length > 2) cmp = i ? " Platz " + (i + 1) + " von " + l.length + " Staffeln." : " Die beste von " + l.length + " Staffeln."; }
+  const sn = new Set(d.films.map((f) => f.season_id)).size;
+  return films + (sc.y && sn > 1 ? " aus " + sn + " Staffeln" : "") + ", " + d.votes + " Bewertungen, im Schnitt " + fmtNum(d.mean) + "." + cmp;
+}
+function rbRow(l) { const c = l.filter(Boolean); return c.length ? '<div class="rpe" style="--n:' + c.length + '">' + c.join("") + "</div>" : ""; }
+function rbMini(head, f, text) { return "<div><h3>" + head + '</h3><button type="button" class="rmi" data-act="film" data-film="' + f.id + '">' + cardFace(f) + "<span><b>" + esc(f.title) + "</b><small>" + text + "</small></span></button></div>"; }
+function rbFull(d) {
+  const l = d.people.filter((p) => p.due >= RB.min && p.own.filter((x) => dueIn(x.f, p.m.id)).length === p.due && p.due >= d.films.length * 0.8);
+  return l.length ? '<div><h3>Keinen Film verpasst</h3><div class="rdu many">' + l.map((p) => rbCoin(p.m)).join("") + "</div><p>" + l.map((p) => esc(p.m.name)).join(", ").replace(/, ([^,]*)$/, " und $1") + "</p></div>" : "";
+}
+function rbClub(sc, d) {
+  const best = d.top[0], shut = rbShut(sc), tie = best ? rbTies(d) : [], many = tie.length > 1, what = (many && !shut ? "Filme " : "Film ") + (sc.y ? "des Jahres" : "der Staffel");
+  let h = "";
+  if (best) {
+    const one = (f) => { const pk = S.m.get(f.picked_by); return '<h2' + (many ? ' class="tie"' : "") + '><button type="button" data-act="film" data-film="' + f.id + '">' + esc(f.title) + '</button></h2><div class="row rhp"><b class="avg" style="background:' + heat(f.avg) + '">' + fmtNum(f.avg) + '</b><span class="mute">aus ' + f.n + " Bewertungen</span>" + (pk ? '<span class="mute">Pick von</span>' + mchip(pk) : "") + "</div>"; };
+    h += '<section class="rhe"><div class="rhx">' + (shut ? '<h3>' + what + '</h3><h2>Noch verdeckt</h2><p class="mute">Deckt die drei besten Filme auf, dann geht es weiter.</p><button type="button" class="btn" data-act="rbopen">Karten aufdecken</button>' : "<h3>" + (sc.done ? what : many ? "Liegen vorn" : "Liegt vorn") + "</h3>" + tie.map(one).join("") + (d.top.length > 3 && tie.length < 3 ? '<ol start="' + (tie.length + 1) + '">' + d.top.slice(tie.length, 3).map((f) => '<li><button type="button" data-act="film" data-film="' + f.id + '">' + esc(f.title) + "</button> <b>" + fmtNum(f.avg) + "</b></li>").join("") + "</ol>" : "")) + "</div>" + rbFan(d.top.slice(0, d.top.length > 3 ? 3 : Math.max(1, tie.length)), shut) + "</section>";
+    if (shut) return h;
+  }
+  if (sc.films.length > 1 && !sc.films.some((f) => !rbEnd(f))) h += '<section><h2 class="rh2">' + (sc.y ? "Das Jahr, Film für Film" : "Woche für Woche") + '</h2><p class="mute small">Je höher die Karte, desto besser der Film.</p>' + rbTrail(sc, sc.films) + "</section>";
+  if (d.films.length < RB.min) return h + '<p class="mute rno">' + (sc.done ? "Für mehr war es zu kurz." : "Mehr gibt es ab " + RB.min + " aufgedeckten Filmen.") + "</p>";
+  if (sc.s) {
+    const full = rbFull(d), a = d.pairs[0], v = d.split ? [...S.r.get(d.split.id).values()] : [];
+    return h + rbRow([
+      v.length && d.split.sd >= 1 ? rbMini("Am umstrittensten", d.split, "Bewertungen von " + Math.min(...v) + " bis " + Math.max(...v)) : "",
+      d.pairs.length > 2 ? rbDuo("Ein Geschmack", a.a.m, a.b.m, "Im Schnitt nur " + fmtNum(a.d) + " Punkte auseinander.") : "",
+      full
+    ]);
+  }
+  const cases = [];
+  if (d.split && d.split.sd >= 1) { const v = [...S.r.get(d.split.id).values()]; cases.push(rbCase("Am umstrittensten", d.split, "Von " + Math.min(...v) + " bis " + Math.max(...v) + " war alles dabei.")); }
+  if (d.wow) { const p = S.m.get(d.wow.f.picked_by); cases.push(rbCase("Größte Überraschung", d.wow.f, "Frühere Picks von " + esc(p ? p.name : "") + " lagen im Schnitt bei " + fmtNum(d.wow.old) + ", dieser bei " + fmtNum(d.wow.f.avg) + ".")); }
+  if (cases.length) h += '<div class="card rcs n' + cases.length + '">' + cases.join("") + "</div>";
+  const line = rbLine(d.rank);
+  if (line) h += '<section><h2 class="rh2">Wer streng war und wer nicht</h2><p class="mute small">Abstand zu den Bewertungen der anderen, bei denselben Filmen.</p>' + line + "</section>";
+  const c = [], pk = sc.y ? d.people.filter((p) => p.picks.length >= 2).sort((a, b) => b.pick - a.pick)[0] : null, full = rbFull(d);
+  if (pk) c.push("<div><h3>Bestes Händchen</h3>" + '<div class="rdu">' + rbCoin(pk.m) + "<b>" + esc(pk.m.name) + "</b></div><p>" + pk.picks.length + " Picks, im Schnitt " + fmtNum(pk.pick) + ".</p>" + rbPicks(pk.picks) + "</div>");
+  if (d.pairs.length > 2) { const a = d.pairs[0], b = d.pairs[d.pairs.length - 1]; c.push(rbDuo("Ein Geschmack", a.a.m, a.b.m, "Bei " + a.n + " gemeinsamen Filmen nur " + fmtNum(a.d) + " Punkte auseinander."), rbDuo("Zwei Welten", b.a.m, b.b.m, "Im Schnitt " + fmtNum(b.d) + " Punkte auseinander.")); }
+  if (full) c.push(full);
+  return h + rbRow(c);
+}
+function rbMember(sc, d, me) {
+  const p = d.people.find((x) => x.m.id === me.id), mine = me.id === S.me.id && !S.viewer, you = mine ? "Du" : esc(me.name);
+  if (!p || !p.n) return "";
+  if (rbShut(sc)) return '<section class="rhe"><div class="rhx"><h3>Film des Jahres</h3><h2>Noch verdeckt</h2><p class="mute">Deckt zuerst zusammen auf, dann geht es hier weiter.</p><a class="btn" href="' + rbHref(sc.key) + '">Zu den Karten</a></div>' + rbBacks(sc.key) + "</section>";
+  const top = p.own.slice().sort((a, b) => b.v - a.v || (b.v - (b.o || 0)) - (a.v - (a.o || 0))), best = top[0], few = p.n < 5;
+  let h = '<section class="rhe"><div class="rhx"><h3>' + (mine ? "Dein Favorit" : "Favorit") + '</h3><h2><button type="button" data-act="film" data-film="' + best.f.id + '">' + esc(best.f.title) + '</button></h2><div class="row rhp"><b class="avg" style="background:' + heat(best.v) + '">' + best.v + '</b><span class="mute">Club Ø ' + fmtNum(best.f.avg) + "</span></div>" + (top.length > 3 ? '<ol start="2">' + top.slice(1, 3).map((x) => '<li><button type="button" data-act="film" data-film="' + x.f.id + '">' + esc(x.f.title) + "</button> <b>" + x.v + "</b></li>").join("") + "</ol>" : "") + "</div>" + rbFan(top.slice(0, top.length > 3 ? 3 : 1), false) + "</section>";
+  if (sc.films.length > 1 && !sc.films.some((f) => !rbEnd(f))) h += '<section><h2 class="rh2">' + (mine ? "Deine Bewertungen" : "Bewertungen von " + esc(me.name)) + ' und der Club</h2><p class="mute small rkey"><span><i class="kc1"></i>' + (mine ? "deine Bewertung" : "Bewertung") + '</span><span><i class="kc2"></i>Schnitt im Club</span>' + (p.n < p.due ? '<span><i class="kc3"></i>nicht bewertet</span>' : "") + "</p>" + rbTrail(sc, sc.films, me) + "</section>";
+  if (few) return h + '<p class="mute rno">' + (sc.done ? "Für Vergleiche sind es zu wenige Bewertungen." : "Vergleiche gibt es ab 5 Bewertungen.") + "</p>";
+  const dv = p.own.filter((x) => x.o !== null).sort((a, b) => (b.v - b.o) - (a.v - a.o)), up = dv[0], dn = dv[dv.length - 1], cs = [];
+  const say = (x) => (mine ? "Du: " : esc(me.name) + ": ") + x.v + ", die anderen im Schnitt " + fmtNum(x.o) + ".";
+  if (sc.s) {
+    const far = dv.slice().sort((a, b) => Math.abs(b.v - b.o) - Math.abs(a.v - a.o))[0], l = p.picks[0], q = d.pairs.find((x) => x.a === p || x.b === p);
+    return h + rbRow([
+      l ? rbMini(mine ? "Dein Pick" : "Eigener Pick", l, "Im Schnitt " + fmtNum(l.avg) + rbPlace(d, l, ", ")) : "",
+      far && Math.abs(far.v - far.o) >= 1 ? rbMini("Am weitesten vom Club weg", far.f, say(far)) : "",
+      q ? rbDuo("Ähnlichster Geschmack", (q.a === p ? q.b : q.a).m, null, "Im Schnitt nur " + fmtNum(q.d) + " Punkte auseinander.") : ""
+    ]);
+  }
+  if (up && up.v - up.o >= 1) cs.push(rbCase(mine ? "Den mochtest du mehr" : "Mehr gemocht als der Rest", up.f, say(up), me));
+  if (dn && dn !== up && dn.o - dn.v >= 1) cs.push(rbCase(mine ? "Den mochten die anderen mehr" : "Weniger gemocht als der Rest", dn.f, say(dn), me));
+  if (cs.length) h += '<div class="card rcs n' + cs.length + '">' + cs.join("") + "</div>";
+  const line = d.rank.includes(p) ? rbLine(d.rank, me) : "";
+  if (line) h += '<section><h2 class="rh2">' + (mine ? "Dein Platz" : "Der Platz") + " zwischen streng und mild</h2>" + line + "</section>";
+  const c = [], pr = d.pairs.filter((x) => x.a === p || x.b === p), ot = (x) => (x.a === p ? x.b : x.a).m;
+  if (p.picks.length) { const l = p.picks.slice().sort((a, b) => b.avg - a.avg)[0]; c.push("<div><h3>" + (p.picks.length === 1 ? (mine ? "Dein Pick" : "Eigener Pick") : (mine ? "Deine " : "Eigene ") + p.picks.length + (mine ? " Picks" : " Picks")) + "</h3><p>" + (p.picks.length > 1 ? "Im Schnitt " + fmtNum(p.pick) + ", am besten kam " + esc(l.title) + " an" : esc(l.title) + ", Ø " + fmtNum(l.avg)) + rbPlace(d, l, ": ") + ".</p>" + rbPicks(p.picks) + "</div>"); }
+  if (pr.length > 1) c.push(rbDuo("Ähnlichster Geschmack", ot(pr[0]), null, "Bei " + pr[0].n + " gemeinsamen Filmen nur " + fmtNum(pr[0].d) + " Punkte auseinander."), rbDuo("Ganz anderer Geschmack", ot(pr[pr.length - 1]), null, "Im Schnitt " + fmtNum(pr[pr.length - 1].d) + " Punkte auseinander."));
+  const old = sc.y ? rbScope(String(sc.y - 1)) : null, ov = old ? old.films.map((f) => (S.rv.get(f.id) || new Map()).get(me.id)).filter((v) => v !== undefined) : [];
+  if (ov.length >= 8) { const k = p.avg - rbMean(ov); c.push("<div><h3>Gegenüber " + (sc.y - 1) + '</h3><div class="rvs"><span><b style="background:' + heat(rbMean(ov)) + '">' + fmtNum(rbMean(ov)) + "</b>" + (sc.y - 1) + '</span><i></i><span><b style="background:' + heat(p.avg) + '">' + fmtNum(p.avg) + "</b>" + sc.y + "</span></div><p>" + (Math.abs(k) < 0.1 ? you + (mine ? " bist" : " ist") + " sich treu geblieben.".replace("sich", mine ? "dir" : "sich") : you + (mine ? " bist " : " ist ") + fmtNum(Math.abs(k)) + " Punkte" + (k < 0 ? " strenger" : " milder") + " geworden.") + "</p></div>"); }
+  return h + (c.length ? '<div class="rpe" style="--n:' + c.length + '">' + c.join("") + "</div>" : "");
+}
+function viewRecap(param) {
+  const [key, who] = String(param || "").split("/"), sc = rbScope(key || String(rbYears()[0] || "")), me = who ? memberFromParam(who) : null;
+  if (!sc || (sc.y && sc.done && !sc.films.length)) return '<div class="err">Diesen Rückblick gibt es nicht.</div>';
+  if (sc.y && !sc.done) return '<div class="card">' + emptyArt("week", "Den Rückblick auf " + sc.y + " gibt es ab " + fmtDay(addDays(rbLastDay(sc.y), 2)) + (sc.y === +S.data.today.slice(0, 4) ? "" : sc.y + ".")) + "</div>";
+  const d = rbData(sc);
+  return '<div class="rb" data-k="' + sc.key + (me ? "/" + me.id : "") + '">' + rbHead(sc, d, me) + (me ? rbMember(sc, d, me) : rbClub(sc, d)) + "</div>";
+}
+function rbStat(sel) {
+  const s = sel.length === 1 && S.sn.get(+sel[0]), k = s && s.kind === "season" ? "s-" + s.id : rbYears()[0];
+  return k ? '<a href="#/recap/' + k + '" class="btn alt sm" style="text-decoration:none">Rückblick ' + (s && s.kind === "season" ? esc(s.name) : k) + "</a>" : "";
+}
+function rbNow() {
+  const y = +S.data.today.slice(0, 4), sc = [y, y - 1].map((v) => rbScope(String(v))).find((s) => s.done && S.data.today <= s.y + 1 + "-01-17");
+  return sc && sc.films.filter((f) => f.avg !== null).length >= 8 ? sc : null;
+}
+function rbSpark(sc) {
+  const l = sc.films.filter((f) => f.avg !== null), lo = Math.min(...l.map((f) => f.avg)) - 0.8, hi = Math.max(...l.map((f) => f.avg));
+  return '<a class="rsk" href="' + rbHref(sc.key) + '" aria-label="Zum Rückblick">' + l.map((f) => '<i style="height:' + ((f.avg - lo) / (hi - lo) * 100).toFixed(0) + "%;background:" + heat(f.avg) + '"></i>').join("") + "</a>";
+}
+function rbGift(sc) { return !LS.get("wk_rbg", []).includes(S.me.id + ":" + sc.key); }
+function rbBow() { return '<svg class="rgb" viewBox="0 0 200 130" aria-hidden="true"><g class="rgt"><path d="M96 62L66 124 82 117 92 128 106 66z"/><path d="M104 62L134 124 118 117 108 128 94 66z"/></g><g class="rgl"><path d="M100 60C78 18 34 2 16 18-2 36 16 72 100 60z"/><path class="in" d="M92 56C74 32 44 22 34 32 26 42 46 56 92 56z"/></g><g class="rgr"><path d="M100 60C122 18 166 2 184 18 202 36 184 72 100 60z"/><path class="in" d="M108 56C126 32 156 22 166 32 174 42 154 56 108 56z"/></g><rect class="kn" x="85" y="44" width="30" height="32" rx="9"/></svg>'; }
+function rbTone() { return S.me && !S.viewer && /^#[0-9a-f]{6}$/i.test(S.me.color || "") ? ' style="--back:' + backHex(S.me.color) + '"' : ""; }
+function rbFace(sc) { return rbGift(sc) ? '<span class="kb back rgk"' + rbTone() + "><span><i></i><i></i>" + rbBow() + "</span></span>" : cardBack(sc.key, null); }
+function rbWrap(sc) {
+  return '<button type="button" class="rgf" data-act="rbgift" data-k="' + sc.key + '"' + rbTone() + ' aria-label="Jahresrückblick ' + sc.key + ' auspacken"><i class="rgp a"></i><i class="rgp b"></i><i class="rgs h"></i><i class="rgs v"></i>' + rbBow() + '<span class="rgn"><b>' + (S.viewer ? "Für dich" : "Für " + esc(S.me.name)) + "</b><small>" + (S.viewer ? "Das Jahr " : "Euer Jahr ") + sc.key + '</small><span class="btn">Auspacken</span></span></button>';
+}
+function rbBtns(sc) { return '<a class="btn" href="' + rbHref(sc.key) + '">' + (sc.y ? "Zum Jahresrückblick" : "Zum Staffelrückblick") + "</a>"; }
+function weekYear(sc) {
+  const d = rbData(sc), gift = rbGift(sc), shy = gift ? " inert" : "";
+  return '<div class="card wpan ryr' + (gift ? " gift" : "") + '" data-w="yr" data-fid="0"><div class="wartb"></div><div class="wp1"' + shy + '><div class="wpl"><h2 data-t="ti"><span>Das war ' + sc.y + '</span></h2><div class="mute" data-t="z1">' + rbLead({ ...sc, done: false }, d) + '</div><div class="mute" data-t="z2">' + (!rbShut(sc) ? (rbTies(d).length > 1 ? "Filme" : "Film") + " des Jahres: " + rbNames(rbTies(d)) : "Der Film des Jahres liegt noch verdeckt.") + '</div><div class="row wpk">' + rbBtns(sc) + '</div></div><div class="rhf" data-t="so">' + (rbShut(sc) ? rbBacks(sc.key, true) : rbFan(d.top.slice(0, 3), false, true)) + '</div></div><div class="wp2"' + shy + '><div class="wph"><h3 data-t="gh">Woche für Woche</h3><span class="mute small" data-t="gr">Je höher, desto besser</span></div><div class="wpv">' + rbSpark(sc) + "</div></div>" + (gift ? rbWrap(sc) : "") + "</div>";
+}
+function rbDecks() {
+  const ys = rbYears();
+  return ys.length ? '<div class="dkh"><h2>Jahresrückblicke</h2></div><div class="decks rdk">' + ys.map((y) => { const sc = rbScope(String(y)), l = sc.films.filter((f) => f.avg !== null), t = l.slice().sort((a, b) => b.avg - a.avg)[0], shut = rbShut(sc); return '<a class="dk" href="' + rbHref(sc.key) + '" aria-label="Rückblick ' + y + '">' + (shut ? cardBack(String(y), null) : cardFace(t)) + '<span class="dkt"><b>' + y + "</b><span>" + l.length + " Filme" + "</span></span></a>"; }).join("") + "</div>" : "";
+}
+document.addEventListener("change", (e) => {
+  if (!e.target.matches || !e.target.matches("[data-rb]")) return;
+  const who = String(S.param || "").split("/")[1];
+  location.hash = "#/recap/" + e.target.value + (who ? "/" + who : "");
+});
 let deferredInstall = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (S.route === "profile") render(); });
 window.addEventListener("appinstalled", () => { deferredInstall = null; if (S.route === "profile") render(); });
@@ -6196,13 +6791,14 @@ function viewNow() {
   if (r === "stats") return viewStats();
   if (r === "member") return viewMember(S.param);
   if (r === "compare") return viewCompare(S.param);
+  if (r === "recap") return viewRecap(S.param);
   if (r === "profile") return viewProfile();
   if (r === "privacy") return viewPrivacy();
   return r === "admin" ? viewAdmin() : "";
 }
 function markNav() {
   const r = S.route;
-  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === (r === "season" ? "seasons" : r === "member" || r === "compare" ? "stats" : r)));
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === (r === "season" || r === "recap" ? "seasons" : r === "member" || r === "compare" ? "stats" : r)));
   const gear = $("#gear"); if (gear) gear.classList.toggle("on", r === "profile");
 }
 function render() {
@@ -6272,6 +6868,7 @@ function route() {
   else if (p === "stats") S.route = "stats";
   else if (p === "user" && parts[1]) { S.route = "member"; S.param = parts[1]; }
   else if (p === "compare") { S.route = "compare"; S.param = parts.slice(1).filter(Boolean).join("/"); }
+  else if (p === "recap") { S.route = "recap"; S.param = parts.slice(1).filter(Boolean).join("/"); }
   else if (p === "settings") S.route = "profile";
   else if (p === "privacy") S.route = "privacy";
   else if (p === "admin") S.route = "admin";
@@ -6520,7 +7117,7 @@ async function boot() {
   artBoot();
   const l = S.later;
   S.later = null;
-  if (l && S.me && l.m === S.me.id && S.fm.has(l.fid)) setRating(l.fid, l.mid, l.score).then((ok) => { if (ok) toast("Die Note " + l.score + " ist nachgetragen."); });
+  if (l && S.me && l.m === S.me.id && S.fm.has(l.fid)) setRating(l.fid, l.mid, l.score).then((ok) => { if (ok) toast("Die Bewertung " + l.score + " ist nachgetragen."); });
   setTimeout(moreSync, 1500);
 }
 
@@ -6983,6 +7580,53 @@ async function runImport(file, out) {
 }
 
 const H = {
+  rbwho: (t) => { const p = String(S.param || "").split("/")[0] || String(rbYears()[0]); location.hash = rbHref(p, S.m.get(+t.dataset.id)); },
+  rbgo: (t) => { location.hash = "#/recap/" + t.dataset.k; },
+  rbgift: () => {
+    const g = $("#view .rgf"), was = document.activeElement === g;
+    if (!g || g.classList.contains("off")) return;
+    LS.set("wk_rbg", [...new Set([...LS.get("wk_rbg", []), S.me.id + ":" + g.dataset.k])]);
+    g.classList.add("off");
+    fxHold(1700);
+    setTimeout(() => {
+      if (S.route !== "home") return;
+      refreshMain();
+      const b = was && $("#view .ryr .wpk .btn");
+      if (b) b.focus({ preventScroll: true });
+    }, fxOff() ? 0 : 1500);
+  },
+  rbopen: () => {
+    const k = String(S.param || "").split("/")[0] || String(rbYears()[0]), fan = $("#view .rfan");
+    LS.set("wk_rbo", [...new Set([...LS.get("wk_rbo", []), S.me.id + ":" + k])]);
+    if (fan && fan.classList.contains("open")) { softNow(() => refreshMain()); return; }
+    if (fan) { fan.classList.add("open"); rbParty(fan); }
+    const key = viewKey(), here = () => S.route === "recap" && viewKey() === key, focus = () => setTimeout(() => { const b = $("#view .rhx h2 button"); if (b) b.focus({ preventScroll: true }); }, 80);
+    if (fxOff()) { const a = document.activeElement, was = a && a.dataset.act === "rbopen"; refreshMain(); if (was) focus(); return; }
+    const on = ["wheel", "touchmove", "keydown", "scroll"];
+    let last = 0;
+    const rest = () => {
+      clearTimeout(last);
+      on.forEach((n) => window.removeEventListener(n, rest));
+      const box = $("#view .rb"), had = box ? new Set(box.children) : null;
+      if (here()) softNow(() => refreshMain());
+      $("#view").style.minHeight = "";
+      const now = $("#view .rb");
+      if (!here() || !had || !now || document.hidden) return;
+      [...now.children].filter((n) => !had.has(n) && !n.matches(".rhd,.rhe")).forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: Math.min(i, 4) * 110, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }));
+    };
+    setTimeout(() => {
+      const old = $("#view .rhe .rhx"), a = document.activeElement, was = a && a.dataset.act === "rbopen";
+      if (!here() || !old || !old.querySelector("[data-act=rbopen]")) return;
+      const box = document.createElement("template");
+      box.innerHTML = viewNow();
+      const neu = box.content.querySelector(".rhe .rhx");
+      if (neu) { old.replaceWith(neu); fadeIn([neu]); }
+      $("#view").style.minHeight = "190vh";
+      if (was) focus();
+      on.forEach((n) => window.addEventListener(n, rest, { passive: true }));
+      last = setTimeout(rest, 2500);
+    }, 1300);
+  },
   feedpage: (t) => { location.hash = "#/feed" + (t.dataset.p ? "/" + t.dataset.p : ""); },
   feedretry: () => { FD.err = false; render(); feedLoad(); },
   feededit: (t) => {
@@ -7072,7 +7716,7 @@ const H = {
     S.lastRate = { fid, sc, t: Date.now() };
     const newSc = myScore(S.fm.get(fid)) === sc ? null : sc, late = !S.admin && !!sn1 && !!sn1.closed;
     if (newSc === null) { rateUndo(fid, S.me.id, null, false, "Deine Bewertung ist weg."); return; }
-    if (late) { rateUndo(fid, S.me.id, sc, true, "Note " + sc + " eingetragen, in zehn Sekunden ist sie fest."); return; }
+    if (late) { rateUndo(fid, S.me.id, sc, true, "Bewertung " + sc + " eingetragen, in zehn Sekunden ist sie fest."); return; }
     setRating(fid, S.me.id, newSc);
     say(newSc === null ? "Bewertung entfernt" : "Bewertung " + newSc + " von 10 gespeichert");
   },
@@ -7082,7 +7726,7 @@ const H = {
     const v = $("#admS", el).value;
     const fid = +t.dataset.film;
     if (v) setRating(fid, mid, +v);
-    else if (!(S.r.get(fid) || new Map()).has(mid)) { toast("Bitte eine Note wählen."); return; }
+    else if (!(S.r.get(fid) || new Map()).has(mid)) { toast("Bitte eine Bewertung wählen."); return; }
     else rateUndo(fid, mid, null, false, "Bewertung von " + S.m.get(mid).name + " gelöscht.");
     if ($("#admS", el)) $("#admS", el).value = "";
   },
@@ -7107,7 +7751,7 @@ const H = {
   },
   week: (t) => {
     const n = t.dataset.n;
-    if (t.closest(".wcd").classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); return; }
+    if (t.closest(".wcd").classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); else if (n === "yr") H.rbgift(); return; }
     const view = $("#view");
     if (!wideHome()) view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
     S.wk = n;
@@ -7768,6 +8412,7 @@ window.addEventListener("resize", () => {
 });
 setInterval(() => {
   if (S.route !== "home" || !S.data || document.hidden) return;
+  if (S.route === "home" && !SOFT.wait && [...document.querySelectorAll("#view [data-cd]")].some((n) => +n.dataset.cd <= clubNow())) { refreshMain(); return; }
   document.querySelectorAll("[data-cd]").forEach((n) => { n.textContent = cdText(+n.dataset.cd - clubNow()); });
 }, 30000);
 bootSafe();
