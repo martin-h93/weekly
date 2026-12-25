@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.16">
+<meta name="build" content="2026.12.25.17">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2618,7 +2618,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.16", d: "25.12.2026", items: [
+  { v: "2026.12.25.17", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
     "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel"
   ] },
@@ -5755,7 +5755,7 @@ function viewAdmin() {
   h += discordStatusCard(d).replace("<h2>", '<h2 id="a-dc">');
   h += ratingLogCard().replace("<h2>", '<h2 id="a-pr">');
   h += auditCard();
-  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">Die JSON-Datei enthält alles und dient als Backup. Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
+  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">' + (S.master || S.me.id === S.owner ? "Die JSON-Datei enthält alles und dient als Backup, auch vorab eingetragene Filme und den Gast-Link." : "Vorab eingetragene Filme, Gast-Link und Protokolle stehen nur im Backup an Discord.") + ' Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
   return h;
 }
 const GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>';
@@ -6310,7 +6310,7 @@ function closeAll() {
 
 function showSetup() {
   closeAll();
-  const el = openOverlay('<div class="login"><h1>Einrichtung</h1><div class="mute" style="margin-bottom:16px">Du bist als Admin angemeldet. Lege dein Mitglied an.</div><label class="field"><span>Dein Name</span><input type="text" id="sName" value="Martin"></label><label class="field"><span>Deine Farbe</span><input type="color" id="sColor" value="#ffff00"></label><button class="btn" id="sGo" style="width:100%;justify-content:center">Weiter</button><div class="mute small" style="margin:22px 0 8px;text-align:center">oder</div><label class="btn alt" style="width:100%;justify-content:center;cursor:pointer">Backup einspielen<input type="file" id="restoreFile" accept="application/json,.json" style="display:none"></label><div id="restoreOut" style="margin-top:10px"></div></div>');
+  const el = openOverlay('<div class="login"><h1>Einrichtung</h1><div class="mute" style="margin-bottom:16px">Du bist als Admin angemeldet. Lege dein Mitglied an.</div><label class="field"><span>Dein Name</span><input type="text" id="sName" value="Martin"></label><label class="field"><span>Deine Farbe</span><input type="color" id="sColor" value="#ffff00"></label><button class="btn" id="sGo" style="width:100%;justify-content:center">Weiter</button><div class="mute small" style="margin:22px 0 8px;text-align:center">oder</div><label class="btn alt" style="width:100%;justify-content:center;cursor:pointer">Backup einspielen<input type="file" id="restoreFile" accept="application/json,.json,.gz" style="display:none"></label><div id="restoreOut" style="margin-top:10px"></div></div>');
   $(".close", el).remove();
   $("#restoreFile").onchange = (e) => { if (e.target.files[0]) runRestore(e.target.files[0], $("#restoreOut")); };
   $("#sGo").onclick = async () => {
@@ -6755,10 +6755,13 @@ function bindAvatarInput() {
 
 async function runRestore(file, out) {
   let dump;
-  try { dump = JSON.parse(await file.text()); } catch (e) { out.innerHTML = '<div class="err">Die Datei ist keine gültige JSON-Datei.</div>'; return; }
+  try {
+    const zip = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    dump = JSON.parse(await (zip[0] === 31 && zip[1] === 139 ? new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))) : file).text());
+  } catch (e) { out.innerHTML = '<div class="err">Die Datei ist kein gültiges Backup.</div>'; return; }
   if (!Array.isArray(dump.members) || !Array.isArray(dump.films) || !Array.isArray(dump.seasons)) { out.innerHTML = '<div class="err">Das ist keine Weekly-Sicherung.</div>'; return; }
   out.innerHTML = '<div class="progress"><i id="rbar"></i></div><div class="small mute" id="rtxt">Starte …</div>';
-  const parts = [["members", dump.members], ["seasons", dump.seasons], ["season_members", dump.seasonMembers || []], ["films", dump.films], ["ratings", dump.ratings || []], ["member_subs", dump.subs || []], ["feed", dump.feed || []], ["season_span", dump.spans || []]];
+  const parts = [["members", dump.members], ["seasons", dump.seasons], ["season_members", dump.seasonMembers || []], ["films", dump.films], ["ratings", dump.ratings || []], ["member_subs", dump.subs || []], ["feed", dump.feed || []], ["season_span", dump.spans || []], ["pick_ahead", dump.ahead || []], ["push_subs", dump.pushSubs || []], ["audit_log", dump.auditLog || []], ["rating_log", dump.ratingLog || []], ["settings", dump.settings || []]];
   const total = parts.reduce((a, p) => a + p[1].length, 0) || 1;
   let done = 0;
   try {
