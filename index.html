@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.6">
+<meta name="build" content="2026.12.25.7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2526,7 +2526,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.6", d: "25.12.2026", items: [
+  { v: "2026.12.25.7", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -5286,7 +5286,7 @@ function viewStats() {
   h += "<!--T:films-->";
   const cards = (t, arr, sub) => '<div class="dkh"><h2>' + t + '</h2></div><div class="crow">' + arr.map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '">' + cardFace(f) + '<span class="kt">' + esc(f.title) + "<small>" + sub(f) + "</small></span></button>").join("") + "</div>";
   h += trendMembers(sel);
-  if (best.length) h += cards("Beste Filme", best, (f) => f.year || "") + cards("Schlechteste Filme", worst, (f) => f.year || "") + cards("Spaltfilme (größte Uneinigkeit)", split, (f) => "σ " + fmtNum(f.sd, 1));
+  if (best.length) h += cards("Beste Filme", best, (f) => f.year || "") + cards("Schlechteste Filme", worst, (f) => f.year || "") + cards("Spaltfilme (größte Uneinigkeit)", split, (f) => "Streuung " + fmtNum(f.sd, 1));
   h += "<!--T:critics-->";
   const trend = d.seasons.filter((s) => s.kind === "season" && (!sel.length || sel.includes(String(s.id)))).map((s) => {
     const a = (S.fs.get(s.id) || []).filter((f) => f.avg !== null);
