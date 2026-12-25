@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.3">
+<meta name="build" content="2026.12.25.4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -1107,9 +1107,9 @@ footer.foot>div{margin:0!important}
 @media(max-width:1000px){
 .wkw{position:relative;z-index:1;overflow:auto hidden;margin:0 -24px -12px;padding:0 24px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .wkw::-webkit-scrollbar{display:none}
-.wks{display:flex;width:max-content;gap:10px}
-.wcd{width:92px;flex:none}
-.wcd.on{width:142px}
+.wks{--tw:92px;--to:142px;display:flex;width:max-content;gap:10px}
+.wcd{width:var(--tw);flex:none}
+.wcd.on{width:var(--to)}
 .warr{left:calc(var(--i)*102px + 71px);bottom:-11px}
 .wp1{grid-template-columns:minmax(0,1fr);gap:20px}
 .wpl h2,.wpl h2.lang,.wpl h2.xl{height:auto}
@@ -1265,6 +1265,24 @@ html[data-theme][data-fx=may4] .wm{text-shadow:1px 1px 0 #1c5bd8,2px 2px 0 #4db8
 .filters>[data-act=morefilters]{white-space:nowrap;padding-left:10px;padding-right:10px}
 @media(max-width:700px){.filters>[data-act=morefilters]{grid-column:1/-1}}
 @media(min-width:1001px){.enter .tile:nth-child(n+41):nth-child(-n+90){animation:rise .5s cubic-bezier(.2,.8,.2,1) .6s backwards}}
+@media(max-width:1000px){
+.wp1{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.wpan[data-w^=f] .wpl{display:contents}
+.wpan[data-w^=f] .wpl>.mute{white-space:nowrap;min-height:0}
+.wpan[data-w^=f] .wpk{order:3;margin-top:16px}
+.wpan[data-w^=f] :is(.wr,.wsoon){order:2;margin-top:14px;align-self:stretch}
+.wpan:not([data-w^=f]) .wact{margin-top:20px;align-self:stretch}
+}
+@media(max-width:760px){
+.wks{--tw:80px;--to:114px}
+.wcd .wd{padding-bottom:5px;font-size:.76rem}
+.wcd .mchip{margin-top:7px}
+.wcd{padding-bottom:20px}
+.wp1{padding:14px 16px 16px}
+.wpl h2{margin-bottom:.3rem}
+.wr .rate10{margin-top:8px}
+.wr .mute{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -2506,7 +2524,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.3", d: "25.12.2026", items: [
+  { v: "2026.12.25.4", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -4187,8 +4205,8 @@ function artSync() {
 function weekCenter(soft) {
   const w = document.querySelector(".wkw"), t = w && w.querySelector(".wcd.on");
   if (!t || innerWidth > 1000) return;
-  const i = [...t.parentNode.children].indexOf(t);
-  w.scrollTo({ left: Math.max(0, parseFloat(getComputedStyle(w).paddingLeft) + i * 102 + 71 - w.clientWidth / 2), behavior: soft && !fxOff() ? "smooth" : "instant" });
+  const i = [...t.parentNode.children].indexOf(t), cs = getComputedStyle(t.parentNode), size = (n) => parseFloat(cs.getPropertyValue(n));
+  w.scrollTo({ left: Math.max(0, parseFloat(getComputedStyle(w).paddingLeft) + i * (size("--tw") + 10) + size("--to") / 2 - w.clientWidth / 2), behavior: soft && !fxOff() ? "smooth" : "instant" });
 }
 function weekSpan(f) {
   const last = (x) => x.week_end || addDays(x.week_start, 6), a = berlinInstant(f.week_start, 0), before = (S.fs.get(f.season_id) || []).some((x) => x !== f && x.week_start && x.week_start < f.week_start && addDays(last(x), 1) === f.week_start);
