@@ -4,42 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0b1512">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Browser-Erweiterung · weekly</title>
 <link rel="icon" type="image/png" href="../icon-192.png">
 <script>(function(){try{var m=localStorage.getItem("wk_theme");m=m?JSON.parse(m):"dark";var d=matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=m==="auto"?(d?"dark":"light"):(m==="light"?"light":"dark")}catch(e){}})()</script>
+<script>(function(){var m=new Date().getMonth()+1,s=m===12||m<3?"winter":m<6?"spring":m<9?"summer":"autumn";document.documentElement.dataset.season=s;document.querySelector("meta[name=theme-color]").content={winter:"#0b1512",spring:"#0f180d",summer:"#08161d",autumn:"#170f0a"}[s]})()</script>
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../fonts/inter-400.woff") format("woff")}
 @font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("../fonts/inter-700.woff") format("woff")}
 @font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url("../fonts/inter-800.woff") format("woff")}
-:root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2030;--line:#262c3d;--text:#e9ecf4;--mute:#a0a8bc;--accent:#e50914;--ok:#2ecc71;color-scheme:dark}
-html[data-theme=light]{--bg:#f2f3f8;--panel:#fff;--panel2:#eceef5;--line:#dcdfea;--text:#1b2030;--mute:#59627a;--ok:#1a7a40;color-scheme:light}
+:root{--bg:#0b1512;--panel:#172620;--panel2:#22352d;--line:#355046;--mute:#a9bcb3;--accent:#c9942f;--ink:#1b1408;--ring:#d9a441;--rolle:#081410;--wm:#7a4f12;--g1:31,95,74;--g2:22,80,92;--g3:109,90,28;--text:#f7f2e6;--ok:#7fd6a3;color-scheme:dark}
+html[data-season=spring]{--bg:#0f180d;--panel:#1b2717;--panel2:#283822;--line:#3f5735;--mute:#b7c6ad;--accent:#ea9fae;--ink:#2a0f16;--ring:#f2b3bd;--rolle:#0b1209;--wm:#8c3f52;--g1:120,56,72;--g2:56,100,42;--g3:112,102,40}
+html[data-season=summer]{--bg:#08161d;--panel:#11252e;--panel2:#1b3641;--line:#2f525f;--mute:#abc3cb;--accent:#f0b843;--ink:#241803;--ring:#f4c95f;--rolle:#061218;--wm:#a34b2f;--g1:15,72,89;--g2:127,66,40;--g3:109,90,43}
+html[data-season=autumn]{--bg:#170f0a;--panel:#271a12;--panel2:#39281c;--line:#5a402c;--mute:#ccb6a0;--accent:#dc7c31;--ink:#210e02;--ring:#e8a748;--rolle:#120b07;--wm:#7d3413;--g1:123,56,22;--g2:120,82,27;--g3:82,29,30}
+html[data-theme=light] :is(ol,.da,.btn.leise){--panel:#f7f2e6;--panel2:#ece4d2;--line:#d6cab2;--text:#221e17;--mute:#625949;--ok:#1d7a4d;color:var(--text)}
+html[data-season=spring][data-theme=light] :is(ol,.da,.btn.leise){--panel:#f6f4e4;--panel2:#e8e6cf;--line:#cfcfae;--text:#20231a;--mute:#595d45}
+html[data-season=summer][data-theme=light] :is(ol,.da,.btn.leise){--panel:#fbf3e1;--panel2:#f0e4c9;--line:#dccba8;--text:#1e2326;--mute:#5b5a4e}
+html[data-season=autumn][data-theme=light] :is(ol,.da,.btn.leise){--panel:#f8eedd;--panel2:#eddfc8;--line:#d8c3a2;--text:#261b13;--mute:#66533f}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;background:radial-gradient(760px 420px at 12% -6%,rgba(255,90,60,.2),transparent 62%) no-repeat,radial-gradient(700px 420px at 100% 14%,rgba(255,200,60,.12),transparent 60%) no-repeat;color:var(--text);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(1100px 680px at 6% 0%,rgba(var(--g1),.55),transparent 72%) no-repeat,radial-gradient(1000px 700px at 104% 60%,rgba(var(--g2),.5),transparent 72%) no-repeat,radial-gradient(900px 420px at 46% 112%,rgba(var(--g3),.32),transparent 72%) no-repeat;color:var(--text);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:22px 18px 70px}
 .kopf{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:1.05rem}
 .kopf svg{width:32px;height:32px}
+svg:not(.pl>svg)>circle:first-child{fill:var(--rolle);stroke:var(--ring)}
 h1,p,li span{text-wrap:pretty}
 h1{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:30px 0 8px}
 h2{font-size:1.1rem;margin:34px 0 12px}
 p{margin:0}
 .mute{color:var(--mute)}
-.schau{position:relative;margin:24px 0 26px;padding:16px 16px 92px;border:1px solid #262c3d;border-radius:18px;background:linear-gradient(180deg,#171c27,#10141c);overflow:hidden}
+.schau{position:relative;margin:24px 0 26px;padding:16px 16px 152px;border:1px solid #33373e;border-radius:18px;background:#1b1d21;overflow:hidden}
 .reihe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .pl{position:relative;aspect-ratio:2/3;border-radius:9px;overflow:hidden}
 .pl>svg{width:100%;height:100%;display:block}
-.schild{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:5px;padding:3px 7px 3px 4px;border-radius:8px;background:rgba(11,13,18,.88);color:#fff;font-size:13px;line-height:1.3;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.schild{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:5px;padding:3px 7px 3px 4px;border-radius:7px;color:#fff;font-size:13px;line-height:1.3;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .schild svg{width:17px;height:17px}
-.karte{position:absolute;right:16px;bottom:16px;width:326px;max-width:calc(100% - 32px);padding:12px 14px 14px;background:#141821;color:#e9ecf4;border:1px solid #303850;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,.55);font-size:14px;line-height:1.4}
-.karte div{display:flex;align-items:center;gap:9px}
-.karte div svg{width:24px;height:24px}
-.karte b{flex:1;font-size:15px}
-.karte i{font-style:normal;font-weight:800;font-size:15px;padding:3px 7px;border-radius:8px;background:hsl(89,62%,28%)}
-.karte p{display:flex;align-items:center;gap:7px;margin-top:8px;color:#a0a8bc;font-size:13.2px}
-.karte em{font-style:normal;font-weight:700;font-size:12.5px;padding:2px 10px;border-radius:999px;background:#e2462f;color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:filter .2s,transform .18s}
+.karte{position:absolute;right:16px;bottom:16px;width:336px;max-width:calc(100% - 32px);padding:14px 16px 16px;background:var(--panel);color:#f4eedf;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.34);font-size:14px;line-height:1.45}
+.karte div{display:flex;align-items:center;gap:10px}
+.karte div svg{width:26px;height:26px}
+.karte b{flex:1;font-size:16px;letter-spacing:-.01em}
+.karte i{font-style:normal;font-weight:800;font-size:15px;padding:3px 7px;border-radius:7px;background:rgb(76,100,66)}
+.karte p{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--mute);font-size:13.2px}
+.karte em{font-style:normal;font-weight:700;font-size:12.5px;padding:2px 10px;border-radius:999px;background:#bb5948;color:#fff}
+.karte u{display:inline-block;margin-top:13px;padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:filter .2s,transform .18s}
 .btn:hover{filter:brightness(1.12)}
 .btn:active{transform:scale(.97)}
 .btn.leise{background:var(--panel2);border-color:var(--line);color:var(--text);padding:6px 12px;font-size:.88rem;border-radius:10px}
@@ -57,38 +66,35 @@ code{font:600 .92rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;pa
 .fuss{margin-top:34px;font-size:.92rem;display:grid;gap:12px}
 .fuss b{color:var(--text)}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid #7c8cff;outline-offset:3px}
-@media (max-width:560px){.reihe{grid-template-columns:repeat(3,1fr);gap:9px}.pl:nth-child(n+4){display:none}.schau{padding:12px 12px 104px}.karte{right:12px;bottom:12px;max-width:calc(100% - 24px)}}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+@media (max-width:560px){.reihe{grid-template-columns:repeat(3,1fr);gap:9px}.pl:nth-child(n+4){display:none}.schau{padding:12px 12px 156px}.karte{right:12px;bottom:12px;max-width:calc(100% - 24px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<a class="kopf" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#1b2030" stroke="#ff8a1f" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg>weekly</a>
+<a class="kopf" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#081410" stroke="#d9a441" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg>weekly</a>
 <h1>Weekly auf Letterboxd und Rotten Tomatoes</h1>
 <p class="mute">Die Browser-Erweiterung zeigt, ob ein Film schon lief, von wem er kam und wie er abschnitt. Auf IMDb klappt es auch.</p>
 <div class="schau" role="img" aria-label="Beispiel: Poster mit der Durchschnittsnote aus dem Club und ein Hinweis unten rechts auf der Filmseite">
-<div class="reihe" aria-hidden="true"><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p0" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(222,58%,42%)"/><stop offset="1" stop-color="hsl(268,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p0)"/><circle cx="70" cy="42" r="17" fill="#fff" opacity=".85"/><path d="M0 118 28 84l18 20 22-32 32 46v32H0z" fill="#0b0d12" opacity=".55"/></svg><span class="schild"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#1b2030" stroke="#ff8a1f" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>7,4</span></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p1" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(12,58%,42%)"/><stop offset="1" stop-color="hsl(34,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p1)"/><path d="M50 30 78 112H22z" fill="#0b0d12" opacity=".5"/><circle cx="50" cy="66" r="13" fill="#fff" opacity=".8"/></svg></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(168,58%,42%)"/><stop offset="1" stop-color="hsl(196,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p2)"/><path d="M0 96q25-16 50 0t50 0v54H0z" fill="#0b0d12" opacity=".45"/><path d="M34 88h36l-7 13H41zM50 88V48l22 34H50z" fill="#fff" opacity=".85"/></svg><span class="schild"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#1b2030" stroke="#ff8a1f" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>8,1</span></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p3" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(292,58%,42%)"/><stop offset="1" stop-color="hsl(330,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p3)"/><path d="M18 150V74h20v76m6 0V52h24v98m6 0V88h16v62" fill="#0b0d12" opacity=".5"/><circle cx="26" cy="34" r="9" fill="#fff" opacity=".8"/></svg></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p4" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(40,58%,42%)"/><stop offset="1" stop-color="hsl(16,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p4)"/><path d="M50 38c22 0 32 20 32 42S68 122 50 122 18 102 18 80s10-42 32-42z" fill="#0b0d12" opacity=".5"/><circle cx="39" cy="76" r="6" fill="#fff"/><circle cx="61" cy="76" r="6" fill="#fff"/></svg><span class="schild"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#1b2030" stroke="#ff8a1f" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>5,6</span></div></div>
-<div class="karte" aria-hidden="true"><div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1b2030" stroke="#ff8a1f" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg><b>Lief im Club</b><i>7,4</i></div><p>S24 · Pick von <em>Alex</em> · deine Note: 8</p></div>
+<div class="reihe" aria-hidden="true"><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p0" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(222,58%,42%)"/><stop offset="1" stop-color="hsl(268,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p0)"/><circle cx="70" cy="42" r="17" fill="#fff" opacity=".85"/><path d="M0 118 28 84l18 20 22-32 32 46v32H0z" fill="#0b0d12" opacity=".55"/></svg><span class="schild" style="background:rgb(76,100,66)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#081410" stroke="#d9a441" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>7,4</span></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p1" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(12,58%,42%)"/><stop offset="1" stop-color="hsl(34,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p1)"/><path d="M50 30 78 112H22z" fill="#0b0d12" opacity=".5"/><circle cx="50" cy="66" r="13" fill="#fff" opacity=".8"/></svg></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(168,58%,42%)"/><stop offset="1" stop-color="hsl(196,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p2)"/><path d="M0 96q25-16 50 0t50 0v54H0z" fill="#0b0d12" opacity=".45"/><path d="M34 88h36l-7 13H41zM50 88V48l22 34H50z" fill="#fff" opacity=".85"/></svg><span class="schild" style="background:rgb(58,96,68)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#081410" stroke="#d9a441" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>8,1</span></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p3" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(292,58%,42%)"/><stop offset="1" stop-color="hsl(330,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p3)"/><path d="M18 150V74h20v76m6 0V52h24v98m6 0V88h16v62" fill="#0b0d12" opacity=".5"/><circle cx="26" cy="34" r="9" fill="#fff" opacity=".8"/></svg></div><div class="pl"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="p4" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="hsl(40,58%,42%)"/><stop offset="1" stop-color="hsl(16,62%,26%)"/></linearGradient></defs><rect width="100" height="150" fill="url(#p4)"/><path d="M50 38c22 0 32 20 32 42S68 122 50 122 18 102 18 80s10-42 32-42z" fill="#0b0d12" opacity=".5"/><circle cx="39" cy="76" r="6" fill="#fff"/><circle cx="61" cy="76" r="6" fill="#fff"/></svg><span class="schild" style="background:rgb(124,111,62)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.5" fill="#081410" stroke="#d9a441" stroke-width="8"/><path d="M25 19v26l21-13z" fill="#fff4d8"/></svg>5,6</span></div></div>
+<div class="karte" aria-hidden="true"><div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#081410" stroke="#d9a441" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg><b>Lief im Club</b><i>7,4</i></div><p>S24 · Pick von <em>Alex</em> · deine Note: 8</p><u>In Weekly anzeigen</u></div>
 </div>
 <div class="da" id="da" role="status" hidden><b id="daText"></b><a class="btn leise" id="daAuf" href="../">weekly öffnen</a></div>
 <p id="handy" hidden>Die Erweiterung läuft nur am Computer. Unter Android kannst du Filme stattdessen direkt an weekly teilen.</p>
 <div id="pc">
-<div class="zeile" id="laden"><a class="btn" href="weekly-addon.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>Erweiterung laden</a><span class="mute" id="stand">Chrome, Edge, Brave, Opera</span></div>
+<div id="laden"><div class="zeile"><a class="btn" href="https://chromewebstore.google.com/detail/weekly-filmclub/fahdaplliciifpgiommgcpdimcippjgp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>Im Chrome Web Store installieren</a><span class="mute">Auch für Edge, Brave und Opera.</span></div><p class="mute" id="danach" style="margin-top:14px">Danach weekly öffnen. Bist du dort angemeldet, verbindet sich die Erweiterung von selbst.<span id="edge" hidden> Edge fragt beim ersten Mal, ob du Erweiterungen aus anderen Stores zulassen willst.</span></p></div>
 <div id="fuchs" hidden><div class="zeile"><a class="btn" href="weekly-addon.xpi">In Firefox installieren</a><span class="mute">Aktualisiert sich von selbst.</span></div><p class="mute" style="margin-top:14px">Danach weekly öffnen. Bist du dort angemeldet, verbindet sich die Erweiterung von selbst.</p></div>
 <p id="fuchsOhne" hidden>Für Firefox gibt es sie noch nicht. In Chrome, Edge, Brave und Opera läuft sie schon.</p>
-<div id="schritte">
-<h2>So installierst du sie</h2>
+<div id="alt" hidden>
+<h2 id="altTitel">Noch aus der ZIP-Datei?</h2>
+<p class="mute" id="altText" style="margin-bottom:14px">Nur die Erweiterung aus dem Store aktualisiert sich von selbst.</p>
 <ol>
-<li><b>ZIP entpacken</b><span class="mute">Der Ordner muss dort liegen bleiben.</span></li>
-<li><b>Erweiterungsseite öffnen</b><span class="mute">Diese Adresse oben in den Browser einfügen:</span><div class="zeile"><code id="adresse">chrome://extensions</code><button class="btn leise" id="kopie" type="button">Kopieren</button></div></li>
-<li><b>Entwicklermodus einschalten</b><span class="mute">Schalter oben rechts, in Edge links. Er muss an bleiben.</span></li>
-<li><b>„Entpackte Erweiterung laden“ wählen</b><span class="mute">Dann den entpackten Ordner „weekly-addon“ öffnen.</span></li>
-<li><b>weekly öffnen</b><span class="mute">Bist du dort angemeldet, verbindet sich die Erweiterung von selbst.</span><div class="zeile"><a class="btn leise" href="../">weekly öffnen</a></div></li>
+<li><b>Alte Kopie entfernen</b><span class="mute">Diese Adresse oben in den Browser einfügen und bei „weekly Filmclub“ auf „Entfernen“ klicken:</span><div class="zeile"><code id="adresse">chrome://extensions</code><button class="btn leise" id="kopie" type="button">Kopieren</button></div></li>
+<li id="altNeu"><b>Aus dem Store installieren</b><span class="mute">Mit dem Knopf weiter oben. Danach weekly öffnen.</span></li>
 </ol>
 </div>
 <div class="fuss mute">
-<p id="neu"><b>Neue Version:</b> ZIP laden, Ordner ersetzen und auf der Erweiterungsseite bei „weekly Filmclub“ den Kreispfeil anklicken.</p>
 <p><b>Daten:</b> Die Erweiterung darf nur die Filmliste lesen, deinen Zugangscode kennt sie nicht. Welche Seiten du besuchst, überträgt sie nicht. <a href="datenschutz.html" style="color:inherit">Datenschutz</a></p>
 </div>
 </div>
@@ -97,21 +103,28 @@ code{font:600 .92rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;pa
 (() => {
   const $ = (id) => document.getElementById(id), ua = navigator.userAgent;
   const newer = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
-  let have = "", latest = "";
+  const STORE = "fahdaplliciifpgiommgcpdimcippjgp", fuchs = /Firefox\//.test(ua), copies = [];
+  let latest = "";
   const state = () => {
-    if (latest) $("stand").textContent = "Version " + latest + " für Chrome, Edge, Brave, Opera";
-    if (!have) return;
+    if (!copies.length) return;
+    const store = copies.find((c) => c.id === STORE), one = store || copies[0], twice = copies.length > 1, old = !store && !!latest && newer(latest, one.version);
     $("da").hidden = false;
-    const old = !!latest && newer(latest, have);
-    $("daAuf").hidden = old;
-    $("daText").textContent = old ? "Installiert ist Version " + have + ", neu ist " + latest + "." : "Installiert, Version " + have + ".";
+    $("daAuf").hidden = old || twice;
+    $("daText").textContent = twice ? "Die Erweiterung läuft doppelt." : old ? "Installiert ist Version " + one.version + ", neu ist " + latest + "." : "Installiert, Version " + one.version + ".";
+    if (fuchs) return;
+    $("laden").hidden = twice || !!store;
+    $("danach").hidden = true;
+    $("alt").hidden = !twice && !!store;
+    $("altTitel").textContent = twice ? "Kopie aus der ZIP-Datei entfernen" : "Noch aus der ZIP-Datei?";
+    $("altNeu").hidden = twice;
   };
   addEventListener("message", (e) => {
     if (e.source !== window || e.origin !== location.origin || !e.data || e.data.weekly !== "hallo") return;
-    have = /^\d+\.\d+\.\d+$/.test(e.data.version) ? e.data.version : "1.0.0";
+    copies.push({ version: /^\d+\.\d+\.\d+$/.test(e.data.version) ? e.data.version : "1.0.0", id: String(e.data.id || "") });
     state();
   });
   fetch("version.json", { cache: "no-store" }).then((r) => r.json()).then((v) => { latest = String(v.version || ""); state(); }).catch(() => {});
+  $("edge").hidden = !/Edg\//.test(ua);
   $("adresse").textContent = (/Edg\//.test(ua) ? "edge" : /OPR\//.test(ua) ? "opera" : navigator.brave ? "brave" : "chrome") + "://extensions";
   $("kopie").addEventListener("click", async () => {
     let ok = true;
@@ -121,8 +134,8 @@ code{font:600 .92rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;pa
     setTimeout(() => { $("kopie").textContent = "Kopieren"; }, 1800);
   });
   if (/Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { $("pc").hidden = true; $("handy").hidden = false; }
-  else if (/Firefox\//.test(ua)) {
-    ["laden", "schritte", "neu"].forEach((i) => { $(i).hidden = true; });
+  else if (fuchs) {
+    $("laden").hidden = true;
     fetch("weekly-addon.xpi", { method: "HEAD", cache: "no-store" }).then((r) => { $(r.ok ? "fuchs" : "fuchsOhne").hidden = false; }).catch(() => { $("fuchsOhne").hidden = false; });
   }
 })();

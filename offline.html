@@ -4,23 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0b1512">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Keine Verbindung · weekly</title>
+<script>(function(){var m=new Date().getMonth()+1,s=m===12||m<3?"winter":m<6?"spring":m<9?"summer":"autumn";document.documentElement.dataset.season=s;document.querySelector("meta[name=theme-color]").content={winter:"#0b1512",spring:"#0f180d",summer:"#08161d",autumn:"#170f0a"}[s]})()</script>
 <style>
+:root{--bg:#0b1512;--panel:#172620;--panel2:#22352d;--line:#355046;--mute:#a9bcb3;--accent:#c9942f;--ink:#1b1408;--ring:#d9a441;--rolle:#081410;--wm:#7a4f12;--g1:31,95,74;--g2:22,80,92;--g3:109,90,28;--text:#f7f2e6;--ok:#7fd6a3;color-scheme:dark}
+html[data-season=spring]{--bg:#0f180d;--panel:#1b2717;--panel2:#283822;--line:#3f5735;--mute:#b7c6ad;--accent:#ea9fae;--ink:#2a0f16;--ring:#f2b3bd;--rolle:#0b1209;--wm:#8c3f52;--g1:120,56,72;--g2:56,100,42;--g3:112,102,40}
+html[data-season=summer]{--bg:#08161d;--panel:#11252e;--panel2:#1b3641;--line:#2f525f;--mute:#abc3cb;--accent:#f0b843;--ink:#241803;--ring:#f4c95f;--rolle:#061218;--wm:#a34b2f;--g1:15,72,89;--g2:127,66,40;--g3:109,90,43}
+html[data-season=autumn]{--bg:#170f0a;--panel:#271a12;--panel2:#39281c;--line:#5a402c;--mute:#ccb6a0;--accent:#dc7c31;--ink:#210e02;--ring:#e8a748;--rolle:#120b07;--wm:#7d3413;--g1:123,56,22;--g2:120,82,27;--g3:82,29,30}
+.logo>circle:first-child{fill:var(--rolle);stroke:var(--ring)}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(700px 420px at 15% 0%,rgba(255,90,60,.22),transparent 60%),radial-gradient(700px 420px at 95% 100%,rgba(255,200,60,.16),transparent 60%),#0b0d12;color:#e9ecf4;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+body{background:radial-gradient(1100px 680px at 6% 0%,rgba(var(--g1),.55),transparent 72%),radial-gradient(1000px 700px at 104% 60%,rgba(var(--g2),.5),transparent 72%),radial-gradient(900px 420px at 46% 112%,rgba(var(--g3),.32),transparent 72%),var(--bg);color:#f7f2e6;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
 main{max-width:360px}
 .logo{width:96px;height:96px;margin-bottom:18px}
-.num{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(90deg,#ff5050,#ff8a1f,#ffc93c);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 6px}
+.num{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#f7f2e6;text-shadow:2px 2px 0 var(--wm),4px 4px 0 var(--ring);margin:0 0 6px}
 h1{font-size:26px;margin:0 0 8px;font-weight:800}
-p{color:#8b93a8;margin:0 0 22px;line-height:1.5}
-a,button{display:inline-block;background:linear-gradient(90deg,#ff6a3a,#ff9a1f);color:#1a1014;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 22px;text-decoration:none;cursor:pointer}
+p{color:var(--mute);margin:0 0 22px;line-height:1.5}
+a,button{display:inline-block;background:var(--accent);color:var(--ink);font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 22px;text-decoration:none;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#1b2030" stroke="#ff8a1f" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg>
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#081410" stroke="#d9a441" stroke-width="4.5"/><circle cx="32.0" cy="13.0" r="4.6" fill="hsl(0,85%,62%)"/><circle cx="41.5" cy="15.5" r="4.6" fill="hsl(30,85%,62%)"/><circle cx="48.5" cy="22.5" r="4.6" fill="hsl(60,85%,62%)"/><circle cx="51.0" cy="32.0" r="4.6" fill="hsl(90,85%,62%)"/><circle cx="48.5" cy="41.5" r="4.6" fill="hsl(120,85%,62%)"/><circle cx="41.5" cy="48.5" r="4.6" fill="hsl(150,85%,62%)"/><circle cx="32.0" cy="51.0" r="4.6" fill="hsl(180,85%,62%)"/><circle cx="22.5" cy="48.5" r="4.6" fill="hsl(210,85%,62%)"/><circle cx="15.5" cy="41.5" r="4.6" fill="hsl(240,85%,62%)"/><circle cx="13.0" cy="32.0" r="4.6" fill="hsl(270,85%,62%)"/><circle cx="15.5" cy="22.5" r="4.6" fill="hsl(300,85%,62%)"/><circle cx="22.5" cy="15.5" r="4.6" fill="hsl(330,85%,62%)"/><circle cx="32" cy="32" r="8" fill="#0b0d14"/><path d="M29.5 27.5v9L37 32z" fill="#fff4d8"/></svg>
 <h1>Keine Verbindung</h1>
 <p>Du bist gerade offline. Sobald das Netz wieder da ist, geht es hier weiter.</p>
 <button type="button" onclick="location.reload()">Erneut versuchen</button><script>addEventListener("online",function(){location.reload()})</script>

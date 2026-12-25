@@ -1,4 +1,4 @@
-const CACHE = "weekly-shell-v2";
+const CACHE = "weekly-shell-v4";
 const SHELL = ["./", "index.html", "offline.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "badge-96.png"];
 
 self.addEventListener("install", (e) => {
