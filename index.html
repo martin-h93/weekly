@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.19">
+<meta name="build" content="2026.12.25.20">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -285,16 +285,10 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(106,118,160,.22)}
 .bars .bar2:nth-child(2) .fill{animation-delay:70ms}.bars .bar2:nth-child(3) .fill{animation-delay:140ms}.bars .bar2:nth-child(4) .fill{animation-delay:210ms}.bars .bar2:nth-child(5) .fill{animation-delay:280ms}.bars .bar2:nth-child(6) .fill{animation-delay:350ms}.bars .bar2:nth-child(7) .fill{animation-delay:420ms}.bars .bar2:nth-child(8) .fill{animation-delay:490ms}.bars .bar2:nth-child(9) .fill{animation-delay:560ms}.bars .bar2:nth-child(10) .fill{animation-delay:630ms}.bars .bar2:nth-child(11) .fill{animation-delay:700ms}.bars .bar2:nth-child(12) .fill{animation-delay:770ms}
 @keyframes ln{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
 @keyframes dotin{0%{opacity:0;transform:scale(0)}65%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
-@keyframes knob{from{left:3%;opacity:0}20%{opacity:1}}
 .chartwrap .ln{stroke-dasharray:1 2;animation:ln var(--t) linear var(--d) backwards}
 .chartwrap .lg{animation:fade .5s ease var(--d) backwards}
 .chartwrap circle.dt{transform-box:fill-box;transform-origin:center;animation:dotin .5s ease-out var(--d) backwards}
-div.sc b{animation:knob 1.4s cubic-bezier(.22,1,.36,1) .1s backwards}
-.tseg i.on{transform-origin:left;animation:grow .5s cubic-bezier(.22,1,.36,1) backwards}
-.tseg i:nth-child(2){animation-delay:.22s}.tseg i:nth-child(3){animation-delay:.44s}.tseg i:nth-child(4){animation-delay:.66s}
-.pb i{transform-origin:left;animation:grow 1.4s cubic-bezier(.22,1,.36,1) .1s backwards}
-:is(.chartwrap,.bars,div.sc,.tseg,.pb):not(.go) :is(.fill,.ln,.lg,.dt,b,i.on){animation-play-state:paused}
-.pb:not(.go)>i{animation-play-state:paused}
+:is(.chartwrap,.bars):not(.go) :is(.fill,.ln,.lg,.dt){animation-play-state:paused}
 .bar2 .track{box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
 .chip{transition:transform .2s,border-color .2s}
 .chip:hover{transform:translateY(-1px)}
@@ -399,42 +393,13 @@ table.sheet tbody tr:hover td:not(.wk):not(.sc){background:rgba(255,255,255,.03)
 th.link:hover{filter:brightness(1.12);text-decoration:underline}
 .mhead{display:flex;align-items:center;gap:16px;margin:16px 0 4px}
 .avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.8rem;box-shadow:0 8px 22px rgba(0,0,0,.4);flex:none}
-.dots{display:flex;gap:4px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:3px;background:var(--line,rgba(128,128,128,.28))}.dots i.on{background:var(--accent,#7c8cff)}
 .kpis.ten{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:760px){.kpis.ten{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .kpis{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .kl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700}
 .kv{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
-.kpi.flip{display:grid;background:none;border:0;padding:0;position:relative;perspective:800px;cursor:pointer;border-radius:14px}
-.kpi.flip .fi{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.kpi.flip .ff,.kpi.flip .fb{grid-area:1/1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:border-color .2s}
-.kpi.flip .fb{transform:rotateY(180deg)}
-.kpi.flip.back .fi{transform:rotateY(180deg)}
-.kpi.flip:hover .ff,.kpi.flip:hover .fb{border-color:#4a5578}
-.kpi.flip:focus-visible{outline:2px solid var(--accent,#7c8cff);outline-offset:2px}
-.kpi .fx{position:absolute;right:10px;top:8px;font-size:.8rem;color:var(--mute);opacity:.7}
-.kv.w{font-size:1.2rem;line-height:1.3;margin-top:4px}
-.sc{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--panel2),var(--line));margin:12px 6px 6px}
-.sc .mid{position:absolute;left:50%;top:-3px;width:2px;height:12px;background:var(--mute);opacity:.6;transform:translateX(-50%)}
-.sc b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--accent,#ff4d4d);border:2px solid var(--panel);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--line)}
-.scl.rel{display:block;position:relative;height:1.1em}
-.scl.rel span{position:absolute;top:0}
-.pb{height:6px;border-radius:3px;background:var(--line);margin:12px 0 6px;overflow:hidden}
-.pb i{display:block;height:100%;border-radius:3px;background:var(--accent,#ff4d4d)}
-.scl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mute)}
-.tseg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:12px 0 6px}
-.tseg i{height:6px;border-radius:3px;background:var(--line)}
-.tseg i.on{background:var(--accent,#ff4d4d)}
-@media(prefers-reduced-motion:reduce){.kpi.flip .fi{transition:none}}
 .ks{font-size:.76rem;color:var(--mute);margin-top:2px;line-height:1.3}
-details.picks>summary{cursor:pointer;font-weight:800;font-size:1.02rem;list-style:none;display:flex;align-items:center;gap:8px}
-details.picks>summary::-webkit-details-marker{display:none}
-details.picks>summary h3{margin:0}
-.grid2>details.picks:not([open]){align-self:start}
-details.picks[open]>summary{margin-bottom:10px}
-details.picks>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .25s}
-details.picks:not([open])>summary::after{transform:rotate(-90deg)}
 #online{position:fixed;right:12px;top:84px;max-height:calc(100vh - 100px);overflow:hidden;z-index:40;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 6px;border-radius:999px;background:rgba(20,24,38,.82);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #online[hidden]{display:none}
 @media(min-width:641px){main,footer{box-sizing:border-box}body{padding-right:64px}}
@@ -839,11 +804,10 @@ html[data-theme] #online .ol:is(.on,.idle)::after{box-shadow:0 0 0 2px var(--pan
 h3,.kl,.ststable th,.rldh,.srbox h3{font-size:.94rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text)}
 .kl,.ststable th{font-size:.84rem;color:var(--mute)}
 h2{letter-spacing:-.01em}
-html[data-theme] :is(.card,.tablewrap,.fdg,.kpi:not(.flip),.kpi.flip .ff,.kpi.flip .fb,.item,.mrow){background:var(--panel);border-color:transparent;box-shadow:none}
-html[data-theme=dark] :is(.card,.tablewrap,.fdg,.kpi:not(.flip),.kpi.flip .ff,.kpi.flip .fb,.item,.mrow){border-color:var(--line)}
+html[data-theme] :is(.card,.tablewrap,.fdg,.kpi,.item,.mrow){background:var(--panel);border-color:transparent;box-shadow:none}
+html[data-theme=dark] :is(.card,.tablewrap,.fdg,.kpi,.item,.mrow){border-color:var(--line)}
 html[data-theme] .fplot{background:var(--panel2);border-color:var(--line)}
 html[data-theme] :is(.item,.scard):hover{background:color-mix(in srgb,var(--panel) 88%,var(--gold));border-color:var(--gold);box-shadow:none}
-html[data-theme] .kpi.flip:hover :is(.ff,.fb){border-color:var(--gold)}
 .item:hover{transform:none}
 html[data-theme] .rank:hover{background:var(--panel2);padding-left:6px}
 input[type=text],input[type=search],input[type=date],input[type=password],input[type=url],select,textarea{background:var(--field);border-color:var(--fl)}
@@ -1118,6 +1082,24 @@ footer.foot>div{margin:0!important}
 .wp2{flex:1 1 auto;display:flex;flex-direction:column;padding:calc(18px + var(--air)*.4) 30px calc(20px + var(--air)*.4)}
 .wpv{flex:1 1 auto}
 }
+@media(min-width:1001px) and (max-height:920px){
+:root{--lo:clamp(0px,920px - 100vh,180px)}
+@media(max-width:1420px){:root{--fo:17px}}
+footer.foot{gap:0 14px;padding-top:calc(16px - var(--lo)*.045);padding-bottom:calc(18px - var(--lo)*.05);line-height:1.4}
+#view[data-r=home]{padding-top:calc(16px - var(--lo)*.045);padding-bottom:0}
+#view[data-r=home] .hsea{padding-bottom:calc(16px - var(--lo)*.03);margin-bottom:calc(12px - var(--lo)*.03)}
+#view[data-r=home] .wks{max-width:calc((var(--n) + .8)*clamp(56px,(100vh - 694px - var(--fo,0px) + var(--lo)*.76)/2.7,(100% - 13*var(--g))/14.8) + (var(--n) - 1)*var(--g))}
+#view[data-r=home] .wcd{padding-bottom:calc(24px - var(--lo)*.04)}
+#view[data-r=home] .wcd .wd{padding-bottom:calc(8px - var(--lo)*.025)}
+#view[data-r=home] .wcd .mchip{margin-top:calc(9px - var(--lo)*.015)}
+#view[data-r=home] .wp1{padding-block:calc(20px - var(--lo)*.055) calc(20px - var(--lo)*.045)}
+#view[data-r=home] .wpl h2{height:calc(3.5rem - var(--lo)*.06);margin-bottom:calc(.6rem - var(--lo)*.025)}
+#view[data-r=home] .wpl h2:not(.lang,.xl){font-size:calc(3rem - var(--lo)*.06)}
+#view[data-r=home] .wpk{margin-top:calc(16px - var(--lo)*.045)}
+#view[data-r=home] .wr .rate10 button{height:calc(3.75rem - var(--lo)*.05)}
+#view[data-r=home] .wp2{padding-block:calc(16px - var(--lo)*.045) calc(16px - var(--lo)*.045)}
+#view[data-r=home] .wph{margin-bottom:calc(8px - var(--lo)*.03)}
+}
 @media(max-width:1000px){
 .wkw{position:relative;z-index:1;overflow:auto hidden;margin:0 -24px -12px;padding:0 24px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .wkw::-webkit-scrollbar{display:none}
@@ -1259,7 +1241,6 @@ html.vts::view-transition-old(fq){display:none}
 html.vts::view-transition-new(fq){animation:none;mix-blend-mode:normal}
 #view .fdl{transition:opacity .25s}
 #view.busy .fdl{opacity:.5;transition-delay:.18s}
-details.picks.shut>summary::after{transform:rotate(-90deg)}
 @media(max-width:1000px){#view[data-r=seasons] .list{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1001px){.nv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
@@ -1415,6 +1396,119 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 .fwide .fme .rate10 button{aspect-ratio:auto;height:3.1rem;font-size:1.1rem}
 .fwide .wash{height:360px}
 }
+.mstk,.mnum{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,16px)}
+.mstk{align-items:end;margin-top:26px}
+.mstk>*{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;padding:0;border:0;background:none;color:var(--gm);font-size:.84rem;font-weight:700}
+.mstk button:is(:hover,:focus-visible){color:var(--gold)}
+.mpile{position:relative;display:block;width:min(100%,92px);margin-top:6px;padding-bottom:calc((var(--k) - 1)*var(--s));transition:transform .3s cubic-bezier(.33,0,.2,1)}
+.mpile::before{content:"";position:absolute;inset:0;border-radius:7px;background:repeating-linear-gradient(0deg,var(--card) 0 calc(var(--s) - 1.5px),color-mix(in srgb,var(--card) 45%,#000) calc(var(--s) - 1.5px) var(--s))}
+.mpile>span{position:relative;display:block;padding:4px;border-radius:7px;background:var(--card);box-shadow:0 1px 0 color-mix(in srgb,var(--card) 45%,#000)}
+.mpile .poster{padding:0;border-radius:4px}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){.mstk button:hover .mpile{transform:translateY(-5px)}}
+.mnum{position:relative;margin-top:16px}
+.mnum::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--gl)}
+.mnum span{position:relative;justify-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--h);color:#fff;font-weight:800;box-shadow:0 0 0 5px var(--bg)}
+.mmk{position:relative;height:66px}
+.mmk>div{position:absolute;top:10px;display:flex;align-items:center;gap:10px;transform:translateX(-18px);white-space:nowrap;line-height:1.25}
+.mmk>div.l{flex-direction:row-reverse;transform:translateX(calc(-100% + 18px));text-align:right}
+.mmk>div::before{content:"";position:absolute;left:17px;top:-12px;width:2px;height:12px;background:var(--gm)}
+.mmk>div.l::before{left:auto;right:17px}
+.mmk i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font-style:normal;font-weight:800;overflow:hidden}
+.mmk i img{width:100%;height:100%;object-fit:cover}
+.mmk i.c{border:2px dashed var(--gm);font-size:.7rem;color:var(--gm)}
+.mmk b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.mmk small{color:var(--gm);font-size:.8rem}
+.mfacts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:12px;padding:16px 0;border-block:1px solid var(--gl)}
+.mfacts>div{padding:0 14px 0 18px}
+.mfacts>div:first-child{padding-left:0}
+.mfacts>div+div{border-left:1px solid var(--gl)}
+.mfacts .kl{display:block;font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--gm)}
+.mfacts b{display:block;font-size:1.06rem;font-variant-numeric:tabular-nums}
+.mfacts .ks{font-size:.82rem;color:var(--gm)}
+.mtabs{margin:26px 0 4px}
+.mrail{--g:16px;--n:8;margin:0}
+.mrail::before,.mrail::after{content:none}
+.mrail .cast{gap:var(--g);padding:12px 0 0;scroll-padding-inline:0}
+.mrail .kc{flex:none;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
+.mrail .kc:focus-visible{outline-offset:-2px;border-radius:9px}
+.mrail .kt{width:100%;height:4.1rem;margin-top:7px;padding:0 2px;font-size:.86rem;line-height:1.3;text-align:left}
+.mrail .kt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:700;overflow-wrap:anywhere}
+.mrail .kt small{display:block;overflow:hidden;font-size:.78rem;font-weight:400;white-space:nowrap;text-overflow:ellipsis;color:var(--gm)}
+.mrail .cnav{top:calc(50% - 46px)}
+.mrail .cnav{color:var(--pt)}
+.mrail .cnav.p{left:-12px}
+.mrail .cnav.n{right:-12px}
+.srl{position:relative;height:46px;margin:8px 0 28px}
+.srl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:1px;background:var(--gl)}
+.sry,.srd{position:absolute;inset:0 8px}
+.srd{height:0;top:10px}
+.sry button{position:absolute;top:0;height:46px;padding:22px 0 0;border:0;background:none;color:var(--gt);font-size:.84rem;font-weight:700;line-height:1.3;text-align:center;overflow:hidden;container-type:inline-size;font-variant-numeric:tabular-nums}
+.sry button::before{content:"";position:absolute;left:0;top:3px;width:2px;height:14px;background:var(--gm)}
+.sry button:disabled{color:var(--gm);font-weight:400;cursor:default}
+.sry button:not(:disabled):is(:hover,:focus-visible){color:var(--gold)}
+@container (max-width:35px){.sry span{visibility:hidden}}
+.srd i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--h);box-shadow:0 0 0 2px var(--bg);cursor:pointer;opacity:.6;transform:scale(.6);transition:transform .3s,opacity .3s}
+.srd i.in{opacity:1;transform:none;z-index:1}
+.mpan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.mpan>div{min-width:0;padding:20px 26px}
+.mpan>div+div{border-left:1px solid var(--line)}
+.mpan>.w{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.mpan>.w+div{border-left:0}
+.mpan h3{margin:0 0 4px}
+.mpan h3+.small{margin-bottom:6px}
+.mpan .mdiff{margin-top:22px}
+.lz{padding:0;overflow:clip}
+.lz>section{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:10px 34px;padding:22px 26px}
+.lz>section+section{border-top:1px solid var(--line)}
+.lz h2{margin:0;font-size:1.08rem;line-height:2.1rem}
+.lz>section>div{min-width:0}
+.lz .sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.lz .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.lz .opts .opt{padding:9px 0;border:0;border-radius:0;background:none}
+.lz .avatar{width:52px;height:52px;font-size:1.4rem}
+.lz label.row{flex-wrap:nowrap}
+.lz label.row>:is(input,.sw){flex:none}
+.lz.mit{margin-bottom:22px}
+.lz.mit .madd{margin:0;padding:18px 26px}
+.lz.mit>.note{margin:0;border-width:0 0 1px;border-radius:0;padding:14px 26px}
+.lz.mit .mlist{border-top:1px solid var(--line)}
+.logtab{margin-bottom:14px}
+@media(max-width:1180px){
+.mrail{--n:6}
+.mfacts{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 0}
+.mfacts>div:nth-child(3n+1){padding-left:0;border-left:0}
+}
+@media(max-width:760px){
+.mstk{margin-top:18px}
+.mnum span{width:26px;height:26px;font-size:.84rem;box-shadow:0 0 0 3px var(--bg)}
+.mnum::before{top:12px}
+.mpile>span{padding:2px;border-radius:5px}
+.mpile::before{border-radius:5px}
+.mfacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;padding:14px 0}
+.mfacts>div:nth-child(n){padding:0 0 0 14px;border-left:1px solid var(--gl)}
+.mfacts>div:nth-child(odd){padding:0 10px 0 0;border-left:0}
+.mtabs{flex-wrap:nowrap;overflow-x:auto;margin:20px -14px 0;padding:2px 14px;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs .fchip{flex:none}
+.mrail{--g:12px;margin:0 -14px}
+.mrail .cnav.p{left:4px}
+.mrail .cnav.n{right:4px}
+.mrail .cast{padding:12px 14px 0;scroll-padding-inline:14px}
+.mrail .kc{width:104px}
+.mrail .kt{font-size:.82rem}
+.srl{margin-bottom:22px}
+.srd i{width:12px;height:12px;margin:-6px 0 0 -6px}
+.mpan{grid-template-columns:minmax(0,1fr)}
+.mpan>div{padding:18px 16px}
+.mpan>div+div{border-left:0;border-top:1px solid var(--line)}
+.mpan>.w{border-bottom:0}
+.lz>section{grid-template-columns:minmax(0,1fr);padding:16px}
+.lz h2{line-height:1.4}
+.lz .avatar~.spacer{flex:1 0 100%}
+.lz .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.lz.mit .madd,.lz.mit>.note{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){.mpile,.srd i{transition:none}}
 </style>
 </head>
 <body>
@@ -1428,7 +1522,7 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 <div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <div id="online" hidden></div>
 <main id="view"><div class="skel" aria-hidden="true"><div class="sk" style="height:34px;width:46%;margin-bottom:16px"></div><div class="sk" style="height:250px;margin-bottom:18px"></div><div class="sk" style="height:22px;width:32%;margin-bottom:12px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px"></div></div></main>
-<footer class="foot"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" alt="The Movie Database (TMDB)" width="85" height="11"></a> <span>Diese Webseite nutzt TMDB und die TMDB-APIs, wird aber von TMDB weder unterstützt, zertifiziert noch anderweitig genehmigt.</span> <span>Streaming-Daten stammen von JustWatch, Mediathek-Daten von MediathekViewWeb.</span> <a class="flk" id="priv" href="#/privacy" hidden>Datenschutz</a><div id="bld" style="margin-top:6px;opacity:.7"></div></footer>
+<footer class="foot"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" alt="The Movie Database (TMDB)" width="85" height="11"></a> <span>Diese Webseite nutzt TMDB und die TMDB-APIs, wird aber von TMDB weder unterstützt, zertifiziert noch anderweitig genehmigt.</span> <span>Streaming: JustWatch, Mediathek: MediathekViewWeb</span> <a class="flk" id="priv" href="#/privacy" hidden>Datenschutz</a><div id="bld" style="margin-top:6px;opacity:.7"></div></footer>
 
 <script>
 const PIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("vis", e.isIntersecting)), { rootMargin: "80px" });
@@ -1582,8 +1676,7 @@ const S = {
   info: new Map(),
   ext: new Map(),
   stats: { seasons: [], src: "rt", ov: ["rt"], um: null, tab: LS.get("wk_stab", "films"), sort: { k: "avg", dir: -1 } },
-  extAll: null,
-  fold: {}
+  extAll: null
 };
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -2663,11 +2756,12 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.19", d: "25.12.2026", items: [
+  { v: "2026.12.25.20", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
     "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel",
     "Menü am PC zeigt die Namen dauerhaft, neues Anmeldefenster, Eingabefelder besser erkennbar, gleich breite Spalten in der Staffeltabelle",
-    "Datenschutzhinweis und TMDB-Logo ergänzt, Kacheln auf der Startseite heben sich weicher, Namen per Tastatur erreichbar"
+    "Datenschutzhinweis und TMDB-Logo ergänzt, Kacheln auf der Startseite heben sich weicher, Namen per Tastatur erreichbar",
+    "Mitgliederseite neu gestaltet: Noten als Kartenstapel, Filme im Regal mit Zeitstrahl. Profil aufgeräumt, Startseite passt auf Laptops ohne Scrollen."
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
     "Grundlegend überarbeitete Oberfläche mit Kartenlayout, Symbolnavigation, saisonabhängigem Farbschema und durchgängigen Überblendungen auf Basis der View Transitions API",
@@ -3632,6 +3726,7 @@ function castSync(w) {
   if (!c) return;
   w.classList.toggle("l", c.scrollLeft > 4);
   w.classList.toggle("r", c.scrollWidth - c.clientWidth - c.scrollLeft > 4);
+  if (w.classList.contains("mrail")) shelfSync(w);
 }
 document.addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("cast")) castSync(e.target.parentNode); }, { capture: true, passive: true });
 window.addEventListener("resize", () => document.querySelectorAll(".castw").forEach(castSync));
@@ -5047,23 +5142,6 @@ function trendSvg(points, ovs, color, big) {
   return svg + '</svg><div class="ctip" id="ctip"></div></div>';
 }
 
-function kpiFlip(key, front, back) {
-  S.kflip = S.kflip || {};
-  const on = !!S.kflip[key];
-  return '<div class="kpi flip' + (on ? " back" : "") + '" data-act="kflip" data-k="' + key + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(front.l) + ', umschalten zwischen Anschaulich und Zahlen" title="Antippen für ' + (on ? "die Ansicht" : "die Zahlen") + '"><div class="fi"><div class="ff"><span class="fx" aria-hidden="true">↻</span><div class="kl">' + front.l + '</div><div class="kv' + (front.w ? " w" : "") + '">' + front.v + "</div>" + front.scale + '<div class="ks">' + front.s + '</div></div><div class="fb"><span class="fx" aria-hidden="true">↻</span><div class="kl">' + back.l + '</div><div class="kv">' + back.v + '</div><div class="ks">' + back.s + "</div></div></div></div>";
-}
-function biasScale(b) {
-  const pos = Math.max(4, Math.min(96, 50 + b * 50));
-  return '<div class="sc"><i class="mid"></i><b style="left:' + pos + '%"></b></div><div class="scl"><span>streng</span><span>Club</span><span>mild</span></div>';
-}
-function ruler(v, tick) {
-  const pc = (x) => Math.max(3, Math.min(97, (x - 1) / 9 * 100));
-  return '<div class="sc"><i class="mid" style="left:' + pc(tick) + '%"></i><b style="left:' + pc(v) + '%"></b></div><div class="scl rel"><span style="left:0">1</span><span style="left:' + pc(tick) + '%;transform:translateX(-50%)">Club</span><span style="right:0">10</span></div>';
-}
-function tasteScale(c) {
-  const lv = c >= 0.6 ? 4 : c >= 0.35 ? 3 : c >= 0.1 ? 2 : 1;
-  return '<div class="tseg">' + [1, 2, 3, 4].map((i) => "<i" + (i <= lv ? ' class="on"' : "") + "></i>").join("") + '</div><div class="scl"><span>kaum</span><span>hoch</span></div>';
-}
 function memberData(m) {
   const all = S.data.films.filter((f) => !f.sp);
   const rated = all.filter((f) => (S.rvr.get(f.id) || new Map()).has(m.id));
@@ -5103,12 +5181,6 @@ function memberData(m) {
 }
 
 function scoreBadge(v) { return '<span class="avg" style="background:' + heat(v) + '">' + v + "</span>"; }
-function memberFilmRows(list, mode) {
-  if (!list.length) return '<div class="mute small">Noch nicht genug Daten.</div>';
-  return list.map((r, i) => '<div class="rank" data-act="film" data-film="' + r.f.id + '"><span class="no">' + (i + 1) + '</span><span class="t">' + esc(r.f.title) + (r.f.year ? ' <span class="mute small">' + r.f.year + "</span>" : "") + "</span>" +
-    (mode === "diff" ? '<span class="mute small">Club Ø ' + fmtNum(r.oa) + "</span>" : r.f.avg !== null ? '<span class="mute small">Club Ø ' + fmtNum(r.f.avg) + "</span>" : "") + scoreBadge(r.sc) + "</div>").join("");
-}
-
 function slugBase(name) {
   return String(name || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "mitglied";
 }
@@ -5263,6 +5335,102 @@ function viewCompare(p) {
   return h + '<div style="margin-top:14px">' + box(who + " fanden schlecht", hate, "Keine Treffer.") + "</div>";
 }
 
+const MTAB = { hoch: "Höchste Noten", tief: "Niedrigste Noten", mehr: "Mehr gemocht als der Rest", wen: "Weniger gemocht", pb: "Beste Picks", pw: "Schlechteste Picks", pa: "Alle Picks" };
+function memberTabs(d) {
+  const title = (a, b) => a.f.title.localeCompare(b.f.title, "de"), top = (f) => d.rows.slice().sort(f).slice(0, 8), dr = d.rows.filter((r) => r.diff !== null), ps = d.picks.slice().sort((a, b) => b.avg - a.avg);
+  const mine = (r) => ({ f: r.f, sc: r.sc, sub: r.f.avg === null ? "" : "Club Ø " + fmtNum(r.f.avg) }), rest = (r) => ({ f: r.f, sc: r.sc, sub: "Andere Ø " + fmtNum(r.oa) });
+  const pick = (f) => { const s = S.sn.get(f.season_id); return { f, sub: [s ? s.name : "", f.avg === null ? "noch offen" : fmtFull(f.week_start)].filter(Boolean).join(" · ") }; };
+  return [
+    ["hoch", top((a, b) => b.sc - a.sc || (b.diff || 0) - (a.diff || 0) || title(a, b)).map(mine)],
+    ["tief", top((a, b) => a.sc - b.sc || (a.diff || 0) - (b.diff || 0) || title(a, b)).map(mine)],
+    ["mehr", dr.slice().sort((a, b) => b.diff - a.diff).slice(0, 6).filter((r) => r.diff > 0).map(rest)],
+    ["wen", dr.slice().sort((a, b) => a.diff - b.diff).slice(0, 6).filter((r) => r.diff < 0).map(rest)],
+    ["pb", ps.slice(0, 5).map(pick)],
+    ["pw", ps.slice(-5).reverse().map(pick)],
+    ["pa", d.allPicks.map(pick)]
+  ].filter((x) => x[1].length);
+}
+function memberShelf(d, tabs) {
+  const list = (tabs.find((x) => x[0] === S.mem.tab) || tabs[0])[1], day = (iso) => Date.parse(iso + "T12:00:00Z"), all = d.rows.map((r) => r.f).concat(d.allPicks).map(filmDate).filter(Boolean).sort();
+  if (!all.length) all.push(S.data.today);
+  const lo = day(all[0]), hi = Math.max(day(all[all.length - 1]), lo + 864e5), at = (t) => ((hi - t) / (hi - lo) * 100).toFixed(2), year = (f) => filmDate(f).slice(0, 4), has = new Set(list.map((x) => year(x.f)));
+  const cards = list.map((x, i) => '<button type="button" class="kc" data-act="film" data-film="' + x.f.id + '" data-y="' + year(x.f) + '" tabindex="' + (i ? -1 : 0) + '" title="' + esc(filmTitle(x.f)) + '">' + (x.sc ? '<span class="kb">' + posterBox(x.f) + scoreBadge(x.sc) + "</span>" : cardFace(x.f)) + '<span class="kt"><b>' + esc(x.f.title) + "</b><small>" + esc(x.sub) + "</small></span></button>").join("");
+  let years = "";
+  for (let y = +all[all.length - 1].slice(0, 4); y >= +all[0].slice(0, 4); y--) {
+    const a = at(Math.min(hi, day(y + "-12-31"))), b = at(Math.max(lo, day(y + "-01-01"))), on = has.has(String(y));
+    years += '<button type="button" data-act="mjump" data-y="' + y + '" style="left:' + a + "%;width:" + (b - a).toFixed(2) + '%"' + (on ? ' aria-label="Zum ersten Film aus ' + y + '"' : ' disabled aria-label="' + y + ', kein Film in dieser Auswahl"') + "><span>" + y + "</span></button>";
+  }
+  const dots = list.map((x) => { const v = x.sc || x.f.avg; return filmDate(x.f) ? '<i data-act="mjump" tabindex="-1" data-film="' + x.f.id + '" title="' + esc(x.f.title) + '" style="left:' + at(day(filmDate(x.f))) + "%;--h:" + (v ? heat(v) : "var(--mute)") + '"></i>' : ""; }).join("");
+  return '<div class="castw mrail">' + castNav(-1, "Zurück", "M15 5l-7 7 7 7") + '<div class="cast" role="group" aria-label="Filme, mit den Pfeiltasten blättern">' + cards + "</div>" + castNav(1, "Weiter", "M9 5l7 7-7 7") + '</div><div class="srl"><div class="sry" role="group" aria-label="Zum Jahr springen">' + years + '</div><div class="srd" aria-hidden="true">' + dots + "</div></div>";
+}
+function shelfSync(w) {
+  const c = $(".cast", w), box = c.getBoundingClientRect(), seen = new Set();
+  if (S.mem) S.mem.x = c.scrollLeft;
+  c.querySelectorAll(".kc").forEach((n) => { const r = n.getBoundingClientRect(), mid = r.left + r.width / 2; if (mid > box.left && mid < box.right) seen.add(n.dataset.film); });
+  w.parentNode.querySelectorAll(".srd i").forEach((n) => n.classList.toggle("in", seen.has(n.dataset.film)));
+}
+function shelfStart() {
+  const w = $("#view .mrail"), c = w && $(".cast", w);
+  if (!c) return;
+  c.scrollLeft = S.mem.x;
+  castSync(w);
+}
+function shelfPick(c, n) {
+  c.querySelectorAll('.kc[tabindex="0"]').forEach((k) => { k.tabIndex = -1; });
+  n.tabIndex = 0;
+}
+function shelfJump(t) {
+  const c = t.closest(".mshelf").querySelector(".cast"), n = c.querySelector(t.dataset.film ? '[data-film="' + t.dataset.film + '"]' : '[data-y="' + t.dataset.y + '"]');
+  if (!n) return;
+  c.scrollBy({ left: n.getBoundingClientRect().left - c.getBoundingClientRect().left - parseFloat(getComputedStyle(c).paddingLeft), behavior: fxOff() ? "auto" : "smooth" });
+  shelfPick(c, n);
+  if (!fxOff()) $(".kb", n).animate([{ transform: "none" }, { transform: "translateY(-8px)", offset: 0.35 }, { transform: "translateY(-8px)", offset: 0.6 }, { transform: "none" }], { duration: 1100, easing: "ease-in-out" });
+}
+function shelfTab(t) {
+  const m = S.m.get(+t.dataset.m), box = $("#view .mshelf");
+  if (!m || !box) return;
+  S.mem = { id: m.id, tab: t.dataset.v, x: 0 };
+  t.parentNode.querySelectorAll(".fchip").forEach((n) => { n.classList.toggle("on", n === t); n.setAttribute("aria-pressed", String(n === t)); });
+  const d = memberData(m);
+  box.innerHTML = memberShelf(d, memberTabs(d));
+  wirePosters([box]);
+  shelfStart();
+  fadeIn([...box.querySelectorAll(".kc, .srd")]);
+  t.scrollIntoView({ block: "nearest", inline: "nearest", behavior: fxOff() ? "auto" : "smooth" });
+}
+document.addEventListener("keydown", (e) => {
+  const n = e.target.closest && e.target.closest(".mrail .kc");
+  if (!n || e.ctrlKey || e.metaKey || e.altKey) return;
+  const l = [...n.parentNode.children], i = l.indexOf(n), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (!l[to]) return;
+  shelfPick(n.parentNode, l[to]);
+  l[to].focus();
+}, true);
+function memberStacks(m, d, club) {
+  const step = Math.min(7, 84 / Math.max(...d.dist)).toFixed(2), left = d.avg < club, gap = Math.max(0, (innerWidth < 760 ? 13 : 4) - Math.abs(d.avg - club) * 10) / 2, at = (v, l) => ((v - 0.5) * 10 + (l ? -gap : gap)).toFixed(2);
+  const mark = (v, l, coin, name) => '<div' + (l ? ' class="l"' : "") + ' style="left:' + at(v, l) + '%">' + coin + "<span><b>Ø " + fmtNum(v, 2) + "</b><small>" + name + "</small></span></div>";
+  return '<div class="mstk">' + d.dist.slice(1).map((n, i) => {
+    const s = i + 1, r = n && d.rows.filter((x) => x.sc === s).sort((a, b) => filmDate(b.f).localeCompare(filmDate(a.f)))[0], say = (n === 1 ? "Film" : n + " Filme") + " mit " + s + " anzeigen";
+    return n ? '<button type="button" data-act="distfilter" data-m="' + m.id + '" data-s="' + s + '" title="' + say + '" aria-label="' + say + '">' + n + '<span class="mpile" style="--k:' + n + ";--s:" + step + 'px"><span>' + posterBox(r.f, true) + "</span></span></button>" : "<span></span>";
+  }).join("") + '</div><div class="mnum" aria-hidden="true">' + Array.from({ length: 10 }, (_, i) => '<span style="--h:' + heat(i + 1) + '">' + (i + 1) + "</span>").join("") + '</div><div class="mmk">' +
+    mark(d.avg, left, '<i style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : esc(m.name.slice(0, 1).toUpperCase())) + "</i>", esc(m.name)) + mark(club, !left, '<i class="c">Club</i>', "Club") + "</div>";
+}
+function memberFacts(m, d, club) {
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, fact = (l, v, s) => '<div><span class="kl">' + l + "</span><b>" + v + '</b><div class="ks">' + s + "</div></div>";
+  const rank = S.data.members.map((o) => { const v = [...S.rv.values()].map((x) => x.get(o.id)).filter((x) => x !== undefined); return v.length >= 20 ? { id: o.id, a: mean(v) } : null; }).filter(Boolean).sort((a, b) => a.a - b.a), pos = rank.findIndex((x) => x.id === m.id);
+  const sc = d.rows.map((r) => r.sc).sort((a, b) => a - b), k = sc.length, med = k % 2 ? sc[(k - 1) / 2] : (sc[k / 2 - 1] + sc[k / 2]) / 2, sd = Math.sqrt(mean(sc.map((x) => (x - d.avg) ** 2))), st = memberStreak(m.id), b = d.bias, c = d.corr;
+  return '<div class="mfacts">' + [
+    b === null ? "" : fact("Strenge", Math.abs(b) < 0.15 ? "wie der Club" : (Math.abs(b) < 0.5 ? "etwas " : "deutlich ") + (b > 0 ? "milder" : "strenger"), (b > 0 ? "+" : "") + fmtNum(b, 2) + " Punkte zum Ø der anderen"),
+    c === null ? "" : fact("Geschmack wie der Club", c >= 0.6 ? "hoch" : c >= 0.35 ? "mittel" : c >= 0.1 ? "niedrig" : "kaum", fmtNum(c, 2) + " von 1, mag " + (c >= 0.6 ? "meist dieselben" : c >= 0.35 ? "oft dieselben" : c >= 0.1 ? "nur manchmal dieselben" : "oft andere") + " Filme"),
+    fact("Bewertungen", d.n, d.possible ? Math.round(d.partRated / d.possible * 100) + " % der möglichen Filme, " + Math.max(0, d.possible - d.partRated) + " verpasst" : ""),
+    fact("Serie", st.cur, (st.cur === 1 ? "Film" : "Filme") + " in Folge bewertet, längste " + st.best),
+    fact("Notenschnitt", pos >= 0 ? pos + 1 + ". strengster von " + rank.length : fmtNum(d.avg, 2), "Median " + fmtNum(med, 1) + ", Streuung ±" + fmtNum(sd, 1)),
+    d.picks.length ? fact("Eigene Picks", "Ø " + fmtNum(d.pickAvg, 2), d.picks.length + (d.picks.length === 1 ? " bewerteter Film" : " bewertete Filme")) : ""
+  ].join("") + "</div>";
+}
 function viewMember(id) {
   const m = memberFromParam(id);
   if (!m) return '<div class="err">Mitglied nicht gefunden.</div>';
@@ -5271,78 +5439,19 @@ function viewMember(id) {
   let h = '<div class="row"><a href="#/stats" class="btn alt sm" style="text-decoration:none">‹ Statistik</a><span class="spacer"></span>' + (isFixed(m) ? '<a href="#/compare/' + memberSlug(m) + '" class="btn alt sm" style="text-decoration:none">Vergleichen mit …</a>' : "") + "</div>";
   h += '<div class="mhead"><div class="avwrap"><div class="avatar" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : esc(m.name.slice(0, 1).toUpperCase())) + '</div><span class="pres" data-pid="' + m.id + '"></span></div><div><h1 style="margin:0">' + esc(m.name) + gTag(m) + (m.role === "admin" ? ' <span class="rlpill" style="vertical-align:middle;margin-left:8px;background:#ffd23f;color:#1a1300;border-color:#ffd23f">★ Admin</span>' : "") + "</h1><div class=\"mute small\">" + (m.active ? "aktives Mitglied" : "ehemaliges Mitglied") + (memberSince(m) ? " · dabei seit " + fmtFull(memberSince(m)) : "") + (m.id === S.me.id ? " · das bist du" : "") + ' · <span class="pstat" data-pid="' + m.id + '"></span></div></div></div>';
   if (!d.n) return h + '<div class="card" style="margin-top:14px">' + emptyArt("rate", "Noch keine Bewertungen.") + "</div>";
-  const strictRank = S.data.members.map((o) => {
-    const v = [...S.rv.values()].map((mp) => mp.get(o.id)).filter((x) => x !== undefined);
-    return v.length >= 20 ? { id: o.id, a: v.reduce((x, y) => x + y, 0) / v.length } : null;
-  }).filter(Boolean).sort((a, b) => a.a - b.a);
-  const pos = strictRank.findIndex((x) => x.id === m.id);
   let cs = 0, cn = 0;
   S.rvr.forEach((mp) => mp.forEach((v) => { cs += v; cn++; }));
-  const clubAvg = cn ? cs / cn : d.avg;
-  const scs = d.rows.map((r) => r.sc).sort((x, y) => x - y);
-  const medSc = scs.length % 2 ? scs[(scs.length - 1) / 2] : (scs[scs.length / 2 - 1] + scs[scs.length / 2]) / 2;
-  const sdSc = Math.sqrt(scs.reduce((x, y) => x + (y - d.avg) ** 2, 0) / scs.length);
-  const pks = d.picks.slice().sort((x, y) => y.avg - x.avg);
-  const pkBest = pks[0], pkWorst = pks[pks.length - 1];
-  const kpi = (l, v, s) => '<div class="kpi"><div class="kl">' + l + '</div><div class="kv">' + v + "</div>" + (s ? '<div class="ks">' + s + "</div>" : "") + "</div>";
-  h += '<div class="kpis" style="--accent:' + chartColor(m.color) + '">' +
-    (() => {
-      const st = memberStreak(m.id);
-      if (!st.best) return kpi("Serie", 0, "");
-      return kpiFlip("streak",
-        { l: "Serie", v: st.cur, scale: '<div class="dots">' + st.last.map((x) => "<i" + (x ? ' class="on"' : "") + "></i>").join("") + "</div>", s: st.cur === 1 ? "Film in Folge bewertet" : "Filme in Folge bewertet" },
-        { l: "Längste Serie", v: st.best, s: st.best === 1 ? "Film in Folge." : "Filme in Folge." });
-    })() +
-    (d.possible ? kpiFlip("n",
-      { l: "Bewertungen", v: d.n, scale: '<div class="pb"><i style="width:' + Math.min(100, Math.round(d.partRated / d.possible * 100)) + '%"></i></div>', s: Math.round(d.partRated / d.possible * 100) + " % der möglichen Filme" },
-      { l: "Verpasst", v: Math.max(0, d.possible - d.partRated), s: "von " + d.possible + " möglichen Filmen in seinen Staffeln nicht bewertet." }) : kpi("Bewertungen", d.n, "")) +
-    kpiFlip("avg",
-      { l: "Ø vergeben", v: '<span style="color:' + heatText(d.avg) + '">' + fmtNum(d.avg, 2) + "</span>", scale: ruler(d.avg, clubAvg), s: pos >= 0 ? (pos + 1) + ". strengster von " + strictRank.length : "" },
-      { l: "Median", v: fmtNum(medSc, 1), s: "Streuung ±" + fmtNum(sdSc, 1) + " Punkte. Club Ø " + fmtNum(clubAvg, 2) + "." }) +
-    (d.bias === null ? kpi("Strenge", "–", "") : kpiFlip("bias",
-      { l: "Strenge", w: true, v: Math.abs(d.bias) < 0.15 ? "wie der Club" : (Math.abs(d.bias) < 0.5 ? "etwas " : "deutlich ") + (d.bias > 0 ? "milder" : "strenger"), scale: biasScale(d.bias), s: (d.bias > 0 ? "+" : "") + fmtNum(d.bias, 2) + " Punkte zum Club-Schnitt" },
-      { l: "Abweichung", v: (d.bias > 0 ? "+" : "") + fmtNum(d.bias, 2), s: "Punkte zum Ø der anderen. Minus = strenger, Plus = milder." })) +
-    (d.corr === null ? kpi("Geschmack wie der Club", "–", "") : kpiFlip("corr",
-      { l: "Geschmack wie der Club", w: true, v: d.corr >= 0.6 ? "hoch" : d.corr >= 0.35 ? "mittel" : d.corr >= 0.1 ? "niedrig" : "kaum", scale: tasteScale(d.corr), s: fmtNum(d.corr, 2) + " von 1 · mag " + (d.corr >= 0.6 ? "meist dieselben Filme wie" : d.corr >= 0.35 ? "oft dieselben Filme wie" : d.corr >= 0.1 ? "nur manchmal dieselben Filme wie" : "oft andere Filme als") + " der Club" },
-      { l: "Korrelation", v: fmtNum(d.corr, 2), s: "mit dem Ø der anderen. 1 = gleiche Rangfolge, 0 = kein Zusammenhang." })) +
-    (d.pickAvg === null || !d.picks.length ? kpi("Picks", d.picks.length, "") : kpiFlip("picks",
-      { l: "Picks", v: d.picks.length, scale: ruler(d.pickAvg, clubAvg), s: "Ø der Picks " + fmtNum(d.pickAvg, 2) },
-      { l: "Bester Pick", v: fmtNum(pkBest.avg, 1), s: esc(pkBest.title) + (pkWorst !== pkBest ? " · schlechtester: " + esc(pkWorst.title) + " (" + fmtNum(pkWorst.avg, 1) + ")" : "") })) + "</div>";
-  const max = Math.max(...d.dist);
-  h += '<div class="grid2 nv" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Notenverteilung</h3><div class="bars">';
-  for (let s = 10; s >= 1; s--) h += '<div class="bar2' + (d.dist[s] ? " link" : "") + '"' + (d.dist[s] ? ' data-act="distfilter" data-m="' + m.id + '" data-s="' + s + '" title="Filme mit ' + s + ' anzeigen"' : "") + ' style="grid-template-columns:28px 1fr 34px"><div class="v" style="text-align:left">' + s + '</div><div class="track"><div class="fill" style="width:' + (max ? d.dist[s] / max * 100 : 0) + "%;background:" + heat(s) + '"></div></div><div class="v">' + d.dist[s] + "</div></div>";
-  h += "</div></div>";
-  if (d.bySeason.length > 1) h += '<div class="card"><h3 style="margin-top:0">Ø pro Staffel</h3>' + (trendSvg(d.bySeason, null, chartColor(m.color)) || '<div class="mute small">Erst ab zwei Staffeln mit mindestens 3 Bewertungen.</div>') + "</div>";
-  h += "</div>";
-  const byHigh = d.rows.slice().sort((a, b) => b.sc - a.sc || (b.diff || 0) - (a.diff || 0) || a.f.title.localeCompare(b.f.title, "de")).slice(0, 8);
-  const byLow = d.rows.slice().sort((a, b) => a.sc - b.sc || (a.diff || 0) - (b.diff || 0) || a.f.title.localeCompare(b.f.title, "de")).slice(0, 8);
-  const nm = esc(m.name);
-  const sub = (t) => '<div class="mute small" style="margin:-4px 0 8px">' + t + "</div>";
-  h += '<div class="grid2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Höchste Wertungen von ' + nm + "</h3>" + sub("Daneben: Ø aller Mitglieder") + memberFilmRows(byHigh) + '</div><div class="card"><h3 style="margin-top:0">Niedrigste Wertungen von ' + nm + "</h3>" + sub("Daneben: Ø aller Mitglieder") + memberFilmRows(byLow) + "</div></div>";
-  const dr = d.rows.filter((r) => r.diff !== null);
-  const up = dr.slice().sort((a, b) => b.diff - a.diff).slice(0, 6).filter((r) => r.diff > 0);
-  const down = dr.slice().sort((a, b) => a.diff - b.diff).slice(0, 6).filter((r) => r.diff < 0);
-  h += '<div class="grid2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Mehr gemocht als vom Rest</h3>' + sub("Note von " + nm + ", daneben Ø der anderen Mitglieder") + memberFilmRows(up, "diff") + '</div><div class="card"><h3 style="margin-top:0">Weniger gemocht als vom Rest</h3>' + sub("Note von " + nm + ", daneben Ø der anderen Mitglieder") + memberFilmRows(down, "diff") + "</div></div>";
-  if (d.picks.length) {
-    const ps = d.picks.slice().sort((a, b) => b.avg - a.avg);
-    const mk = (arr) => arr.map((f, i) => '<div class="rank" data-act="film" data-film="' + f.id + '"><span class="no">' + (i + 1) + '</span><span class="t">' + esc(f.title) + (f.year ? ' <span class="mute small">' + f.year + "</span>" : "") + "</span>" + avgBadge(f) + "</div>").join("");
-    h += '<div class="grid2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Eigene Picks: am besten angekommen</h3>' + sub("Von " + nm + " ausgesuchte Filme, Ø aller Mitglieder") + mk(ps.slice(0, 5)) + '</div><div class="card"><h3 style="margin-top:0">Eigene Picks: am schlechtesten angekommen</h3>' + sub("Von " + nm + " ausgesuchte Filme, Ø aller Mitglieder") + mk(ps.slice(-5).reverse()) + "</div></div>";
-  }
-  if (d.allPicks.length) {
-    h += '<details class="card picks" style="margin-top:14px" open><summary>Alle Picks von ' + nm + " (" + d.allPicks.length + ')</summary><div class="list" style="margin-top:10px">' + d.allPicks.map((f) => {
-      const s = S.sn.get(f.season_id);
-      return '<button class="item" data-act="film" data-film="' + f.id + '">' + posterBox(f, true) + '<div style="flex:1;min-width:0"><div class="t">' + esc(f.title) + (f.year ? ' <span class="mute small">' + f.year + "</span>" : "") + '</div><div class="mute small">' + esc((s ? s.name : "") + (f.week_start ? " · " + fmtWeek(f) : "")) + "</div></div>" + (f.avg !== null ? avgBadge(f) : '<span class="mute small">noch offen</span>') + "</button>";
-    }).join("") + "</div></details>";
-  }
-  if (d.genreList.length) {
-    const gl = d.genreList.slice(0, 10);
-    h += '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Genres (ab 3 Filmen)</h3>' + gl.map((x) => '<div class="rank" data-act="archfilter" data-k="genre" data-v="' + esc(x.g) + '"><span class="t">' + esc(x.g) + '</span><span class="mute small">' + x.n + ' Filme</span><span class="avg" style="background:' + heat(x.a) + '">' + fmtNum(x.a) + "</span></div>").join("") + "</div>";
-  }
-  if (d.peers.length >= 2) {
-    const peer = (p) => '<div class="rank" data-act="member" data-id="' + p.o.id + '"><span class="t">' + esc(p.o.name) + '</span><span class="mute small">' + p.k + ' gemeinsame Filme</span><span class="avg" style="background:' + heat(Math.max(1, 10 - p.mad * 2.5)) + '">Ø ' + fmtNum(p.mad, 1) + "</span></div>";
-    h += '<div class="grid2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Ähnlichster Geschmack</h3>' + sub("Bewertet am ähnlichsten wie " + nm) + d.peers.slice(0, 3).map(peer).join("") + '</div><div class="card"><h3 style="margin-top:0">Unterschiedlichster Geschmack</h3>' + sub("Bewertet am anderen wie " + nm) + d.peers.slice(-3).reverse().map(peer).join("") + '</div></div><div class="mute small" style="margin-top:8px">Ø Abstand in Punkten. Niedriger = ähnlicher.</div>';
-  }
-  return h;
+  const club = cn ? cs / cn : d.avg, tabs = memberTabs(d);
+  if (!S.mem || S.mem.id !== m.id || !tabs.some((x) => x[0] === S.mem.tab)) S.mem = { id: m.id, tab: tabs[0][0], x: 0 };
+  h += memberStacks(m, d, club) + memberFacts(m, d, club);
+  h += '<div class="chips mtabs" role="group" aria-label="Filme auswählen">' + tabs.map(([k, l]) => '<button type="button" class="fchip' + (k === S.mem.tab ? " on" : "") + '" aria-pressed="' + (k === S.mem.tab) + '" data-act="mtab" data-m="' + m.id + '" data-v="' + k + '">' + MTAB[k] + (k === "pa" ? " (" + l.length + ")" : "") + "</button>").join("") + '</div><div class="mshelf">' + memberShelf(d, tabs) + "</div>";
+  const peer = (p) => '<div class="rank" data-act="member" data-id="' + p.o.id + '"><span class="t">' + esc(p.o.name) + '</span><span class="mute small">' + p.k + ' gemeinsame Filme</span><span class="avg" style="background:' + heat(Math.max(1, 10 - p.mad * 2.5)) + '">Ø ' + fmtNum(p.mad, 1) + "</span></div>";
+  const cells = [
+    d.bySeason.length > 1 ? '<div class="w"><h3>Ø pro Staffel</h3>' + (trendSvg(d.bySeason, null, chartColor(m.color), innerWidth >= 1100) || '<div class="mute small">Erst ab zwei Staffeln mit mindestens 3 Bewertungen.</div>') + "</div>" : "",
+    d.genreList.length ? '<div><h3>Genres</h3><div class="mute small">Ab 3 Filmen</div>' + d.genreList.slice(0, 10).map((x) => '<div class="rank" data-act="archfilter" data-k="genre" data-v="' + esc(x.g) + '"><span class="t">' + esc(x.g) + '</span><span class="mute small">' + x.n + ' Filme</span><span class="avg" style="background:' + heat(x.a) + '">' + fmtNum(x.a) + "</span></div>").join("") + "</div>" : "",
+    d.peers.length >= 2 ? '<div><h3>Ähnlichster Geschmack</h3><div class="mute small">Ø Abstand in Punkten, niedriger = ähnlicher</div>' + d.peers.slice(0, 3).map(peer).join("") + '<h3 class="mdiff">Unterschiedlichster Geschmack</h3>' + d.peers.slice(-3).reverse().map(peer).join("") + "</div>" : ""
+  ].filter(Boolean);
+  return h + (cells.length ? '<div class="card mpan">' + cells.join("") + "</div>" : "");
 }
 
 const EXT_SRC = {
@@ -5488,6 +5597,7 @@ let deferredInstall = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (S.route === "profile") render(); });
 window.addEventListener("appinstalled", () => { deferredInstall = null; if (S.route === "profile") render(); });
 function isStandalone() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+function sect(title, body, id, note) { return "<section><div><h2" + (id ? ' id="' + id + '"' : "") + ">" + title + "</h2>" + (note ? '<div class="mute small">' + note + "</div>" : "") + "</div><div>" + body + "</div></section>"; }
 function installCard() {
   let body;
   if (isStandalone() || !isMobileDevice()) return "";
@@ -5496,7 +5606,7 @@ function installCard() {
   else if (/android/i.test(navigator.userAgent) && /firefox/i.test(navigator.userAgent)) body = '<div class="small">In Firefox rechts unten oder oben auf die drei Punkte tippen, dann <b>Installieren</b>. Steht dort nur <b>Zum Startbildschirm hinzufügen</b>, funktioniert das auch, öffnet die Seite dann aber unter Umständen mit Adressleiste.</div>';
   else if (/android/i.test(navigator.userAgent)) body = '<div class="small">In Chrome oben rechts auf die drei Punkte tippen, dann <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.</div>';
   else body = '<div class="small">Im Browser-Menü <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen. In Chrome und Edge erscheint am Rand der Adressleiste ein Installationssymbol.</div>';
-  return '<h2>Als App nutzen</h2><div class="card"><div class="mute small" style="margin-bottom:10px">Eigenes Symbol, ohne Adressleiste.</div>' + body + "</div>";
+  return sect("Als App nutzen", '<div class="mute small" style="margin-bottom:10px">Eigenes Symbol, ohne Adressleiste.</div>' + body);
 }
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -5521,20 +5631,20 @@ function isMobileDevice() {
 function pushCard() {
   if (S.viewer) return "";
   const pub = S.data.push_pub;
-  const head = '<h2>Benachrichtigungen</h2><div class="card">';
+  const box = (x) => sect("Benachrichtigungen", x);
   if (!isMobileDevice()) {
     if (!pub || !pushSupported()) return "";
     pushLoad();
-    return PUSH.ready && pushMine() ? head + '<div class="small" style="margin-bottom:10px">Benachrichtigungen sind nur für das Handy gedacht. Auf diesem Computer bitte ausschalten.</div><button class="btn alt sm" data-act="pushoff">Ausschalten</button></div>' : "";
+    return PUSH.ready && pushMine() ? box('<div class="small" style="margin-bottom:10px">Benachrichtigungen sind nur für das Handy gedacht. Auf diesem Computer bitte ausschalten.</div><button class="btn alt sm" data-act="pushoff">Ausschalten</button>') : "";
   }
-  if (!pub) return S.admin ? head + '<div class="mute small">Noch nicht eingerichtet. Im Worker fehlen VAPID_PUBLIC und VAPID_PRIVATE.</div></div>' : "";
-  if (!pushSupported()) return head + '<div class="small">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandalone() ? "Auf dem iPhone zuerst die Seite zum Home-Bildschirm hinzufügen (siehe oben), dann hier einschalten." : "Dieser Browser unterstützt keine Benachrichtigungen.") + "</div></div>";
+  if (!pub) return S.admin ? box('<div class="mute small">Noch nicht eingerichtet. Im Worker fehlen VAPID_PUBLIC und VAPID_PRIVATE.</div>') : "";
+  if (!pushSupported()) return box('<div class="small">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandalone() ? "Auf dem iPhone zuerst die Seite zum Home-Bildschirm hinzufügen (siehe oben), dann hier einschalten." : "Dieser Browser unterstützt keine Benachrichtigungen.") + "</div>");
   pushLoad();
-  if (!PUSH.ready) return head + '<div class="mute small">Wird geprüft …</div></div>';
-  if (window.Notification && Notification.permission === "denied") return head + '<div class="small">Benachrichtigungen sind im Browser blockiert. In den Website-Einstellungen wieder erlauben.</div></div>';
+  if (!PUSH.ready) return box('<div class="mute small">Wird geprüft …</div>');
+  if (window.Notification && Notification.permission === "denied") return box('<div class="small">Benachrichtigungen sind im Browser blockiert. In den Website-Einstellungen wieder erlauben.</div>');
   const mine = pushMine();
-  if (!mine) return head + '<div class="mute small" style="margin-bottom:10px">Meldung bei neuem Film, fehlender Bewertung und Terminänderungen. Gilt für dieses Gerät.</div><button class="btn" data-act="pushon">Einschalten</button></div>';
-  return head + '<div class="row" style="gap:8px">' + [["film", "Neuer Film"], ["rate", "Bewertung fehlt"], ["shift", "Verschiebung, Pause"]].map((x) => '<button class="fchip' + (mine[x[0]] ? " on" : "") + '" data-act="pushpref" data-k="' + x[0] + '" aria-pressed="' + (mine[x[0]] ? "true" : "false") + '">' + x[1] + "</button>").join("") + '</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="pushtest">Test senden</button><button class="btn alt sm" data-act="pushoff">Ausschalten</button><span class="mute small">Gilt für dieses Gerät.</span></div></div>';
+  if (!mine) return box('<div class="mute small" style="margin-bottom:10px">Meldung bei neuem Film, fehlender Bewertung und Terminänderungen. Gilt für dieses Gerät.</div><button class="btn" data-act="pushon">Einschalten</button>');
+  return box('<div class="row" style="gap:8px">' + [["film", "Neuer Film"], ["rate", "Bewertung fehlt"], ["shift", "Verschiebung, Pause"]].map((x) => '<button class="fchip' + (mine[x[0]] ? " on" : "") + '" data-act="pushpref" data-k="' + x[0] + '" aria-pressed="' + (mine[x[0]] ? "true" : "false") + '">' + x[1] + "</button>").join("") + '</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="pushtest">Test senden</button><button class="btn alt sm" data-act="pushoff">Ausschalten</button><span class="mute small">Gilt für dieses Gerät.</span></div>');
 }
 function openFromUrl() {
   try {
@@ -5587,16 +5697,12 @@ function viewPrivacy() {
 }
 function viewProfile() {
   const mine = mySubs();
-  let h = "<h1>Profil</h1><div class=\"card\"><div class=\"row\">" + (S.viewer ? "<b>" + esc(S.me.name) + "</b>" : mchip(S.me)) + '<span class="mute small">' + (S.admin ? "Admin" : S.viewer ? "Lesezugriff" : S.me.role === "guest" ? "Gast" : "Mitglied") + '</span><span class="spacer"></span><button class="btn alt sm" data-act="logout">Abmelden</button></div></div>';
-  if (!S.viewer) h += '<h2>Profilbild</h2><div class="card"><div class="row"><div class="avatar" style="background:' + esc(S.me.color) + ";color:" + textOn(S.me.color) + '">' + (S.me.avatar ? '<img src="' + S.me.avatar + '" alt="">' : esc(S.me.name.slice(0, 1).toUpperCase())) + '</div><label class="btn alt sm" style="cursor:pointer">Bild wählen<input type="file" id="avFile" accept="image/*" style="display:none"></label>' + (S.me.avatar ? '<button class="btn alt sm" data-act="avremove" data-id="' + S.me.id + '">Entfernen</button>' : "") + '</div></div>';
-  h += '<h2>Darstellung</h2><div class="card"><div class="row" style="gap:8px">' + [["dark", "Dunkle Karten"], ["light", "Helle Karten"], ["auto", "Geräteeinstellung"]].map((x) => '<button class="fchip' + (themeMode() === x[0] ? " on" : "") + '" data-act="themeset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div><div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Effekte</span>' + [["on", "An"], ["off", "Aus"]].map((x) => '<button class="fchip' + (LS.get("wk_fx", "on") === x[0] ? " on" : "") + '" data-act="fxset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div>' + (LS.get("wk_retro", "") === "on" ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Retro</span><button class="fchip on" data-act="retrooff">Retro-Modus beenden</button></div>' : "") + (S.admin ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Vorschau</span>' + [["", "Aus"], ["snow", "Schnee"], ["fireworks", "Feuerwerk"], ["bats", "Halloween"], ["hearts", "Valentin"], ["gold", "Oscar"], ["stars", "4. Mai"], ["f13", "Freitag 13."], ["eggs", "Ostern"]].map((x) => '<button class="fchip' + (LS.get("wk_fxpreview", "") === x[0] ? " on" : "") + '" data-act="fxprev" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '<button class="btn alt sm" data-act="fxconf">Konfetti testen</button></div>' : "") + "</div>";
-  h += installCard();
-  h += pushCard();
-  if (S.viewer) return h + PRIVLINK;
-  h += addonCard();
-  h += "<h2>Meine Streaming-Abos</h2><div class=\"mute small\" style=\"margin-bottom:10px\">Damit zeigt die Seite bei jedem Film, ob du ihn mit deinen Abos schauen kannst, und wie viele im Club Zugriff haben.</div>";
-  h += '<div class="opts">' + PROVIDERS.map((p) => '<label class="opt"><input type="checkbox" data-sub="' + p.key + '"' + (mine.has(p.key) ? " checked" : "") + '><span style="font-weight:600">' + esc(p.name) + "</span></label>").join("") + "</div>";
-  return h + PRIVLINK;
+  const who = (S.viewer ? "<b>" + esc(S.me.name) + "</b>" : mchip(S.me)) + '<span class="mute small">' + (S.admin ? "Admin" : S.viewer ? "Lesezugriff" : S.me.role === "guest" ? "Gast" : "Mitglied") + '</span><span class="spacer"></span>', leave = '<button class="btn alt sm" data-act="logout">Abmelden</button>';
+  let h = '<h1>Profil</h1><div class="card lz">' + sect("Konto", '<div class="row">' + (S.viewer ? who : '<div class="avatar" style="background:' + esc(S.me.color) + ";color:" + textOn(S.me.color) + '">' + (S.me.avatar ? '<img src="' + S.me.avatar + '" alt="">' : esc(S.me.name.slice(0, 1).toUpperCase())) + "</div>" + who + '<label class="btn alt sm" style="cursor:pointer">Bild wählen<input type="file" id="avFile" accept="image/*" style="display:none"></label>' + (S.me.avatar ? '<button class="btn alt sm" data-act="avremove" data-id="' + S.me.id + '">Bild entfernen</button>' : "")) + leave + "</div>");
+  h += sect("Darstellung", '<div class="row" style="gap:8px">' + [["dark", "Dunkle Karten"], ["light", "Helle Karten"], ["auto", "Geräteeinstellung"]].map((x) => '<button class="fchip' + (themeMode() === x[0] ? " on" : "") + '" data-act="themeset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div><div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Effekte</span>' + [["on", "An"], ["off", "Aus"]].map((x) => '<button class="fchip' + (LS.get("wk_fx", "on") === x[0] ? " on" : "") + '" data-act="fxset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div>' + (LS.get("wk_retro", "") === "on" ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Retro</span><button class="fchip on" data-act="retrooff">Retro-Modus beenden</button></div>' : "") + (S.admin ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Vorschau</span>' + [["", "Aus"], ["snow", "Schnee"], ["fireworks", "Feuerwerk"], ["bats", "Halloween"], ["hearts", "Valentin"], ["gold", "Oscar"], ["stars", "4. Mai"], ["f13", "Freitag 13."], ["eggs", "Ostern"]].map((x) => '<button class="fchip' + (LS.get("wk_fxpreview", "") === x[0] ? " on" : "") + '" data-act="fxprev" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '<button class="btn alt sm" data-act="fxconf">Konfetti testen</button></div>' : ""));
+  h += installCard() + pushCard();
+  if (!S.viewer) h += addonCard() + sect("Streaming-Abos", '<div class="opts">' + PROVIDERS.map((p) => '<label class="opt"><input type="checkbox" data-sub="' + p.key + '"' + (mine.has(p.key) ? " checked" : "") + '><span style="font-weight:600">' + esc(p.name) + "</span></label>").join("") + "</div>", "", "Damit zeigt die Seite bei jedem Film, ob du ihn mit deinen Abos schauen kannst, und wie viele im Club Zugriff haben.");
+  return h + "</div>" + PRIVLINK;
 }
 
 function berlinDay(t) { return new Date(t).toLocaleDateString("sv", { timeZone: "Europe/Berlin" }); }
@@ -5627,12 +5733,12 @@ function statusRow(label, raw, kind, warn) {
 }
 function guestLinkCard(d) {
   const code = (d.settings || {}).guest_code;
-  let h = '<h2>Gast-Link (nur lesen)</h2><div class="card">';
-  if (!code && (d.settings || {}).guest_dead) return h + '<div class="row"><button class="btn alt" data-act="glnew">Neuen Link erzeugen</button><span class="mute small">Der bisherige Link passt nicht zum Schlüssel CODE_KEY bei Cloudflare und funktioniert gerade nicht.</span></div></div>';
-  if (!code) return h + '<div class="row"><button class="btn alt" data-act="glcreate">Gast-Link aktivieren</button><span class="mute small">Link für Zuschauer. Nur lesen.</span></div></div>';
+  let h = "";
+  if (!code && (d.settings || {}).guest_dead) return '<div class="row"><button class="btn alt" data-act="glnew">Neuen Link erzeugen</button><span class="mute small">Der bisherige Link passt nicht zum Schlüssel CODE_KEY bei Cloudflare und funktioniert gerade nicht.</span></div>';
+  if (!code) return '<div class="row"><button class="btn alt" data-act="glcreate">Gast-Link aktivieren</button><span class="mute small">Link für Zuschauer. Nur lesen.</span></div>';
   const url = location.href.split("#")[0].split("?")[0] + "?gast=" + encodeURIComponent(code);
   h += '<div class="row" style="gap:8px"><input type="text" id="glUrl" aria-label="Gast-Link" value="' + esc(url) + '" readonly style="flex:1;min-width:220px"><button class="btn alt sm" data-act="glcopy">Kopieren</button></div>';
-  h += '<div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="glnew">Neuen Link erzeugen</button><button class="btn danger sm" data-act="gloff">Deaktivieren</button><span class="mute small">Beim neuen Link wird der alte ungültig.</span></div></div>';
+  h += '<div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="glnew">Neuen Link erzeugen</button><button class="btn danger sm" data-act="gloff">Deaktivieren</button><span class="mute small">Beim neuen Link wird der alte ungültig.</span></div>';
   return h;
 }
 function rlogDayLabel(iso) {
@@ -5670,12 +5776,12 @@ function logDates(idF, idT, f, t, act) {
 }
 function ratingLogCard() {
   const a = S.rlog;
-  let h = '<h2>Bewertungsverlauf</h2><div class="card">';
+  let h = "";
   if (!a || !a.loaded) {
     h += '<div class="row"><button class="btn alt" data-act="rlload">Verlauf anzeigen</button><span class="mute small">Wer wann bewertet hat, auch verdeckt.</span></div>' + (a && a.loading ? '<div class="sk" style="height:60px;margin-top:10px"></div>' : "");
-    return h + "</div>";
+    return h;
   }
-  if (!a.available) return h + '<div class="note">Die Verlaufs-Tabelle fehlt noch in der Datenbank. Der Befehl steht in der Anleitung unter „Bewertungsverlauf“.</div></div>';
+  if (!a.available) return '<div class="note">Die Verlaufs-Tabelle fehlt noch in der Datenbank. Der Befehl steht in der Anleitung unter „Bewertungsverlauf“.</div>';
   const kinds = [["", "Alle"], ["set", "Eingetragen"], ["change", "Geändert"], ["delete", "Gelöscht"]];
   const members = fixedMembers(a.member).sort((x, y) => x.name.localeCompare(y.name, "de"));
   h += '<div class="row" style="gap:6px">' + kinds.map((k) => '<button class="fchip' + ((a.kind || "") === k[0] ? " on" : "") + '" data-act="rlkind" data-v="' + k[0] + '">' + k[1] + "</button>").join("") + '<span class="spacer"></span><span class="mute small">' + a.total + (a.total === 1 ? " Eintrag" : " Einträge") + "</span></div>";
@@ -5697,7 +5803,7 @@ function ratingLogCard() {
     h += "</div>";
   }
   h += logPager("rlpage", a.page || 1, a.total);
-  return h + "</div>";
+  return h;
 }
 async function loadRlog(page, patch) {
   const prev = S.rlog || { rows: [], kind: "", member: "", q: "", df: "", dt: "" };
@@ -5718,18 +5824,18 @@ async function loadRlog(page, patch) {
 }
 function auditCard() {
   const a = S.audit;
-  let h = '<h2>Änderungsprotokoll</h2><div class="card">';
+  let h = "";
   if (!a || !a.loaded) {
     h += '<div class="row"><button class="btn alt" data-act="auditload">Protokoll anzeigen</button><span class="mute small">Wer hat wann was geändert.</span></div>' + (a && a.loading ? '<div class="sk" style="height:60px;margin-top:10px"></div>' : "");
-    return h + "</div>";
+    return h;
   }
-  if (!a.available) return h + '<div class="note">Die Protokoll-Tabelle fehlt noch in der Datenbank. Der Befehl steht in der Anleitung unter „Änderungsprotokoll“.</div></div>';
+  if (!a.available) return '<div class="note">Die Protokoll-Tabelle fehlt noch in der Datenbank. Der Befehl steht in der Anleitung unter „Änderungsprotokoll“.</div>';
   h += '<div class="row" style="gap:8px"><input type="search" id="auq" aria-label="Protokoll filtern" placeholder="Filtern, z. B. Name, Film oder Aktion" value="' + esc(a.q || "") + '" style="max-width:300px"><button class="btn alt sm" data-act="auditload">Suchen</button><span class="spacer"></span><span class="mute small">' + a.total + (a.total === 1 ? " Eintrag" : " Einträge") + "</span></div>";
   h += logDates("aud", "aut", a.df, a.dt, "auditdreset");
   if (!a.rows.length) h += '<div class="mute small" style="margin-top:10px">Keine Einträge.</div>';
   else h += '<div class="auditl" style="margin-top:10px">' + a.rows.map((r) => '<div class="rank" style="cursor:default;align-items:flex-start;gap:12px"><span class="mute small" style="white-space:nowrap;min-width:92px">' + esc(new Date(r.at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })) + '</span><span style="flex:1;min-width:0"><b>' + esc(r.action) + '</b>' + (r.detail ? '<div class="mute small" style="white-space:normal">' + esc(r.detail) + "</div>" : "") + '</span><span class="small" style="white-space:nowrap">' + esc(r.member_name || "") + "</span></div>").join("") + "</div>";
   h += logPager("auditpage", a.page || 1, a.total);
-  return h + "</div>";
+  return h;
 }
 async function loadAudit(page, patch) {
   const prev = S.audit || { rows: [] };
@@ -5763,7 +5869,7 @@ function discordStatusCard(d) {
   const lb = set.last_backup;
   if (!lb) warnB = "Es gibt noch kein erfolgreiches automatisches Backup.";
   else if (Date.now() - Date.parse(lb) > 8 * 86400000) warnB = "Das letzte erfolgreiche Backup ist älter als 8 Tage (" + berlinStamp(lb) + ").";
-  return '<h2>Discord-Status</h2><div class="card">' + statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Wöchentliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup montags ab 6:00 Uhr.</div></div>';
+  return statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Wöchentliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup montags ab 6:00 Uhr.</div>';
 }
 
 function memberRow(m, x) {
@@ -5774,7 +5880,7 @@ function memberRow(m, x) {
 function wiped(m) { return !m.active && !m.has_code && /^Ehemalig( \d+)?$/.test(m.name); }
 function privacyCard(d) {
   const c = d.contact || {}, k = (d.settings || {}).code_key, own = S.master || S.me.id === S.owner;
-  return '<h2 id="a-ds">Datenschutz</h2><div class="card"><div class="row"><span><b>Kontakt:</b> ' + (c.name || c.mail ? esc([c.name, c.mail].filter(Boolean).join(", ")) : '<span style="color:var(--mid)">noch nicht eingetragen</span>') + '</span><span class="spacer"></span><a class="btn alt sm" style="text-decoration:none" href="#/privacy">Hinweis ansehen</a>' + (own ? '<button class="btn alt sm" data-act="contact">Kontakt ändern</button>' : "") + '</div><div style="margin-top:10px"><b>Codes im Backup:</b> ' + (k === "ok" ? '<span style="color:var(--good)">zusätzlich geschützt</span>' : '<span style="color:var(--mid)">' + (k === "short" ? "CODE_KEY bei Cloudflare ist zu kurz, er braucht mindestens 32 Zeichen" : "noch nicht zusätzlich geschützt, CODE_KEY fehlt bei Cloudflare") + "</span>") + "</div></div>";
+  return '<div class="row"><span><b>Kontakt:</b> ' + (c.name || c.mail ? esc([c.name, c.mail].filter(Boolean).join(", ")) : '<span style="color:var(--mid)">noch nicht eingetragen</span>') + '</span><span class="spacer"></span><a class="btn alt sm" style="text-decoration:none" href="#/privacy">Hinweis ansehen</a>' + (own ? '<button class="btn alt sm" data-act="contact">Kontakt ändern</button>' : "") + '</div><div style="margin-top:10px"><b>Codes im Backup:</b> ' + (k === "ok" ? '<span style="color:var(--good)">zusätzlich geschützt</span>' : '<span style="color:var(--mid)">' + (k === "short" ? "CODE_KEY bei Cloudflare ist zu kurz, er braucht mindestens 32 Zeichen" : "noch nicht zusätzlich geschützt, CODE_KEY fehlt bei Cloudflare") + "</span>") + "</div>";
 }
 function freshInfo(d) {
   const x = d.fresh;
@@ -5799,33 +5905,34 @@ function viewAdmin() {
   const season = S.adminSeason ? S.sn.get(S.adminSeason) : activeSeason();
   S.adminSeason = season ? season.id : null;
   const missing = d.members.filter((m) => m.active && !m.has_code && m.role !== "admin");
-  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-gl", "Gast-Link"], ["a-st", "Staffeln"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-ds", "Datenschutz"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
+  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-st", "Staffeln"], ["a-gl", "Gast-Link"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-ds", "Datenschutz"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
   if (!d.seasons.length) h += '<div class="card"><h3 style="margin-top:0">Altdaten importieren</h3><div class="mute small" style="margin-bottom:10px">Wähle die Datei <b>seed.json</b>, die ich dir mitgeschickt habe. Sie enthält alle Staffeln, Filme, Bewertungen und Picks aus deiner Excel-Datei.</div><input type="file" id="seedFile" accept="application/json"><div id="impOut"></div></div>';
-  h += '<h2 id="a-mi">Mitglieder</h2>';
+  h += '<h2 id="a-mi">Mitglieder</h2><div class="card lz mit">';
   if (missing.length) h += '<div class="note">' + (missing.length === 1 ? "Ein Mitglied hat" : missing.length + " Mitglieder haben") + ' noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
   const lost = d.members.concat(d.viewers || []).filter((m) => m.active && m.dead).length;
   if (lost) h += '<div class="note">' + (lost === 1 ? "Ein Code passt" : lost + " Codes passen") + ' nicht zum Schlüssel CODE_KEY bei Cloudflare, damit geht keine Anmeldung. Trage dort zuerst den richtigen Schlüssel wieder ein. Nur wenn er verloren ist: <button class="btn alt sm" data-act="bulkcodes" data-dead="1" style="margin-left:4px">Neue Codes erzeugen</button></div>';
   const kind = S.nmKind || "member";
-  h += '<div class="card madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
+  h += '<div class="madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
   const active = d.members.filter((m) => m.active), order = season ? (S.sm.get(season.id) || []) : [];
   const inn = order.map((id) => S.m.get(id)).filter((m) => m && m.active), out = active.filter((m) => !order.includes(m.id));
-  h += '<div class="card mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: auf die 6 Punkte tippen oder daran ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
+  h += '<div class="mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: auf die 6 Punkte tippen oder daran ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
   if (out.length) h += (inn.length ? '<div class="msub mute small">Nicht dabei</div>' : "") + out.map((m) => memberRow(m, { on: false, season })).join("");
   const former = d.members.filter((m) => !m.active), viewers = d.viewers || [];
   if (viewers.length) h += '<div class="msub mute small">Leser</div>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span><span class="dot" style="background:' + esc(m.color) + '"></span><b class="mnl">' + esc(m.name) + '</b><span class="mute mrole">' + (m.has_code ? "" : "Code fehlt") + '</span><span class="spacer"></span><button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + esc(m.name) + '" title="Mehr">' + DOTS + "</button></div>").join("");
   if (former.length) h += '<div class="msub mute small">Ehemalige</div>' + former.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span>' + mchip(m) + '<span class="mute mrole">' + [wiped(m) ? "Daten gelöscht" : "", m.role === "guest" ? "Gast" : "", m.has_code || wiped(m) ? "" : "Code fehlt"].filter(Boolean).join(" · ") + '</span><span class="spacer"></span>' + (wiped(m) ? "</div>" : '<button class="btn alt sm" data-act="mreact" data-id="' + m.id + '">Wieder aktivieren</button>' + (m.id === S.me.id ? "" : '<button class="btn alt sm" data-act="mforget" data-id="' + m.id + '">Daten löschen</button>') + "</div>")).join("");
-  h += "</div>" + guestLinkCard(d).replace("<h2>", '<h2 id="a-gl">');
-  h += "<h2 id=\"a-st\">Staffeln</h2><div class=\"card\"><div class=\"row\"><input type=\"text\" id=\"ssName\" aria-label=\"Name der neuen Staffel\" placeholder=\"Name, z. B. S25\" value=\"" + esc(nextSeasonName()) + "\" style=\"max-width:150px\"><input type=\"date\" id=\"ssStart\" aria-label=\"Startdatum\" value=\"" + seasonStart() + "\" style=\"max-width:170px\"><button class=\"btn\" data-act=\"addseason\">Anlegen</button></div><label class=\"row small\" style=\"gap:8px;margin-top:10px;cursor:pointer\"><input type=\"checkbox\" id=\"ssSpecial\"> Einmaliges Event an einem Tag (z. B. Kurzfilmfestival), ohne Wochen</label><div class=\"mute small\" style=\"margin-top:8px\">Die Mitglieder der letzten Staffel werden übernommen. Danach kannst du oben pro Person „dabei“ umschalten. Bei einem Event gilt das Datum als Tag des Events und die Mitglieder tragen ihre Filme ohne Wochenzuordnung ein.</div><div id=\"ssHint\"></div></div>";
-  if (season) h += '<div class="row" style="margin-top:10px"><button class="btn alt sm" data-act="toggleclose" data-season="' + season.id + '">' + esc(season.name) + (season.closed ? " wieder öffnen" : " abschließen (Bewertungen sperren)") + "</button>" + seasonActs(season) + "</div>";
+  h += '</div></div><div class="card lz">';
+  let st = "<div class=\"row\"><input type=\"text\" id=\"ssName\" aria-label=\"Name der neuen Staffel\" placeholder=\"Name, z. B. S25\" value=\"" + esc(nextSeasonName()) + "\" style=\"max-width:150px\"><input type=\"date\" id=\"ssStart\" aria-label=\"Startdatum\" value=\"" + seasonStart() + "\" style=\"max-width:170px\"><button class=\"btn\" data-act=\"addseason\">Anlegen</button></div><label class=\"row small\" style=\"gap:8px;margin-top:10px;cursor:pointer\"><input type=\"checkbox\" id=\"ssSpecial\"> Einmaliges Event an einem Tag (z. B. Kurzfilmfestival), ohne Wochen</label><div class=\"mute small\" style=\"margin-top:8px\">Die Mitglieder der letzten Staffel werden übernommen. Danach kannst du oben pro Person „dabei“ umschalten. Bei einem Event gilt das Datum als Tag des Events und die Mitglieder tragen ihre Filme ohne Wochenzuordnung ein.</div><div id=\"ssHint\"></div>";
+  if (season) st += '<div class="row sub"><button class="btn alt sm" data-act="toggleclose" data-season="' + season.id + '">' + esc(season.name) + (season.closed ? " wieder öffnen" : " abschließen (Bewertungen sperren)") + "</button>" + seasonActs(season) + "</div>";
 
   const unmatchedFilms = d.films.filter((f) => !f.tmdb_id);
   const unmatchedList = unmatchedFilms.length ? '<div class="mute small" style="margin-top:12px">TMDB findet diese Filme nicht. Anklicken und von Hand suchen:</div><div class="row" style="margin-top:8px;gap:6px">' + unmatchedFilms.slice(0, 40).map((f) => '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">' + esc(f.title) + (f.year ? " (" + f.year + ")" : "") + "</button>").join("") + "</div>" : "";
-  h += discordStatusCard(d).replace("<h2>", '<h2 id="a-dc">');
-  h += ratingLogCard().replace("<h2>", '<h2 id="a-pr">');
-  h += auditCard();
-  h += privacyCard(d);
-  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + freshInfo(d) + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">' + (S.master || S.me.id === S.owner ? "Die JSON-Datei enthält alles und dient als Backup, auch vorab eingetragene Filme und den Gast-Link." : "Vorab eingetragene Filme, Gast-Link und Protokolle stehen nur im Backup an Discord.") + ' Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
-  return h;
+  const lt = S.logtab === "a" ? "a" : "r";
+  h += sect("Staffeln", st, "a-st") + sect("Gast-Link", guestLinkCard(d), "a-gl", "Nur lesen");
+  h += sect("Discord", discordStatusCard(d) + '<div class="row sub"><button class="btn alt sm" data-act="backup">Backup an Discord</button><button class="btn alt sm" data-act="remind">Erinnerung testen</button><button class="btn alt sm" data-act="alerttest">Warnung testen</button></div><label class="row small sub" style="gap:10px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + "><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label>", "a-dc");
+  h += sect("Protokolle", '<div class="chips logtab" role="group" aria-label="Protokoll wählen">' + [["r", "Bewertungen"], ["a", "Änderungen"]].map((x) => '<button type="button" class="fchip' + (lt === x[0] ? " on" : "") + '" data-act="logtab" data-v="' + x[0] + '" aria-pressed="' + (lt === x[0]) + '">' + x[1] + "</button>").join("") + "</div>" + (lt === "a" ? auditCard() : ratingLogCard()), "a-pr");
+  h += sect("Datenschutz", privacyCard(d), "a-ds");
+  h += sect("Daten", '<div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + freshInfo(d) + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button></div>' + '<div class="mute small" style="margin-top:8px">' + (S.master || S.me.id === S.owner ? "Die JSON-Datei enthält alles und dient als Backup, auch vorab eingetragene Filme und den Gast-Link." : "Vorab eingetragene Filme, Gast-Link und Protokolle stehen nur im Backup an Discord.") + ' Einspielen darf nur der Super-Admin.</div>', "a-dt");
+  return h + "</div>";
 }
 const GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>';
 const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>';
@@ -6048,35 +6155,6 @@ function nextSeasonName() {
   return "S" + ((nums.length ? Math.max(...nums) : 0) + 1);
 }
 
-const FOLD_OPEN = new Set(["Notenverteilung", "Ø pro Staffel"]);
-function foldKey(det) { const sm = det.querySelector(":scope > summary"); return sm ? sm.textContent.replace(/\s*\(\d+\)\s*$/, "").replace(/ von .*$/i, "").trim() : ""; }
-function makeFoldable(root) {
-  root.querySelectorAll(".card").forEach((card) => {
-    if (card.tagName === "DETAILS" || card.closest("details")) return;
-    const h3 = card.firstElementChild;
-    if (!h3 || h3.tagName !== "H3") return;
-    const det = document.createElement("details");
-    det.className = card.className + " picks";
-    det.setAttribute("style", card.getAttribute("style") || "");
-    const sm = document.createElement("summary");
-    sm.appendChild(h3);
-    det.appendChild(sm);
-    while (card.firstChild) det.appendChild(card.firstChild);
-    card.replaceWith(det);
-  });
-  root.querySelectorAll("details.picks").forEach((det) => {
-    const sm = det.querySelector(":scope > summary");
-    if (sm && !sm.querySelector("h3")) {
-      const h3 = document.createElement("h3");
-      h3.style.margin = "0";
-      while (sm.firstChild) h3.appendChild(sm.firstChild);
-      sm.appendChild(h3);
-    }
-    const fk = foldKey(det), fv = S.fold[fk];
-    det.open = fv === undefined ? FOLD_OPEN.has(fk) : fv !== true;
-  });
-}
-
 function viewKey() { return S.route + ":" + (S.route === "compare" ? "" : S.param || ""); }
 function viewNow() {
   const r = S.route;
@@ -6124,13 +6202,13 @@ function render() {
   PIO.disconnect();
   wirePosters([view]);
   view.querySelectorAll(".extr").forEach((bx) => loadExt(+bx.dataset.fid, bx));
-  if (r === "member") makeFoldable(view);
   if (r === "profile") bindAvatarInput();
   if (r === "admin") dragArm($(".mord", view));
   if (r === "archive") archSave();
   if (vk && same) focusBack(vk, null, view);
   window.scrollTo(0, scroll);
   if (r === "home") { weekCenter(false); homeCast(); artSync(); homeFeed(); }
+  if (r === "member") shelfStart();
   applyPresence();
 }
 
@@ -6553,7 +6631,7 @@ window.addEventListener("message", (e) => {
 });
 function addonCard() {
   if (S.viewer || isMobileDevice()) return "";
-  return '<h2>Browser-Erweiterung</h2><div class="card"><div class="row"><span class="mute small" style="flex:1;min-width:200px">' + (ADDON.on ? "Verbunden. Zeigt" : "Zeigt") + ' auf Letterboxd, Rotten Tomatoes und IMDb, ob ein Film schon im Club lief.</span><a class="btn alt sm" href="addon/" style="text-decoration:none">' + (ADDON.on ? "Mehr dazu" : "Ansehen und installieren") + "</a></div></div>";
+  return sect("Browser-Erweiterung", '<div class="row"><span class="mute small" style="flex:1;min-width:200px">' + (ADDON.on ? "Verbunden. Zeigt" : "Zeigt") + ' auf Letterboxd, Rotten Tomatoes und IMDb, ob ein Film schon im Club lief.</span><a class="btn alt sm" href="addon/" style="text-decoration:none">' + (ADDON.on ? "Mehr dazu" : "Ansehen und installieren") + "</a></div>");
 }
 
 const filmCard = (x, i) => '<button data-i="' + i + '"><div class="poster' + (x.poster ? " ld vis" : "") + '" style="border-radius:0">' + (x.poster ? '<img src="' + IMG + "w185" + x.poster + '" alt="' + esc(x.title) + '">' : phHtml(x.title)) + '</div><div class="cap"><b>' + esc(x.title) + "</b>" + (x.year || "") + (x.type === "tv" ? " · Serie" : "") + "</div></button>";
@@ -6977,7 +7055,7 @@ const H = {
     else rateUndo(fid, mid, null, false, "Bewertung von " + S.m.get(mid).name + " gelöscht.");
     if ($("#admS", el)) $("#admS", el).value = "";
   },
-  castgo: (t) => { const c = $(".cast", t.parentNode); c.scrollBy({ left: +t.dataset.d * Math.max(208, c.clientWidth - 148), behavior: fxOff() ? "auto" : "smooth" }); },
+  castgo: (t) => { const c = $(".cast", t.parentNode); c.scrollBy({ left: +t.dataset.d * (t.closest(".mrail") ? c.clientWidth + 16 : Math.max(208, c.clientWidth - 148)), behavior: fxOff() ? "auto" : "smooth" }); },
   castq: (t) => {
     const el = t.closest(".overlay"), f = el && S.fm.get(+el.dataset.film);
     archJump({ q: t.dataset.n, fmt: f && f.sp ? "all" : S.f.fmt });
@@ -7016,7 +7094,9 @@ const H = {
   distfilter: (t) => archJump({ rb: t.dataset.m, rs: t.dataset.s }),
   logout: async () => { undoFlush(); await UNDO.q; addonDrop(); moreDrop(); navDrop(); LS.del("wk_code"); LS.del("wk_pass"); S.code = ""; S.data = null; $("#view").innerHTML = ""; const ob = $("#online"); ob.hidden = true; ob.dataset.key = ""; showLogin("Abgemeldet."); },
   retry: () => bootSafe(),
-  kflip: (t) => { S.kflip = S.kflip || {}; const k = t.dataset.k; S.kflip[k] = !S.kflip[k]; t.classList.toggle("back", S.kflip[k]); t.setAttribute("aria-pressed", String(S.kflip[k])); t.title = "Antippen für " + (S.kflip[k] ? "die Ansicht" : "die Zahlen"); },
+  mtab: (t) => shelfTab(t),
+  mjump: (t) => shelfJump(t),
+  logtab: (t) => { S.logtab = t.dataset.v; render(); },
   member: (t, e) => { e.stopPropagation(); closeAll(); location.hash = "#/user/" + memberSlug(S.m.get(+t.dataset.id)); },
   shopen: (t) => { closeOverlay(t.closest(".overlay")); openFilm(+t.dataset.id); },
   shsearch: (t) => {
@@ -7544,11 +7624,6 @@ document.addEventListener("keydown", (e) => {
   goFilm(el, e.key === "ArrowRight" ? 1 : -1);
 });
 
-document.addEventListener("toggle", (e) => {
-  const det = e.target;
-  if (det && det.tagName === "DETAILS" && det.classList.contains("picks") && det.closest("#view")) S.fold[foldKey(det)] = !det.open;
-}, true);
-
 const running = new Set();
 function ariaSync() {
   document.querySelectorAll(".fchip,.seg button").forEach((n) => { const v = String(n.classList.contains("on")); if (n.getAttribute("aria-pressed") !== v) n.setAttribute("aria-pressed", v); });
@@ -7561,7 +7636,7 @@ function ariaSync() {
 }
 let domQ = 0;
 const GIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); GIO.unobserve(e.target); } }), { threshold: 0.3 });
-function chartSync() { document.querySelectorAll(":is(.chartwrap,.bars,div.sc,.tseg,.pb):not(.go)").forEach((n) => GIO.observe(n)); }
+function chartSync() { document.querySelectorAll(":is(.chartwrap,.bars):not(.go)").forEach((n) => GIO.observe(n)); }
 new MutationObserver(() => { if (!domQ) domQ = requestAnimationFrame(() => { domQ = 0; ariaSync(); gyroSync(); chartSync(); }); }).observe(document.body, { childList: true, subtree: true });
 const peekTimers = new WeakMap();
 function peekHost(el) { return el && el.closest ? el.closest(".pw:has(.sec), td.sec, .bar2.sec") : null; }
