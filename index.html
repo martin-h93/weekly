@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.10">
+<meta name="build" content="2026.12.25.11">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -184,12 +184,7 @@ table.sheet tr:last-child td{border-bottom:0}
 .mrow input[type=text]{width:140px;padding:6px 9px}
 .mrow>.pres{display:inline-block;visibility:hidden}
 .mrow>.pres.on,.mrow>.pres.idle{visibility:visible}
-.mrow .mnm{display:flex;flex-direction:column;gap:2px;flex:none}
 .mrow .mrole{font-size:.68rem;line-height:1.1;min-height:.75rem;padding-left:4px}
-.mrow .mid{display:flex;align-items:center;gap:6px;margin-left:auto;width:176px;flex:none}
-.mrow .mbt [data-act=mrole]{min-width:136px;justify-content:center;text-align:center}
-.mrow .mbt{display:flex;align-items:center;gap:5px;flex:none}
-@media(max-width:1100px){.mrow .mid{margin-left:0;width:auto}.mrow .mbt{flex-wrap:wrap;flex:1 1 100%;min-width:0}.mrow .mbt>[aria-hidden]{display:none}}
 .sw{position:relative;width:44px;height:26px;flex:none}
 .sw input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;transition:background .15s}
@@ -1306,6 +1301,60 @@ table.sheet th.gcol .gtag{opacity:1;font-weight:700}
 .fwide .fme h3,.fwide .fwo h3{margin-top:18px}
 .fwide .fav{margin-top:18px}
 .fwide .fme .rate10{max-width:none}
+.ajump{margin:2px 0 6px}
+#view h2[id^=a-]{scroll-margin-top:84px}
+.madd{margin-bottom:12px}
+.madd>.row+.row{margin-top:12px;gap:8px 22px;min-height:1.5rem}
+.madd #nmName{flex:1 1 180px;max-width:260px}
+#nmSeasonBox{gap:8px;cursor:pointer}
+#nmSeasonBox[hidden]{display:none}
+.mlist{padding:0}
+.mlhd{gap:8px 16px;padding:12px 16px}
+.mlhd select{width:auto;max-width:240px;font-size:1rem}
+#view .mlist .mrow{position:relative;gap:12px;margin:0;padding:7px 16px 7px 8px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel);flex-wrap:nowrap;animation:none}
+.mlist .mrow:last-child{border-radius:0 0 13px 13px}
+.mlist .mrow input[type=text]{width:290px;border-color:transparent;background:transparent;font-weight:600;text-overflow:ellipsis}
+.mlist .mrow input[type=text]:is(:hover,:focus){border-color:var(--line);background:var(--field)}
+.mlist .mrow input[type=color]{width:34px;height:30px;flex:none}
+.mlist .mrow .mrole{font-size:.82rem;padding:0;min-height:0;white-space:nowrap}
+.mlist .mrow .dot{width:20px;height:20px;margin:0 7px}
+.mnl{padding-left:10px}
+.msub{padding:12px 16px 8px 52px;border-top:1px solid var(--line)}
+.mdab{gap:8px;flex:none}
+.mgrip{display:grid;place-items:center;flex:none;width:28px;height:36px;color:var(--mute);border-radius:8px}
+button.mgrip{cursor:grab;touch-action:none}
+button.mgrip:hover{color:var(--text)}
+.mgrip svg,.mmore svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.mmore{flex:none;width:40px;justify-content:center;padding-inline:0}
+.mord.drag{user-select:none}
+.mord.drag .mrow{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#view .mord .mrow.held{z-index:2;transition:none;background:var(--panel2);cursor:grabbing}
+.mord.drag button.mgrip{cursor:grabbing}
+.mpop{position:fixed;z-index:90;display:flex;flex-direction:column;min-width:210px;padding:6px;border-radius:12px;background:var(--panel2);border:1px solid var(--pl);color:var(--pt);opacity:0;transform:translateY(-6px);transition:opacity .15s,transform .15s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mpop.up{transform:translateY(6px)}
+.mpop.in{opacity:1;transform:none}
+.mpop button{padding:10px 12px;border-radius:8px;text-align:left;font-size:.92rem;font-weight:600;color:inherit}
+.mpop button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--pt) 10%,transparent)}
+.mpop button.bad{color:#f0a08a}
+html[data-theme=light] .mpop button.bad{color:#a1361b}
+@media(max-width:700px){
+#view .mlist .mrow{gap:8px;padding:6px 10px 6px 2px}
+.mlist .mrow input[type=text]{width:auto;flex:1 1 90px;min-width:70px;padding-inline:6px}
+.mlist .mrow .spacer{display:none}
+.mlist .mrow:not(:has(input[type=text])) .spacer{display:block}
+.mlist .mrow .mrole{font-size:.74rem;white-space:normal;max-width:76px;line-height:1.15}
+.mlist .pres{display:none}
+.mdab>.mute{display:none}
+.msub{padding-left:38px}
+#view .mlist .mlong{flex-wrap:wrap}
+.mlist .mlong input[type=text]{flex:1 1 calc(100% - 100px);padding-inline:4px}
+.mlist .mlong .mrole{max-width:none;margin-left:78px}
+.mlist .mlong:not(#x) .spacer{display:block}
+.ajump{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}
+}
+#view .mlist{padding:0;overflow:clip}
+.ajump .fchip{flex:none;white-space:nowrap}
+.ajump{align-items:center}
 @media(min-width:1100px){
 .fwide .sheetbox{max-width:1120px;padding:22px 26px 34px}
 .fwide .fgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 40px;align-items:start}
@@ -2490,7 +2539,7 @@ function applyPresence() {
 let beats = 0;
 async function softRefresh(force) {
   if (!S.data || stack.some((el) => !el.dataset.film)) return;
-  if (S.route === "admin" && $("#nmName") && ($("#nmName").value || (document.activeElement && document.activeElement.closest("#view input, #view select")))) return;
+  if (S.route === "admin" && $("#nmName") && (DRAG.on || MENU.el || $("#nmName").value || (document.activeElement && document.activeElement.closest("#view input, #view select")))) return;
   if (!force && Date.now() - (S.lastRefresh || 0) < 20000) return;
   S.lastRefresh = Date.now();
   try {
@@ -2556,7 +2605,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.10", d: "25.12.2026", items: [
+  { v: "2026.12.25.11", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -3223,7 +3272,7 @@ function ask(o) {
     el.classList.add("ask");
     el.done = () => ok(yes);
     $("#askY", el).onclick = () => { yes = true; closeOverlay(el); };
-    $("#askN", el).onclick = () => closeOverlay(el);
+    $("#askN", el).onclick = () => { yes = o.nv || false; closeOverlay(el); };
   });
 }
 function askCode(name) { return ask({ t: "Neuen Zugangscode für " + name + " erzeugen?", s: "Der alte Code funktioniert danach nicht mehr.", y: "Neuen Code erzeugen" }); }
@@ -5645,56 +5694,164 @@ function discordStatusCard(d) {
   return '<h2>Discord-Status</h2><div class="card">' + statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Monatliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup am 1. des Monats.</div></div>';
 }
 
+function memberRow(m, x) {
+  const boss = m.id === S.owner, lock = boss && !S.master && S.me.id !== S.owner ? " disabled" : "", nm = esc(m.name);
+  const tag = [boss ? "★ Super-Admin" : m.role === "admin" ? "Admin" : m.role === "guest" ? "Gast" : "", m.has_code || m.role === "admin" ? "" : "Code fehlt"].filter(Boolean).join(" · ");
+  return '<div class="mrow' + (m.name.length > 12 ? " mlong" : "") + '" data-mid="' + m.id + '">' + (x.on && x.many ? '<button class="mgrip" type="button" data-grip="' + m.id + '" title="Ziehen oder Pfeiltasten" aria-label="' + nm + ", Platz " + (x.i + 1) + ', mit Pfeiltasten verschieben">' + GRIP + "</button>" : '<span class="mgrip"></span>') + '<span class="pres" data-pid="' + m.id + '"></span><input type="color" value="' + esc(m.color0 || m.color) + '" data-act="mcolor"' + lock + ' data-id="' + m.id + '" aria-label="Farbe von ' + nm + '"><input type="text" maxlength="30" value="' + nm + '" data-act="mname"' + lock + ' data-id="' + m.id + '" aria-label="Name von ' + nm + '"><span class="mute mrole">' + tag + '</span><span class="spacer"></span>' + (x.season ? '<label class="row small mdab"><span class="mute">dabei</span><span class="sw"><input type="checkbox" data-act="smtoggle" data-id="' + m.id + '" aria-label="' + nm + " in " + esc(x.season.name) + ' dabei"' + (x.on ? " checked" : "") + "><i></i></span></label>" : "") + (lock ? '<span class="mmore"></span>' : '<button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + nm + '" title="Mehr">' + DOTS + "</button>") + "</div>";
+}
+function memberBlank(m) { return !S.data.films.some((f) => f.picked_by === m.id) && !S.data.ratings.some((r) => r[1] === m.id) && !(S.data.ahead || []).some((a) => a.m === m.id); }
+function memberMenu(m) {
+  const l = [["mcode", "Neuer Code"]];
+  l.push(["mrole", m.role === "admin" ? "Adminrechte entziehen" : "Zum Admin machen"]);
+  if (m.role !== "admin") l.push(["mguest", m.role === "guest" ? "Zum Mitglied machen" : "Zum Gast machen"]);
+  if (m.avatar) l.push(["avremove", "Profilbild entfernen"]);
+  if (m.id !== S.me.id && !lastAdmin(m)) l.push(memberBlank(m) ? ["mdel", "Löschen", 1] : ["mdeact", "Deaktivieren", 1]);
+  return l;
+}
 function viewAdmin() {
   if (!S.admin) return '<div class="err">Nur für Admins.</div>';
   const d = S.data;
   const season = S.adminSeason ? S.sn.get(S.adminSeason) : activeSeason();
   S.adminSeason = season ? season.id : null;
   const missing = d.members.filter((m) => m.active && !m.has_code && m.role !== "admin");
-  let h = "<h1>Admin</h1>";
-  if (!d.seasons.length) {
-    h += '<div class="card"><h3 style="margin-top:0">Altdaten importieren</h3><div class="mute small" style="margin-bottom:10px">Wähle die Datei <b>seed.json</b>, die ich dir mitgeschickt habe. Sie enthält alle Staffeln, Filme, Bewertungen und Picks aus deiner Excel-Datei.</div><input type="file" id="seedFile" accept="application/json"><div id="impOut"></div></div>';
-  }
-  h += "<h2>Mitglieder</h2>";
-  if (missing.length) h += '<div class="note">' + missing.length + ' Mitglied(er) haben noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
-  h += '<div class="card" style="margin-bottom:12px"><div class="row"><input type="text" id="nmName" aria-label="Name des neuen Mitglieds" placeholder="Neues Mitglied, Name" style="max-width:210px"><input type="color" id="nmColor" aria-label="Farbe des neuen Mitglieds" value="' + (S.nmc = S.nmc || randomColor()) + '"><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmSeason"' + (season && !season.closed ? " checked" : "") + '> in ' + esc(season ? season.name : "–") + ' aufnehmen</label><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="nmGuest"> als Gast</label><label class="row small" style="gap:6px;cursor:pointer" title="Nur lesen, kann nichts bewerten oder eintragen"><input type="checkbox" id="nmViewer"> nur lesen</label><button class="btn" data-act="addmember">Hinzufügen</button></div></div>';
-  const active = d.members.filter((m) => m.active);
-  h += '<div class="row small" style="margin-bottom:8px"><span class="mute">Dabei in Staffel:</span><select id="admSeason" aria-label="Staffel" style="max-width:200px;font-size:16px">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select></div>";
-  const order = season ? (S.sm.get(season.id) || []) : [];
-  const sorted = active.slice().sort((a, b) => {
-    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
-    if (ia === -1 && ib === -1) return a.id - b.id;
-    if (ia === -1) return 1;
-    if (ib === -1) return -1;
-    return ia - ib;
-  });
-  sorted.forEach((m) => {
-    const inS = season && order.includes(m.id);
-    const pos = order.indexOf(m.id);
-    const boss = m.id === S.owner, lock = boss && !S.master && S.me.id !== S.owner ? " disabled" : "";
-    h += '<div class="mrow" data-mid="' + m.id + '"><span class="pres" data-pid="' + m.id + '"></span><input type="color" value="' + esc(m.color0 || m.color) + '" data-act="mcolor"' + lock + ' data-id="' + m.id + '" aria-label="Farbe von ' + esc(m.name) + '"><span class="mnm"><input type="text" value="' + esc(m.name) + '" data-act="mname"' + lock + ' data-id="' + m.id + '" aria-label="Name von ' + esc(m.name) + '"><span class="mute mrole">' + (boss ? "★ Super-Admin" : m.role === "admin" ? "Admin" : m.role === "guest" ? "Gast" : "") + (m.has_code || m.role === "admin" ? "" : " · Code fehlt") + '</span></span><span class="mid">';
-    if (season) h += '<label class="row small" style="gap:8px"><span class="mute">dabei</span><span class="sw"><input type="checkbox" data-act="smtoggle" data-id="' + m.id + '" aria-label="' + esc(m.name) + ' in dieser Staffel dabei"' + (inS ? " checked" : "") + "><i></i></span></label>" + (inS ? '<button class="btn alt sm" data-act="mup" data-id="' + m.id + '" aria-label="' + esc(m.name) + ' nach oben"' + (pos === 0 ? " disabled" : "") + '>↑</button><button class="btn alt sm" data-act="mdown" data-id="' + m.id + '" aria-label="' + esc(m.name) + ' nach unten"' + (pos === order.length - 1 ? " disabled" : "") + ">↓</button>" : "");
-    h += "</span>";
-    h += lock ? "</div>" : '<span class="mbt">' + (m.avatar ? '<button class="btn alt sm" data-act="avremove" data-id="' + m.id + '" title="Profilbild entfernen">Bild ✕</button>' : '<button class="btn alt sm" disabled tabindex="-1" aria-hidden="true" style="visibility:hidden">Bild ✕</button>') + '<button class="btn alt sm" data-act="mcode" data-id="' + m.id + '">Neuer Code</button><button class="btn alt sm" data-act="mrole" data-id="' + m.id + '">' + (m.role === "admin" ? "Admin entziehen" : "Zum Admin") + "</button>" + (m.role === "admin" ? '<button class="btn alt sm" disabled tabindex="-1" aria-hidden="true" style="visibility:hidden">Zum Gast</button>' : '<button class="btn alt sm" data-act="mguest" data-id="' + m.id + '" title="Gäste bewerten mit, kommen aber nicht in der Pick-Reihenfolge vor">' + (m.role === "guest" ? "Zum Mitglied" : "Zum Gast") + "</button>") + '<button class="btn alt sm" data-act="mdeact" data-id="' + m.id + '"' + (m.id === S.me.id ? " disabled" : "") + '>Deaktivieren</button><button class="btn danger sm" data-act="mdel" data-id="' + m.id + '">Löschen</button></span></div>';
-  });
-  const former = d.members.filter((m) => !m.active);
-  if (former.length) h += '<h3>Ehemalige</h3>' + former.map((m) => '<div class="mrow off" data-mid="' + m.id + '">' + mchip(m) + '<span class="spacer"></span><span class="mute small">' + (m.role === "guest" ? "Gast" : "") + (m.has_code ? "" : " Code fehlt") + '</span><button class="btn alt sm" data-act="mreact" data-id="' + m.id + '">Wieder aktivieren</button></div>').join("");
-  const viewers = d.viewers || [];
-  if (viewers.length) h += '<h3>Zuschauer (nur lesen)</h3>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="dot" style="background:' + esc(m.color) + '"></span><span style="font-weight:600">' + esc(m.name) + '</span>' + (m.has_code ? "" : '<span class="mute small"> · Code fehlt</span>') + '<span class="spacer"></span><button class="btn alt sm" data-act="vcode" data-id="' + m.id + '">Neuer Code</button><button class="btn alt sm" data-act="vmember" data-id="' + m.id + '">Zum Mitglied</button><button class="btn danger sm" data-act="vdel" data-id="' + m.id + '">Löschen</button></div>').join("");
-  h += '<div class="mute small" style="margin-top:6px">Dabei: spielt in dieser Staffel mit, ab dem laufenden Film. Die Pfeile legen die Reihenfolge der Picks fest. Deaktivieren sperrt den Zugang, die Daten bleiben. Gäste bewerten mit, sind aber nicht an der Reihe.</div>';
-
-  h += guestLinkCard(d);
-  h += "<h2>Staffeln</h2><div class=\"card\"><div class=\"row\"><input type=\"text\" id=\"ssName\" aria-label=\"Name der neuen Staffel\" placeholder=\"Name, z. B. S25\" value=\"" + esc(nextSeasonName()) + "\" style=\"max-width:150px\"><input type=\"date\" id=\"ssStart\" aria-label=\"Startdatum\" value=\"" + seasonStart() + "\" style=\"max-width:170px\"><button class=\"btn\" data-act=\"addseason\">Anlegen</button></div><label class=\"row small\" style=\"gap:8px;margin-top:10px;cursor:pointer\"><input type=\"checkbox\" id=\"ssSpecial\"> Einmaliges Event an einem Tag (z. B. Kurzfilmfestival), ohne Wochen</label><div class=\"mute small\" style=\"margin-top:8px\">Die Mitglieder der letzten Staffel werden übernommen. Danach kannst du oben pro Mitglied „dabei“ umschalten. Bei einem Event gilt das Datum als Tag des Events und die Mitglieder tragen ihre Filme ohne Wochenzuordnung ein.</div><div id=\"ssHint\"></div></div>";
+  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-gl", "Gast-Link"], ["a-st", "Staffeln"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
+  if (!d.seasons.length) h += '<div class="card"><h3 style="margin-top:0">Altdaten importieren</h3><div class="mute small" style="margin-bottom:10px">Wähle die Datei <b>seed.json</b>, die ich dir mitgeschickt habe. Sie enthält alle Staffeln, Filme, Bewertungen und Picks aus deiner Excel-Datei.</div><input type="file" id="seedFile" accept="application/json"><div id="impOut"></div></div>';
+  h += '<h2 id="a-mi">Mitglieder</h2>';
+  if (missing.length) h += '<div class="note">' + (missing.length === 1 ? "Ein Mitglied hat" : missing.length + " Mitglieder haben") + ' noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
+  const kind = S.nmKind || "member";
+  h += '<div class="card madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
+  const active = d.members.filter((m) => m.active), order = season ? (S.sm.get(season.id) || []) : [];
+  const inn = order.map((id) => S.m.get(id)).filter((m) => m && m.active), out = active.filter((m) => !order.includes(m.id));
+  h += '<div class="card mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? "Am Griff ziehen ändert die Reihenfolge." : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
+  if (out.length) h += (inn.length ? '<div class="msub mute small">Nicht dabei</div>' : "") + out.map((m) => memberRow(m, { on: false, season })).join("");
+  const former = d.members.filter((m) => !m.active), viewers = d.viewers || [];
+  if (viewers.length) h += '<div class="msub mute small">Leser</div>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span><span class="dot" style="background:' + esc(m.color) + '"></span><b class="mnl">' + esc(m.name) + '</b><span class="mute mrole">' + (m.has_code ? "" : "Code fehlt") + '</span><span class="spacer"></span><button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + esc(m.name) + '" title="Mehr">' + DOTS + "</button></div>").join("");
+  if (former.length) h += '<div class="msub mute small">Ehemalige</div>' + former.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span>' + mchip(m) + '<span class="mute mrole">' + [m.role === "guest" ? "Gast" : "", m.has_code ? "" : "Code fehlt"].filter(Boolean).join(" · ") + '</span><span class="spacer"></span><button class="btn alt sm" data-act="mreact" data-id="' + m.id + '">Wieder aktivieren</button></div>').join("");
+  h += "</div>" + guestLinkCard(d).replace("<h2>", '<h2 id="a-gl">');
+  h += "<h2 id=\"a-st\">Staffeln</h2><div class=\"card\"><div class=\"row\"><input type=\"text\" id=\"ssName\" aria-label=\"Name der neuen Staffel\" placeholder=\"Name, z. B. S25\" value=\"" + esc(nextSeasonName()) + "\" style=\"max-width:150px\"><input type=\"date\" id=\"ssStart\" aria-label=\"Startdatum\" value=\"" + seasonStart() + "\" style=\"max-width:170px\"><button class=\"btn\" data-act=\"addseason\">Anlegen</button></div><label class=\"row small\" style=\"gap:8px;margin-top:10px;cursor:pointer\"><input type=\"checkbox\" id=\"ssSpecial\"> Einmaliges Event an einem Tag (z. B. Kurzfilmfestival), ohne Wochen</label><div class=\"mute small\" style=\"margin-top:8px\">Die Mitglieder der letzten Staffel werden übernommen. Danach kannst du oben pro Person „dabei“ umschalten. Bei einem Event gilt das Datum als Tag des Events und die Mitglieder tragen ihre Filme ohne Wochenzuordnung ein.</div><div id=\"ssHint\"></div></div>";
   if (season) h += '<div class="row" style="margin-top:10px"><button class="btn alt sm" data-act="toggleclose" data-season="' + season.id + '">' + esc(season.name) + (season.closed ? " wieder öffnen" : " abschließen (Bewertungen sperren)") + "</button>" + seasonActs(season) + "</div>";
 
   const unmatchedFilms = d.films.filter((f) => !f.tmdb_id);
   const unmatchedList = unmatchedFilms.length ? '<div class="mute small" style="margin-top:12px">TMDB findet diese Filme nicht. Anklicken und von Hand suchen:</div><div class="row" style="margin-top:8px;gap:6px">' + unmatchedFilms.slice(0, 40).map((f) => '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">' + esc(f.title) + (f.year ? " (" + f.year + ")" : "") + "</button>").join("") + "</div>" : "";
-  h += discordStatusCard(d);
-  h += ratingLogCard();
+  h += discordStatusCard(d).replace("<h2>", '<h2 id="a-dc">');
+  h += ratingLogCard().replace("<h2>", '<h2 id="a-pr">');
   h += auditCard();
-  h += '<h2>Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">Die JSON-Datei enthält alles und dient als Backup. Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
+  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">Die JSON-Datei enthält alles und dient als Backup. Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
   return h;
 }
+const GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>';
+const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>';
+const NMKIND = [["member", "Mitglied", "Bewertet mit und ist mit eigenen Picks dran."], ["guest", "Gast", "Bewertet mit, ist aber nicht an der Reihe."], ["viewer", "Leser", "Sieht nur zu."]];
+const MENU = { el: null, by: null, y: 0 };
+function menuClose(back) {
+  const m = MENU.el, by = MENU.by;
+  if (!m) return;
+  MENU.el = MENU.by = null;
+  by.setAttribute("aria-expanded", "false");
+  m.classList.remove("in");
+  m.inert = true;
+  setTimeout(() => m.remove(), fxOff() ? 0 : 160);
+  if (back && by.isConnected) by.focus({ preventScroll: true });
+}
+function menuOpen(by, items, id) {
+  const same = MENU.by === by;
+  menuClose();
+  if (same) return;
+  const m = document.createElement("div"), r = by.getBoundingClientRect();
+  m.className = "mpop";
+  m.setAttribute("role", "menu");
+  m.innerHTML = items.map((x) => '<button type="button" role="menuitem" data-act="' + x[0] + '" data-id="' + id + '"' + (x[2] ? ' class="bad"' : "") + ">" + esc(x[1]) + "</button>").join("");
+  document.body.appendChild(m);
+  const h = m.offsetHeight, up = r.bottom + h + 12 > innerHeight - (innerWidth <= 1000 ? 70 : 0) && r.top - h > 12;
+  m.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px";
+  m.style.top = (up ? r.top - h - 6 : r.bottom + 6) + "px";
+  m.classList.toggle("up", up);
+  MENU.el = m;
+  MENU.by = by;
+  MENU.y = r.top;
+  by.setAttribute("aria-expanded", "true");
+  void m.offsetWidth;
+  m.classList.add("in");
+  m.addEventListener("click", () => setTimeout(() => menuClose(true), 0));
+  m.firstElementChild.focus({ preventScroll: true });
+}
+document.addEventListener("pointerdown", (e) => { if (MENU.el && !MENU.el.contains(e.target) && !MENU.by.contains(e.target)) menuClose(); }, true);
+["resize", "hashchange"].forEach((n) => window.addEventListener(n, () => menuClose()));
+window.addEventListener("scroll", () => { if (MENU.el && Math.abs(MENU.by.getBoundingClientRect().top - MENU.y) > 8) menuClose(); }, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (!MENU.el) return;
+  const l = [...MENU.el.children], i = l.indexOf(document.activeElement);
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); menuClose(true); }
+  else if (e.key === "Tab") menuClose(true);
+  else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); l[(i + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length].focus(); }
+}, true);
+const DRAG = { on: null };
+function dragMove(y) {
+  const g = DRAG.on;
+  if (!g) return;
+  g.y = y;
+  const dy = Math.max(g.tops[0] - g.tops[g.i], Math.min(g.tops[g.tops.length - 1] - g.tops[g.i], y + window.scrollY - g.y0));
+  let to = 0;
+  g.tops.forEach((t, k) => { if (Math.abs(g.tops[g.i] + dy - t) < Math.abs(g.tops[g.i] + dy - g.tops[to])) to = k; });
+  g.to = to;
+  g.rows.forEach((n, k) => { n.style.transform = k === g.i ? "translateY(" + dy + "px)" : k > g.i && k <= to ? "translateY(" + -g.h + "px)" : k < g.i && k >= to ? "translateY(" + g.h + "px)" : ""; });
+}
+function dragRoll() {
+  const g = DRAG.on;
+  if (!g) return;
+  const low = innerHeight - (innerWidth <= 1000 ? 130 : 70), v = g.y < 90 ? -9 : g.y > low ? 9 : 0;
+  if (v) { window.scrollBy(0, v); dragMove(g.y); }
+  g.raf = requestAnimationFrame(dragRoll);
+}
+function dragEnd(save) {
+  const g = DRAG.on;
+  if (!g) return;
+  DRAG.on = null;
+  cancelAnimationFrame(g.raf);
+  g.box.classList.remove("drag");
+  const ids = g.rows.map((n) => +n.dataset.mid), id = ids[g.i], moved = save && g.to !== g.i;
+  if (!moved) { g.rows.forEach((n) => { n.style.transform = ""; n.classList.remove("held"); }); return; }
+  ids.splice(g.i, 1);
+  ids.splice(g.to, 0, id);
+  const el = g.rows[g.i], at = g.rows[g.to];
+  g.rows.forEach((n) => { n.style.transition = "none"; n.style.transform = ""; n.classList.remove("held"); });
+  if (g.to > g.i) at.after(el); else at.before(el);
+  void g.box.offsetWidth;
+  g.rows.forEach((n) => { n.style.transition = ""; });
+  orderSave(ids, id);
+}
+async function orderSave(ids, id) {
+  const all = S.sm.get(S.adminSeason) || [], order = ids.concat(all.filter((x) => !ids.includes(x)));
+  await mutate("season_order", { season_id: S.adminSeason, order });
+  softThen(() => {
+    const n = document.querySelector('[data-grip="' + id + '"]');
+    if (n) { n.focus({ preventScroll: true }); say(S.m.get(id).name + ", Platz " + (order.indexOf(id) + 1)); }
+  });
+}
+document.addEventListener("pointerdown", (e) => {
+  const t = e.target.closest && e.target.closest("[data-grip]");
+  if (!t || e.button || DRAG.on) return;
+  e.preventDefault();
+  const box = t.closest(".mord"), rows = [...box.children], i = rows.indexOf(t.closest(".mrow")), tops = rows.map((n) => n.offsetTop);
+  DRAG.on = { box, rows, i, to: i, tops, h: rows.length > 1 ? tops[1] - tops[0] : 0, y0: e.clientY + window.scrollY, y: e.clientY, raf: 0 };
+  box.classList.add("drag");
+  rows[i].classList.add("held");
+  t.setPointerCapture(e.pointerId);
+  t.focus({ preventScroll: true });
+  dragRoll();
+});
+document.addEventListener("pointermove", (e) => { if (DRAG.on) dragMove(e.clientY); });
+document.addEventListener("pointerup", () => dragEnd(true));
+document.addEventListener("pointercancel", () => dragEnd(false));
+document.addEventListener("keydown", (e) => {
+  if (DRAG.on && e.key === "Escape") { e.stopPropagation(); dragEnd(false); return; }
+  const t = e.target.closest && e.target.closest("[data-grip]"), v = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+  if (t && v) { e.preventDefault(); moveMember(+t.dataset.grip, v); }
+  if (e.target.dataset && e.target.dataset.act === "mname") {
+    if (e.key === "Escape") { const m = S.m.get(+e.target.dataset.id); e.target.value = m ? m.name : ""; e.target.blur(); }
+    else if (e.key === "Enter") e.target.blur();
+  }
+}, true);
 
 function randomColor() {
   const h = Math.floor(Math.random() * 360);
@@ -6749,8 +6906,6 @@ const H = {
     });
   },
   smtoggle: async (t) => { await mutate("season_member", { season_id: S.adminSeason, member_id: +t.dataset.id, in: t.checked }); },
-  mup: (t) => moveMember(+t.dataset.id, -1),
-  mdown: (t) => moveMember(+t.dataset.id, 1),
   mcode: async (t) => {
     const m = S.m.get(+t.dataset.id);
     if (m.has_code && !(await askCode(m.name))) return;
@@ -6917,11 +7072,11 @@ const H = {
   },
   alerttest: async () => { try { await api("alert_test"); toast("Test-Meldung gesendet"); } catch (e) { toast(errText(e)); } },
   backup: async () => { try { await api("backup_discord"); toast("Backup gesendet"); } catch (e) { toast(errText(e)); } softRefresh(true); },
-  nudge: async (t) => {
-    t.disabled = true;
-    try { const r = await api("nudge", { film_id: +t.dataset.film }); toast(r.missing ? "Erinnerung an " + r.missing + " Mitglied(er) gesendet" : "Alle haben schon bewertet"); }
-    catch (e) { toast(errText(e)); }
-    t.disabled = false;
+  nudge: (t) => {
+    const f = S.fm.get(+t.dataset.film), r = S.r.get(f.id) || new Map(), n = (S.sm.get(f.season_id) || []).filter((id) => (S.m.get(id) || {}).active && !r.has(id)).length;
+    if (!n) { toast("Alle haben schon bewertet"); return; }
+    if (UNDO.list.some((u) => u.key === "n:" + f.id && !u.sent)) return;
+    undoable({ key: "n:" + f.id, msg: "Discord-Erinnerung an " + (n === 1 ? "eine Person" : n + " Personen") + " geht gleich raus.", action: "nudge", payload: { film_id: f.id }, apply: () => {} });
   },
   swapnext: (t) => {
     const season = S.sn.get(+t.dataset.season);
@@ -6941,7 +7096,23 @@ const H = {
     });
   },
   reveal: async (t) => { await mutate("reveal", { film_id: +t.dataset.film, revealed: t.dataset.on === "1" }, t.dataset.on === "1" ? "Bewertungen aufgedeckt" : "Bewertungen wieder verdeckt"); if (t.dataset.on === "1") fxConfetti(); stack.forEach((o) => { if (o.dataset.film) fillFilm(o, +o.dataset.film); }); },
-  avremove: async (t) => { await mutate("avatar", { id: +t.dataset.id, image: null }, "Profilbild entfernt"); },
+  avremove: (t) => {
+    const id = +t.dataset.id;
+    undoable({ msg: (id === S.me.id ? "Dein Profilbild" : "Das Profilbild von " + S.m.get(id).name) + " ist entfernt.", action: "avatar", payload: { id, image: null }, apply: (d) => { d.members.forEach((m) => { if (m.id === id) m.avatar = null; }); } });
+  },
+  ajump: (t) => { const n = document.getElementById(t.dataset.to); if (n) n.scrollIntoView({ behavior: fxOff() ? "auto" : "smooth", block: "start" }); },
+  mmenu: (t) => {
+    const id = +t.dataset.id, v = (S.data.viewers || []).some((x) => x.id === id);
+    menuOpen(t, v ? [["vcode", "Neuer Code"], ["vmember", "Zum Mitglied machen"], ["vdel", "Löschen", 1]] : memberMenu(S.m.get(id)), id);
+  },
+  nmkind: (t) => {
+    S.nmKind = t.dataset.v;
+    t.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === t));
+    $("#nmHint").textContent = NMKIND.find((x) => x[0] === S.nmKind)[2];
+    const b = $("#nmSeasonBox");
+    if (b) b.hidden = S.nmKind === "viewer";
+    ariaSync();
+  },
   pausetoggle: async (t) => { await mutate("reminder_pause", { paused: t.checked }, t.checked ? "Erinnerung pausiert" : "Erinnerung aktiv"); },
   remind: async () => { try { await api("remind_discord"); toast("Erinnerung gesendet"); } catch (e) { toast(errText(e)); } softRefresh(true); }
 };
@@ -6970,19 +7141,12 @@ async function nameSave(t) {
   if (bad || v === m.name) { t.value = m.name; if (bad) toast(bad); return; }
   if (!(await mutate("member_update", { id: m.id, name: v }))) { const n = document.querySelector('[data-act=mname][data-id="' + m.id + '"]'); if (n) n.value = m.name; }
 }
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || !e.target.dataset || e.target.dataset.act !== "mname") return;
-  const m = S.m.get(+e.target.dataset.id);
-  if (m) e.target.value = m.name;
-  e.target.blur();
-});
 async function moveMember(id, dir) {
-  const order = (S.sm.get(S.adminSeason) || []).slice();
-  const i = order.indexOf(id);
-  const j = i + dir;
-  if (i < 0 || j < 0 || j >= order.length) return;
+  const order = (S.sm.get(S.adminSeason) || []).filter((x) => (S.m.get(x) || {}).active), i = order.indexOf(id), j = i + dir;
+  if (i < 0 || j < 0 || j >= order.length || running.has("order")) return;
   [order[i], order[j]] = [order[j], order[i]];
-  await mutate("season_order", { season_id: S.adminSeason, order });
+  running.add("order");
+  await orderSave(order, id).finally(() => running.delete("order"));
 }
 
 H.rlload = () => loadRlog(1);
@@ -6995,11 +7159,15 @@ H.auditdreset = () => loadAudit(1, { df: "", dt: "" });
 H.addmember = async () => {
   const name = $("#nmName").value.trim();
   if (!name) { toast("Bitte einen Namen eingeben."); return; }
-  const viewer = $("#nmViewer") && $("#nmViewer").checked;
-  const seasonIds = !viewer && $("#nmSeason").checked && S.adminSeason ? [S.adminSeason] : [];
-  const nc = $("#nmColor").value;
-  S.nmc = "";
-  const r = await mutate("member_add", { name, color: nc, season_ids: seasonIds, role: viewer ? "viewer" : $("#nmGuest") && $("#nmGuest").checked ? "guest" : "member" });
+  const role = S.nmKind || "member", box = $("#nmSeason"), seasonIds = role !== "viewer" && box && box.checked && S.adminSeason ? [S.adminSeason] : [], nc = $("#nmColor").value;
+  const same = (m) => m.name.toLowerCase() === name.toLowerCase(), old = S.data.members.some((m) => m.active && same(m)) ? null : S.data.members.find((m) => !m.active && same(m));
+  if (old) {
+    const a = await ask({ t: old.name + " war schon einmal dabei", s: "Beim Reaktivieren sind alle Bewertungen und Picks wieder da.", y: "Wieder aktivieren", n: "Neue Person anlegen", nv: "neu" });
+    if (!a) return;
+    if (a === true) { $("#nmName").value = ""; await H.mreact({ dataset: { id: old.id } }); return; }
+  }
+  S.nmc = S.nmKind = "";
+  const r = await mutate("member_add", { name, color: nc, season_ids: seasonIds, role });
   if (r) showCode(name, r.code);
 };
 
