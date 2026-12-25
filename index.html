@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.5">
+<meta name="build" content="2026.12.25.6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2526,7 +2526,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.5", d: "25.12.2026", items: [
+  { v: "2026.12.25.6", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -5066,7 +5066,7 @@ function cmpChart(list, club, o) {
 function memPill(m, on, act) {
   return '<button type="button" class="fchip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-id="' + m.id + '"' + (on ? ' style="background:' + esc(m.color) + ";border-color:" + esc(m.color) + ";color:" + textOn(m.color) + '"' : "") + ">" + (m.avatar ? '<img class="mav" src="' + m.avatar + '" alt="">' : '<span class="cdt" style="background:' + esc(m.color) + '"></span>') + esc(m.name) + (m.active ? "" : " (ehem.)") + "</button>";
 }
-function trendIds() { return S.stats.um || fixedMembers().filter((m) => m.active).map((m) => m.id); }
+function trendIds() { return S.stats.um || (!S.viewer && isFixed(S.me) ? [S.me.id, 0] : [0]); }
 function trendMembers(sel) {
   const pool = fixedMembers().sort((a, b) => b.active - a.active), ids = trendIds(), list = pool.filter((m) => ids.includes(m.id)), club = ids.includes(0);
   const all = pool.filter((m) => m.active).every((m) => ids.includes(m.id));
