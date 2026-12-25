@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.4">
+<meta name="build" content="2026.12.25.5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -1282,6 +1282,8 @@ html[data-theme][data-fx=may4] .wm{text-shadow:1px 1px 0 #1c5bd8,2px 2px 0 #4db8
 .wpl h2{margin-bottom:.3rem}
 .wr .rate10{margin-top:8px}
 .wr .mute{margin-top:6px}
+table.sheet td.film{max-width:150px}
+table.sheet th,table.sheet td{padding-inline:7px}
 }
 </style>
 </head>
@@ -2524,7 +2526,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.4", d: "25.12.2026", items: [
+  { v: "2026.12.25.5", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -4770,25 +4772,27 @@ function viewSeason(id) {
   if (!s) return '<div class="err">Staffel nicht gefunden.</div>';
   const films = S.fs.get(s.id) || [];
   const ids = seasonCols(s, films);
-  const mem = ids.map((i) => S.m.get(i)).filter(Boolean);
+  const slim = innerWidth <= 760, mem = ids.map((i) => S.m.get(i)).filter(Boolean), put = (a, z) => (slim ? z + a : a + z);
+  if (slim) mem.sort((a, b) => (b.id === S.me.id) - (a.id === S.me.id));
   let h = '<div class="row"><a href="#/seasons" class="btn alt sm" style="text-decoration:none">‹ Staffeln</a><span class="spacer"></span>';
   if (s.kind === "special" && !s.closed && (S.admin || inSeason(s, S.me.id))) h += '<button class="btn sm" data-act="addfilm" data-season="' + s.id + '" style="margin-right:8px">Film eintragen</button>';
   if (S.admin) h += '<span class="row" style="gap:8px">' + seasonActs(s) + '<button class="btn alt sm" data-act="toggleclose" data-season="' + s.id + '">' + (s.closed ? "Wieder öffnen" : "Staffel abschließen") + "</button></span>";
   const sf = films.filter((f) => f.avg !== null);
   const sAvg = sf.length ? sf.reduce((x, f) => x + f.avg, 0) / sf.length : null;
   h += "</div><h1 style=\"margin-top:12px\">" + esc(seasonTitle(s)) + (s.closed ? ' <span class="lock mute">· abgeschlossen</span>' : "") + '</h1><div class="row" style="margin:-6px 0 12px;gap:8px;align-items:baseline"><span class="mute">Staffel-Ø</span><span class="big">' + fmtNum(sAvg) + '</span><span class="mute small">aus ' + sf.length + " " + (sf.length === 1 ? "Film" : "Filmen") + "</span></div>";
-  h += '<div class="tablewrap" tabindex="0" role="region" aria-label="Staffeltabelle"><table class="sheet"><thead><tr><th>' + (s.kind === "special" ? "Pick" : "Woche") + '</th><th style="text-align:left">Film</th>' + mem.map((m) => '<th class="link' + (m.role === "guest" ? " gcol" : "") + '" data-act="member" data-id="' + m.id + '" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '">' + esc(m.name) + gTag(m) + "</th>").join("") + "<th>Ø</th></tr></thead><tbody>";
+  h += '<div class="tablewrap" tabindex="0" role="region" aria-label="Staffeltabelle"><table class="sheet"><thead><tr><th>' + (s.kind === "special" ? "Pick" : "Woche") + '</th><th style="text-align:left">Film</th>' + put(mem.map((m) => '<th class="link' + (m.role === "guest" ? " gcol" : "") + '" data-act="member" data-id="' + m.id + '" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '">' + esc(m.name) + gTag(m) + "</th>").join(""), "<th>Ø</th>") + "</tr></thead><tbody>";
   films.forEach((f) => {
     const pk = S.m.get(f.picked_by);
     const r = S.r.get(f.id) || new Map();
-    h += "<tr><td class=\"wk\" style=\"background:" + (pk ? esc(pk.color) : "var(--panel2)") + ";color:" + (pk ? textOn(pk.color) : "var(--mute)") + '">' + esc(f.week_start ? fmtDay(f.week_start) : s.kind === "special" && pk ? pk.name : "") + '</td><td class="film" data-act="film" data-film="' + f.id + '">' + (f.crown ? "♕ " : "") + esc(f.title) + (f.year ? ' <span class="mute">(' + f.year + ")</span>" : "") + "</td>";
+    h += "<tr><td class=\"wk\" style=\"background:" + (pk ? esc(pk.color) : "var(--panel2)") + ";color:" + (pk ? textOn(pk.color) : "var(--mute)") + '">' + esc(f.week_start ? fmtDay(f.week_start) : s.kind === "special" && pk ? pk.name : "") + '</td><td class="film" data-act="film" data-film="' + f.id + '">' + (f.crown ? "♕ " : "") + esc(f.title) + (f.year && !slim ? ' <span class="mute">(' + f.year + ")</span>" : "") + "</td>";
+    let z = "";
     mem.forEach((m) => {
       const sc = r.get(m.id);
       const gc = m.role === "guest" ? " gcol" : "";
-      if (sc && f.hid && m.id !== S.me.id) h += '<td class="sc sec' + gc + '" style="--hb:' + heat(sc) + '"><span class="c">?</span><span class="o">' + sc + "</span></td>";
-      else h += '<td class="sc' + gc + '" style="' + (sc ? "background:" + heat(sc) + ";color:#fff" : "color:var(--mute)") + '">' + (sc || (dueIn(f, m.id) ? "–" : "")) + "</td>";
+      if (sc && f.hid && m.id !== S.me.id) z += '<td class="sc sec' + gc + '" style="--hb:' + heat(sc) + '"><span class="c">?</span><span class="o">' + sc + "</span></td>";
+      else z += '<td class="sc' + gc + '" style="' + (sc ? "background:" + heat(sc) + ";color:#fff" : "color:var(--mute)") + '">' + (sc || (dueIn(f, m.id) ? "–" : "")) + "</td>";
     });
-    h += '<td class="sc' + (f.hid ? " sec" : "") + '"' + (f.hid ? ' style="--hb:' + (f.peekAvg ? heat(f.peekAvg) : "transparent") + '"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span>" : ">" + fmtNum(f.avg)) + "</td></tr>";
+    h += put(z, '<td class="sc' + (f.hid ? " sec" : "") + '"' + (f.hid ? ' style="--hb:' + (f.peekAvg ? heat(f.peekAvg) : "transparent") + '"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span>" : ">" + fmtNum(f.avg)) + "</td>") + "</tr>";
   });
   if (s.kind === "season" && !s.closed) {
     const order = (S.sm.get(s.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest");
@@ -4806,7 +4810,7 @@ function viewSeason(id) {
         if (!pk) return;
         const wk = addDays(np.week, 7 * i);
         const pre = aheadOf(s.id, pk.id), later = aheadMay(pk.id) && (i > 0 || pre), canAdd = later || (i === 0 && (S.admin || pk.id === S.me.id));
-        h += '<tr class="ph"><td class="wk" style="background:' + esc(pk.color) + ";color:" + textOn(pk.color) + '">' + fmtDay(wk) + '</td><td class="film"' + (canAdd ? ' data-act="' + (later ? "addahead" : "addfilm") + '" data-season="' + s.id + '" data-m="' + pk.id + '" style="cursor:pointer"' : "") + ">" + (pre ? esc(pre.t) + ' <span class="mute">(noch verdeckt)</span>' : "Pick von " + esc(pk.name) + (canAdd ? " · eintragen" : "")) + "</td>" + mem.map((m) => '<td class="sc">' + (inSeason(s, m.id) ? "·" : "") + "</td>").join("") + '<td class="sc">·</td></tr>';
+        h += '<tr class="ph"><td class="wk" style="background:' + esc(pk.color) + ";color:" + textOn(pk.color) + '">' + fmtDay(wk) + '</td><td class="film"' + (canAdd ? ' data-act="' + (later ? "addahead" : "addfilm") + '" data-season="' + s.id + '" data-m="' + pk.id + '" style="cursor:pointer"' : "") + ">" + (pre ? esc(pre.t) + ' <span class="mute">(noch verdeckt)</span>' : (slim ? "" : "Pick von ") + esc(pk.name) + (canAdd ? " · eintragen" : "")) + "</td>" + put(mem.map((m) => '<td class="sc">' + (inSeason(s, m.id) ? "·" : "") + "</td>").join(""), '<td class="sc">·</td>') + "</tr>";
       });
     }
   }
@@ -4816,7 +4820,7 @@ function viewSeason(id) {
     const v = films.map((f) => (S.rv.get(f.id) || new Map()).get(m.id)).filter((x) => x !== undefined);
     return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
   });
-  h += '<tr><td colspan="2" style="text-align:left;font-weight:700">Ø je Mitglied</td>' + avgRow.map((v) => '<td class="sc">' + fmtNum(v) + "</td>").join("") + '<td class="sc" style="font-weight:800">' + fmtNum(seasonAvg) + "</td></tr>";
+  h += '<tr><td colspan="2" style="text-align:left;font-weight:700">Ø je Mitglied</td>' + put(avgRow.map((v) => '<td class="sc">' + fmtNum(v) + "</td>").join(""), '<td class="sc" style="font-weight:800">' + fmtNum(seasonAvg) + "</td>") + "</tr>";
   h += "</tbody></table></div>";
   if (S.admin && !films.length) h += '<div class="mute small" style="margin-top:10px">Noch keine Filme in dieser Staffel.</div>';
   return h;
@@ -7211,7 +7215,7 @@ document.addEventListener("pointerover", (e) => {
 let homeW = innerWidth, homeT = 0;
 window.addEventListener("resize", () => {
   clearTimeout(homeT);
-  homeT = setTimeout(() => { if (S.route === "home" && S.data && innerWidth !== homeW) { homeW = innerWidth; refreshMain(); weekCenter(false); } }, 160);
+  homeT = setTimeout(() => { if (!S.data || innerWidth === homeW) return; homeW = innerWidth; if (S.route === "home" || S.route === "season") refreshMain(); if (S.route === "home") weekCenter(false); }, 160);
 });
 setInterval(() => {
   if (S.route !== "home" || !S.data || document.hidden) return;
