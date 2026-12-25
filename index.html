@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.18">
+<meta name="build" content="2026.12.25.19">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -888,15 +888,20 @@ html[data-theme] .cnav{background:var(--panel);border-color:var(--line);box-shad
 @media(min-width:800px){.overlay{background:color-mix(in srgb,var(--bg) 66%,transparent)}body.ov>:is(#view,.top,#online,.foot,#fx){filter:blur(6px)}.sheetbox{border:1px solid var(--line)}}
 .avatar{box-shadow:none}
 .chip.mine{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.wcb{display:flex;flex-direction:column;align-items:center;width:100%;padding:0;color:inherit;text-align:inherit}
 .wcd,.kc,.dk{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--text);text-align:center}
 .kb{position:relative;display:block;width:100%;padding:5px;border-radius:9px;background:var(--card);transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.wcd :is(.kb,.wd){transition:transform .45s cubic-bezier(.33,0,.2,1)}
+.wcd .kb{isolation:isolate}
+.wcd .kb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;box-shadow:0 18px 22px -8px rgba(0,0,0,.6);opacity:0;transition:opacity .45s cubic-bezier(.33,0,.2,1);pointer-events:none}
 .kb .poster{border-radius:5px;padding:0}
 .kb>.avg{position:absolute;top:10px;right:10px;font-size:.92rem;min-width:33px;padding:3px 5px;border-radius:7px}
 .kb.back{padding:5px}
 html[data-retro] .kb.back{--back:var(--panel2)!important}
 .kb.back>span{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:5px;background:var(--back);color:#f7f2e6;font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
 .kb.back svg{width:58%;height:auto}
-:is(.wcd,.kc,.dk):hover .kb{transform:translateY(-4px)}
+:is(.kc,.dk):hover .kb{transform:translateY(-4px)}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){.wcd:not(.on):hover .kb{transform:translateY(-9px)}.wcd:not(.on):hover .wd{transform:translateY(-7px)}.wcd:not(.on):hover .kb::before{opacity:1}}
 .wkh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .wkh h1{margin:0}
 .shl{display:inline-flex;align-items:center;gap:2px;flex:none;color:var(--gt);text-decoration:none}
@@ -1285,6 +1290,7 @@ html[data-theme][data-fx=may4] .wm{text-shadow:1px 1px 0 #1c5bd8,2px 2px 0 #4db8
 }
 @media(max-width:760px){
 .wks{--tw:80px;--to:114px}
+.warr{left:calc(var(--i)*90px + 57px)}
 .wcd .wd{padding-bottom:5px;font-size:.76rem}
 .wcd .mchip{margin-top:7px}
 .wcd{padding-bottom:20px}
@@ -1325,6 +1331,17 @@ table.sheet th.gcol .gtag{opacity:1;font-weight:700}
 .fwide .fme h3,.fwide .fwo h3{margin-top:18px}
 .fwide .fav{margin-top:18px}
 .fwide .fme .rate10{max-width:none}
+footer.foot .tmdb{display:inline-flex;align-items:center}
+footer.foot [hidden]{display:none}
+.dsg{max-width:780px}
+.dsg .card{margin-bottom:14px}
+.dsg .card h2{margin:0 0 8px;font-size:1.1rem}
+.dsg p{margin:0 0 8px}
+.dsg ul{margin:0;padding-left:1.15rem}
+.dsg li{margin:5px 0}
+.dsg :is(p,ul):last-child{margin-bottom:0}
+.sure{display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer}
+.sure input{flex:none;margin-top:3px}
 .ajump{margin:2px 0 6px}
 #view h2[id^=a-]{scroll-margin-top:84px}
 .madd{margin-bottom:12px}
@@ -1411,7 +1428,7 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 <div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <div id="online" hidden></div>
 <main id="view"><div class="skel" aria-hidden="true"><div class="sk" style="height:34px;width:46%;margin-bottom:16px"></div><div class="sk" style="height:250px;margin-bottom:18px"></div><div class="sk" style="height:22px;width:32%;margin-bottom:12px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px;margin-bottom:10px"></div><div class="sk" style="height:62px"></div></div></main>
-<footer class="foot">Diese Seite nutzt die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert. Streaming-Daten stammen von JustWatch, Mediathek-Daten von MediathekViewWeb.<div id="bld" style="margin-top:6px;opacity:.7"></div></footer>
+<footer class="foot"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" alt="The Movie Database (TMDB)" width="85" height="11"></a> <span>Diese Webseite nutzt TMDB und die TMDB-APIs, wird aber von TMDB weder unterstützt, zertifiziert noch anderweitig genehmigt.</span> <span>Streaming-Daten stammen von JustWatch, Mediathek-Daten von MediathekViewWeb.</span> <a class="flk" id="priv" href="#/privacy" hidden>Datenschutz</a><div id="bld" style="margin-top:6px;opacity:.7"></div></footer>
 
 <script>
 const PIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("vis", e.isIntersecting)), { rootMargin: "80px" });
@@ -1579,6 +1596,10 @@ const ERRORS = {
   season_closed: "Diese Staffel ist abgeschlossen.",
   no_week: "Der Film hat keinen Wochentermin.",
   not_extended: "Der Film ist nicht verlängert.",
+  week_over: "Die Woche dieses Films ist schon vorbei.",
+  code_key_missing: "Dein Code lässt sich gerade nicht prüfen. Bitte melde dich bei einem Admin.",
+  member_active: "Bitte zuerst deaktivieren.",
+  bad_mail: "Diese E-Mail-Adresse ist ungültig.",
   read_only: "Dein Zugang ist nur zum Lesen.",
   viewer_has_data: "Diese Person hat schon Bewertungen oder Picks und kann nicht zum Zuschauer werden.",
   member_inactive: "Dein Zugang ist deaktiviert. Bitte melde dich bei einem Admin.",
@@ -2642,10 +2663,11 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.18", d: "25.12.2026", items: [
+  { v: "2026.12.25.19", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
     "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel",
-    "Menü am PC zeigt die Namen dauerhaft, neues Anmeldefenster, Eingabefelder besser erkennbar, gleich breite Spalten in der Staffeltabelle"
+    "Menü am PC zeigt die Namen dauerhaft, neues Anmeldefenster, Eingabefelder besser erkennbar, gleich breite Spalten in der Staffeltabelle",
+    "Datenschutzhinweis und TMDB-Logo ergänzt, Kacheln auf der Startseite heben sich weicher, Namen per Tastatur erreichbar"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
     "Grundlegend überarbeitete Oberfläche mit Kartenlayout, Symbolnavigation, saisonabhängigem Farbschema und durchgängigen Überblendungen auf Basis der View Transitions API",
@@ -3271,6 +3293,17 @@ function ask(o) {
     $("#askN", el).onclick = () => { yes = o.nv || false; closeOverlay(el); };
   });
 }
+function askForget(m) {
+  return new Promise((ok) => {
+    let yes = false;
+    const el = openOverlay("<h2>Persönliche Daten von " + esc(m.name) + ' löschen?</h2><div class="mute">Name, Profilbild, Farbe, Code, Streaming-Abos und Benachrichtigungen werden gelöscht, auch der Name in den Protokollen. Bewertungen und Picks bleiben unter „Ehemalig“ stehen.</div><div class="mute" style="margin-top:8px">In älteren Backups steht der Name weiter, bis du sie löschst.</div><label class="sure"><input type="checkbox" id="fgOk"><span>Das lässt sich nicht rückgängig machen.</span></label><div class="row" style="margin-top:16px"><button class="btn danger" type="button" id="askY" disabled>Endgültig löschen</button><button class="btn alt" type="button" id="askN">Abbrechen</button></div>');
+    el.classList.add("ask");
+    el.done = () => ok(yes);
+    $("#fgOk", el).onchange = (e) => { $("#askY", el).disabled = !e.target.checked; };
+    $("#askY", el).onclick = () => { yes = true; closeOverlay(el); };
+    $("#askN", el).onclick = () => closeOverlay(el);
+  });
+}
 function askCode(name) { return ask({ t: "Neuen Zugangscode für " + name + " erzeugen?", s: "Der alte Code funktioniert danach nicht mehr.", y: "Neuen Code erzeugen" }); }
 function rateIn(d, fid, mid, score, late) {
   const i = d.ratings.findIndex((x) => x[0] === fid && x[1] === mid);
@@ -3806,7 +3839,7 @@ function filmHtml(f) {
   }
   h += "</div></div>";
   if (canEditFilm(f)) {
-    h += '<div class="row" style="margin-top:22px">' + (f.week_start && s && !s.closed ? '<button class="btn alt sm" data-act="fshift" data-mode="extend" data-film="' + f.id + '" title="Der Film läuft eine Woche länger. Alle folgenden Filme rücken mit.">Eine Woche länger</button>' + ((f.week_end || "") > addDays(f.week_start, 6) ? '<button class="btn alt sm" data-act="fshift" data-mode="shorten" data-film="' + f.id + '" title="Nimmt die Verlängerung zurück. Alle folgenden Filme rücken wieder vor.">Verlängerung zurücknehmen</button>' : "") + '' : "") + '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">Film ändern</button><button class="btn danger sm" data-act="delfilm" data-film="' + f.id + '">Löschen</button></div>';
+    h += '<div class="row" style="margin-top:22px">' + (f.week_start && s && !s.closed && (f === currentFilm() || (f.week_end || addDays(f.week_start, 6)) >= S.data.today) ? '<button class="btn alt sm" data-act="fshift" data-mode="extend" data-film="' + f.id + '" title="Der Film läuft eine Woche länger. Alle folgenden Filme rücken mit.">Eine Woche länger</button>' + ((f.week_end || "") > addDays(f.week_start, 6) ? '<button class="btn alt sm" data-act="fshift" data-mode="shorten" data-film="' + f.id + '" title="Nimmt die Verlängerung zurück. Alle folgenden Filme rücken wieder vor.">Verlängerung zurücknehmen</button>' : "") + '' : "") + '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">Film ändern</button><button class="btn danger sm" data-act="delfilm" data-film="' + f.id + '">Löschen</button></div>';
   }
   else if (f.picked_by === S.me.id && s && !s.closed && !S.viewer) h += '<div class="mute small" style="margin-top:22px">Schon bewertet. Ändern können deinen Pick jetzt nur noch Admins.</div>';
   return h;
@@ -3865,7 +3898,7 @@ function viewHome() {
   h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";--i:" + at + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
   weeks.forEach((w, i) => {
     const now = !!w.f && w.f === cur, day = w.p ? "Pause" : w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : (season.closed ? fmtDay(w.f.week_start) : dayNear(w.f.week_start)) || "Event") : dayNear(w.o.week);
-    h += '<button type="button" class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(w.p ? "Staffelpause" : day + ": " + (w.f ? w.f.title : w.o.pre ? w.o.pre.t + ", noch verdeckt" : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : w.o && w.o.pre ? preFace(w.o.pre) : cardBack("", w.m)) + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</button>";
+    h += '<div class="wcd' + (now ? " now" : "") + (i === at ? " on" : "") + '" data-n="' + w.k + '"><button type="button" class="wcb" data-act="week" data-n="' + w.k + '" aria-pressed="' + (i === at) + '" aria-label="' + esc(w.p ? "Staffelpause" : day + ": " + (w.f ? w.f.title : w.o.pre ? w.o.pre.t + ", noch verdeckt" : "noch offen") + (w.m ? ", Pick von " + w.m.name : "")) + '"><span class="wd">' + day + "</span>" + (w.f ? cardFace(w.f) : w.o && w.o.pre ? preFace(w.o.pre) : cardBack("", w.m)) + "</button>" + (w.m ? mchip(w.m) : '<span class="mchip" style="visibility:hidden">–</span>') + "</div>";
   });
   return h + '<i class="warr" aria-hidden="true"></i></div></div>' + (on.p ? weekPause(season) : on.f ? weekFilm(on.f, cur) : weekOpen(on.o, season));
 }
@@ -5165,7 +5198,7 @@ function trendMembers(sel) {
   const pool = fixedMembers().sort((a, b) => b.active - a.active), ids = trendIds(), list = pool.filter((m) => ids.includes(m.id)), club = ids.includes(0);
   const all = pool.filter((m) => m.active).every((m) => ids.includes(m.id));
   if (!cmpChart(pool, true, { sel })) return "";
-  return '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3><div class="cmpick" role="group" aria-label="Linien auswählen"><button type="button" class="fchip' + (all ? " on" : "") + '" aria-pressed="' + all + '" data-act="stmall">Alle</button>' + pool.map((m) => memPill(m, ids.includes(m.id), "stm")).join("") + '<button type="button" class="fchip' + (club ? " on" : "") + '" aria-pressed="' + club + '" data-act="stm" data-id="0"' + (club ? ' style="background:var(--text);border-color:var(--text);color:var(--bg)"' : "") + ">Club</button></div>" + cmpChart(list, club, { sel }) + "</div>";
+  return '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3><div class="cmpick" role="group" aria-label="Linien auswählen"><button type="button" class="fchip' + (all ? " on" : "") + '" aria-pressed="' + all + '" data-act="stmall">Alle</button>' + pool.map((m) => memPill(m, ids.includes(m.id), "stm")).join("") + '<button type="button" class="fchip' + (club ? " on" : "") + '" aria-pressed="' + club + '" data-act="stm" data-id="0"' + (club ? ' style="background:var(--pt);border-color:var(--pt);color:var(--panel)"' : "") + ">Club</button></div>" + cmpChart(list, club, { sel }) + "</div>";
 }
 function viewCompare(p) {
   const list = cmpList(p), k = list.length, act = fixedMembers().filter((m) => m.active), all = act.length > 1 && act.every((m) => list.includes(m));
@@ -5208,7 +5241,7 @@ function viewCompare(p) {
   h += '<div class="kpis cmpk' + (tiles.length === 10 ? " ten" : "") + '">' + tiles.join("") + "</div>";
   if (n < 3) h += '<div class="note" style="margin-top:14px">Zu wenige gemeinsam bewertete Filme für weitere Werte.</div>';
   const chart = cmpChart(list, S.cmpClub);
-  if (chart) h += '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3><div class="row" style="gap:6px;margin:0 0 8px"><span class="mute small">Darüber legen:</span><button type="button" class="fchip' + (S.cmpClub ? " on" : "") + '" data-act="cmpclub"' + (S.cmpClub ? ' style="background:var(--text);border-color:var(--text);color:var(--bg)"' : "") + ">Club</button></div>" + chart + "</div>";
+  if (chart) h += '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ø pro Staffel</h3><div class="row" style="gap:6px;margin:0 0 8px"><span class="mute small">Darüber legen:</span><button type="button" class="fchip' + (S.cmpClub ? " on" : "") + '" data-act="cmpclub"' + (S.cmpClub ? ' style="background:var(--pt);border-color:var(--pt);color:var(--panel)"' : "") + ">Club</button></div>" + chart + "</div>";
   if (k > 2 && known.length) {
     const cell = (i, j) => {
       if (i === j) return "<td><i></i></td>";
@@ -5522,6 +5555,36 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigat
   if (S.fm.has(f)) { closeAll(); openFilm(f); }
 });
 
+const PRIVLINK = '<p class="mute small" style="margin-top:18px"><a class="flk" href="#/privacy">Datenschutz: was gespeichert wird und wer es sieht</a></p>';
+function viewPrivacy() {
+  const c = S.data.contact || {}, own = S.master || S.me.id === S.owner, box = (t, x) => '<div class="card"><h2>' + t + "</h2>" + x + "</div>", list = (l) => "<ul>" + l.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+  const who = c.name || c.mail ? "<p>" + [c.name ? "<b>" + esc(c.name) + "</b>" : "", c.mail ? '<a class="flk" href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + "</a>" : ""].filter(Boolean).join("<br>") + "</p>" : '<p class="mute">Der Kontakt ist noch nicht eingetragen.' + (own ? " Das geht im Admin-Bereich unter Datenschutz." : "") + "</p>";
+  return '<div class="dsg"><h1>Datenschutz</h1><p class="mute" style="margin-bottom:16px">weekly ist die private Seite eines Filmclubs, ohne Werbung und ohne Auswertung des Besuchs. Diesen Hinweis sieht nur, wer angemeldet ist.</p>' +
+    box("Verantwortlich", who) +
+    box("Was gespeichert wird", list([
+      "Dein Name, deine Farbe, deine Rolle und, wenn du eines wählst, dein Profilbild",
+      "Dein Zugangscode, nur als Prüfwert und nicht lesbar",
+      "Deine Bewertungen und Picks mit Zeitpunkt, die Staffeln, bei denen du dabei bist, und ein vorab eingetragener Film",
+      "Deine Streaming-Abos, wenn du sie im Profil ankreuzt",
+      "Wann du zuletzt online warst",
+      "Aktivitäten und Protokolle: wer wann bewertet oder als Admin etwas geändert hat. Beide Protokolle reichen etwa 5 Jahre zurück.",
+      "Für Benachrichtigungen die Geräteadresse deines Browsers, solange sie eingeschaltet sind",
+      "Nach einem falschen Code deine IP-Adresse, bei IPv6 nur ein Teil davon, für etwa 15 bis 30 Minuten. Das schützt vor dem Erraten von Codes."
+    ])) +
+    box("Wer es sieht", "<p>Alle im Club sehen Namen, Bilder, Picks, Bewertungen, Streaming-Abos und wer gerade online ist. Leser und Personen mit dem Gast-Link sehen Namen, Bilder, Picks, Streaming-Abos und Bewertungen, sobald diese aufgedeckt sind. Protokolle sehen nur Admins.</p>") +
+    box("Auf deinem Gerät", "<p>Der Browser merkt sich deinen Code, deine Ansichtseinstellungen und Filmdaten, damit die Seite schnell lädt. Beim Abmelden wird der Code gelöscht. Cookies zum Verfolgen gibt es nicht.</p>") +
+    box("Beteiligte Dienste", list([
+      "<b>Cloudflare</b> betreibt Server und Datenbank. Bei der Suche nach einer Handlung wertet Cloudflare auch deinen Suchtext mit KI aus.",
+      "<b>GitHub</b> liefert die Webseite aus.",
+      "<b>TMDB</b> liefert Filmdaten und Bilder. Die Bilder lädt dein Browser direkt dort, TMDB sieht dabei deine IP-Adresse. Suchtexte schickt unser Server ohne deinen Namen.",
+      "<b>Discord</b> erhält Erinnerungen in den Club-Kanal, darin können Namen stehen, zum Beispiel wer mit dem Pick dran ist oder noch nicht bewertet hat. Dazu kommen wöchentliche Backups aller Daten in einen eigenen Kanal.",
+      "<b>Google, Mozilla, Apple oder Microsoft</b> stellen Benachrichtigungen zu, je nach Browser und nur, wenn du sie einschaltest. Der Inhalt ist verschlüsselt.",
+      "<b>OMDb, Wikidata und MediathekViewWeb</b> fragt unser Server nach Filmen, ohne Angaben zu dir."
+    ]) + '<p style="margin-top:8px">Cloudflare und GitHub verarbeiten beim Aufruf technisch bedingt deine IP-Adresse. Ein Teil der Dienste sitzt in den USA.</p>') +
+    box("Wozu und auf welcher Grundlage", "<p>Die Daten dienen nur dazu, den Filmclub zu betreiben (berechtigtes Interesse, Art. 6 Abs. 1 f DSGVO). Benachrichtigungen, Profilbild und Streaming-Abos sind freiwillig (Einwilligung, Art. 6 Abs. 1 a DSGVO), du kannst sie jederzeit im Profil abschalten oder entfernen.</p>") +
+    box("Deine Rechte", "<p>Du kannst Auskunft verlangen, Angaben berichtigen oder löschen lassen und der Speicherung widersprechen. Eine Nachricht an den Kontakt oben genügt. Du kannst dich auch bei einer Datenschutzbehörde beschweren.</p><p>Wer geht, kann seine persönlichen Daten löschen lassen. Name, Bild, Code, Abos und Benachrichtigungen verschwinden, die Bewertungen bleiben ohne Namen unter „Ehemalig“ stehen. In älteren Backups steht der Name, bis diese gelöscht sind.</p>") +
+    "</div>";
+}
 function viewProfile() {
   const mine = mySubs();
   let h = "<h1>Profil</h1><div class=\"card\"><div class=\"row\">" + (S.viewer ? "<b>" + esc(S.me.name) + "</b>" : mchip(S.me)) + '<span class="mute small">' + (S.admin ? "Admin" : S.viewer ? "Lesezugriff" : S.me.role === "guest" ? "Gast" : "Mitglied") + '</span><span class="spacer"></span><button class="btn alt sm" data-act="logout">Abmelden</button></div></div>';
@@ -5529,11 +5592,11 @@ function viewProfile() {
   h += '<h2>Darstellung</h2><div class="card"><div class="row" style="gap:8px">' + [["dark", "Dunkle Karten"], ["light", "Helle Karten"], ["auto", "Geräteeinstellung"]].map((x) => '<button class="fchip' + (themeMode() === x[0] ? " on" : "") + '" data-act="themeset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div><div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Effekte</span>' + [["on", "An"], ["off", "Aus"]].map((x) => '<button class="fchip' + (LS.get("wk_fx", "on") === x[0] ? " on" : "") + '" data-act="fxset" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '</div>' + (LS.get("wk_retro", "") === "on" ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Retro</span><button class="fchip on" data-act="retrooff">Retro-Modus beenden</button></div>' : "") + (S.admin ? '<div class="row" style="gap:8px;margin-top:10px"><span class="mute small" style="min-width:64px">Vorschau</span>' + [["", "Aus"], ["snow", "Schnee"], ["fireworks", "Feuerwerk"], ["bats", "Halloween"], ["hearts", "Valentin"], ["gold", "Oscar"], ["stars", "4. Mai"], ["f13", "Freitag 13."], ["eggs", "Ostern"]].map((x) => '<button class="fchip' + (LS.get("wk_fxpreview", "") === x[0] ? " on" : "") + '" data-act="fxprev" data-k="' + x[0] + '">' + x[1] + "</button>").join("") + '<button class="btn alt sm" data-act="fxconf">Konfetti testen</button></div>' : "") + "</div>";
   h += installCard();
   h += pushCard();
-  if (S.viewer) return h;
+  if (S.viewer) return h + PRIVLINK;
   h += addonCard();
   h += "<h2>Meine Streaming-Abos</h2><div class=\"mute small\" style=\"margin-bottom:10px\">Damit zeigt die Seite bei jedem Film, ob du ihn mit deinen Abos schauen kannst, und wie viele im Club Zugriff haben.</div>";
   h += '<div class="opts">' + PROVIDERS.map((p) => '<label class="opt"><input type="checkbox" data-sub="' + p.key + '"' + (mine.has(p.key) ? " checked" : "") + '><span style="font-weight:600">' + esc(p.name) + "</span></label>").join("") + "</div>";
-  return h;
+  return h + PRIVLINK;
 }
 
 function berlinDay(t) { return new Date(t).toLocaleDateString("sv", { timeZone: "Europe/Berlin" }); }
@@ -5565,6 +5628,7 @@ function statusRow(label, raw, kind, warn) {
 function guestLinkCard(d) {
   const code = (d.settings || {}).guest_code;
   let h = '<h2>Gast-Link (nur lesen)</h2><div class="card">';
+  if (!code && (d.settings || {}).guest_dead) return h + '<div class="row"><button class="btn alt" data-act="glnew">Neuen Link erzeugen</button><span class="mute small">Der bisherige Link passt nicht zum Schlüssel CODE_KEY bei Cloudflare und funktioniert gerade nicht.</span></div></div>';
   if (!code) return h + '<div class="row"><button class="btn alt" data-act="glcreate">Gast-Link aktivieren</button><span class="mute small">Link für Zuschauer. Nur lesen.</span></div></div>';
   const url = location.href.split("#")[0].split("?")[0] + "?gast=" + encodeURIComponent(code);
   h += '<div class="row" style="gap:8px"><input type="text" id="glUrl" aria-label="Gast-Link" value="' + esc(url) + '" readonly style="flex:1;min-width:220px"><button class="btn alt sm" data-act="glcopy">Kopieren</button></div>';
@@ -5704,8 +5768,19 @@ function discordStatusCard(d) {
 
 function memberRow(m, x) {
   const boss = m.id === S.owner, lock = boss && !S.master && S.me.id !== S.owner ? " disabled" : "", nm = esc(m.name);
-  const tag = [boss ? "★ Super-Admin" : m.role === "admin" ? "Admin" : m.role === "guest" ? "Gast" : "", m.has_code || m.role === "admin" ? "" : "Code fehlt"].filter(Boolean).join(" · ");
+  const tag = [boss ? "★ Super-Admin" : m.role === "admin" ? "Admin" : m.role === "guest" ? "Gast" : "", m.dead ? "Code ungültig" : m.has_code || m.role === "admin" ? "" : "Code fehlt"].filter(Boolean).join(" · ");
   return '<div class="mrow' + (m.name.length > 12 ? " mlong" : "") + '" data-mid="' + m.id + '">' + (x.on && x.many ? '<button class="mgrip" type="button" data-grip="' + m.id + '" title="Ziehen oder Pfeiltasten" aria-label="' + nm + ", Platz " + (x.i + 1) + ', mit Pfeiltasten verschieben">' + GRIP + "</button>" : '<span class="mgrip"></span>') + '<span class="pres" data-pid="' + m.id + '"></span><input type="color" value="' + esc(m.color0 || m.color) + '" data-act="mcolor"' + lock + ' data-id="' + m.id + '" aria-label="Farbe von ' + nm + '"><input type="text" maxlength="30" value="' + nm + '" data-act="mname"' + lock + ' data-id="' + m.id + '" aria-label="Name von ' + nm + '"><span class="mute mrole">' + tag + '</span><span class="spacer"></span>' + (x.season ? '<label class="row small mdab"><span class="mute">dabei</span><span class="sw"><input type="checkbox" data-act="smtoggle" data-id="' + m.id + '" aria-label="' + nm + " in " + esc(x.season.name) + ' dabei"' + (x.on ? " checked" : "") + "><i></i></span></label>" : "") + (lock ? '<span class="mmore"></span>' : '<button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + nm + '" title="Mehr">' + DOTS + "</button>") + "</div>";
+}
+function wiped(m) { return !m.active && !m.has_code && /^Ehemalig( \d+)?$/.test(m.name); }
+function privacyCard(d) {
+  const c = d.contact || {}, k = (d.settings || {}).code_key, own = S.master || S.me.id === S.owner;
+  return '<h2 id="a-ds">Datenschutz</h2><div class="card"><div class="row"><span><b>Kontakt:</b> ' + (c.name || c.mail ? esc([c.name, c.mail].filter(Boolean).join(", ")) : '<span style="color:var(--mid)">noch nicht eingetragen</span>') + '</span><span class="spacer"></span><a class="btn alt sm" style="text-decoration:none" href="#/privacy">Hinweis ansehen</a>' + (own ? '<button class="btn alt sm" data-act="contact">Kontakt ändern</button>' : "") + '</div><div style="margin-top:10px"><b>Codes im Backup:</b> ' + (k === "ok" ? '<span style="color:var(--good)">zusätzlich geschützt</span>' : '<span style="color:var(--mid)">' + (k === "short" ? "CODE_KEY bei Cloudflare ist zu kurz, er braucht mindestens 32 Zeichen" : "noch nicht zusätzlich geschützt, CODE_KEY fehlt bei Cloudflare") + "</span>") + "</div></div>";
+}
+function freshInfo(d) {
+  const x = d.fresh;
+  if (!x || !x.all) return "";
+  const gone = x.gone.map((id) => S.fm.get(id)).filter(Boolean);
+  return '<div class="mute small" style="margin-top:12px">TMDB-Daten: ' + x.ok + " von " + x.all + " Filmen aufgefrischt" + (x.old ? ", ältester Stand " + new Date(x.old).toLocaleDateString("de-DE") : "") + ". Läuft von selbst alle 4 Monate.</div>" + (gone.length ? '<div class="mute small" style="margin-top:8px">Diese Filme gibt es bei TMDB nicht mehr. Anklicken und neu zuordnen:</div><div class="row" style="margin-top:8px;gap:6px">' + gone.map((f) => '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">' + esc(f.title) + (f.year ? " (" + f.year + ")" : "") + "</button>").join("") + "</div>" : "");
 }
 function memberBlank(m) { return !S.data.films.some((f) => f.picked_by === m.id) && !S.data.ratings.some((r) => r[1] === m.id) && !(S.data.ahead || []).some((a) => a.m === m.id); }
 function memberMenu(m) {
@@ -5724,10 +5799,12 @@ function viewAdmin() {
   const season = S.adminSeason ? S.sn.get(S.adminSeason) : activeSeason();
   S.adminSeason = season ? season.id : null;
   const missing = d.members.filter((m) => m.active && !m.has_code && m.role !== "admin");
-  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-gl", "Gast-Link"], ["a-st", "Staffeln"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
+  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-gl", "Gast-Link"], ["a-st", "Staffeln"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-ds", "Datenschutz"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
   if (!d.seasons.length) h += '<div class="card"><h3 style="margin-top:0">Altdaten importieren</h3><div class="mute small" style="margin-bottom:10px">Wähle die Datei <b>seed.json</b>, die ich dir mitgeschickt habe. Sie enthält alle Staffeln, Filme, Bewertungen und Picks aus deiner Excel-Datei.</div><input type="file" id="seedFile" accept="application/json"><div id="impOut"></div></div>';
   h += '<h2 id="a-mi">Mitglieder</h2>';
   if (missing.length) h += '<div class="note">' + (missing.length === 1 ? "Ein Mitglied hat" : missing.length + " Mitglieder haben") + ' noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
+  const lost = d.members.concat(d.viewers || []).filter((m) => m.active && m.dead).length;
+  if (lost) h += '<div class="note">' + (lost === 1 ? "Ein Code passt" : lost + " Codes passen") + ' nicht zum Schlüssel CODE_KEY bei Cloudflare, damit geht keine Anmeldung. Trage dort zuerst den richtigen Schlüssel wieder ein. Nur wenn er verloren ist: <button class="btn alt sm" data-act="bulkcodes" data-dead="1" style="margin-left:4px">Neue Codes erzeugen</button></div>';
   const kind = S.nmKind || "member";
   h += '<div class="card madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
   const active = d.members.filter((m) => m.active), order = season ? (S.sm.get(season.id) || []) : [];
@@ -5736,7 +5813,7 @@ function viewAdmin() {
   if (out.length) h += (inn.length ? '<div class="msub mute small">Nicht dabei</div>' : "") + out.map((m) => memberRow(m, { on: false, season })).join("");
   const former = d.members.filter((m) => !m.active), viewers = d.viewers || [];
   if (viewers.length) h += '<div class="msub mute small">Leser</div>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span><span class="dot" style="background:' + esc(m.color) + '"></span><b class="mnl">' + esc(m.name) + '</b><span class="mute mrole">' + (m.has_code ? "" : "Code fehlt") + '</span><span class="spacer"></span><button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + esc(m.name) + '" title="Mehr">' + DOTS + "</button></div>").join("");
-  if (former.length) h += '<div class="msub mute small">Ehemalige</div>' + former.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span>' + mchip(m) + '<span class="mute mrole">' + [m.role === "guest" ? "Gast" : "", m.has_code ? "" : "Code fehlt"].filter(Boolean).join(" · ") + '</span><span class="spacer"></span><button class="btn alt sm" data-act="mreact" data-id="' + m.id + '">Wieder aktivieren</button></div>').join("");
+  if (former.length) h += '<div class="msub mute small">Ehemalige</div>' + former.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span>' + mchip(m) + '<span class="mute mrole">' + [wiped(m) ? "Daten gelöscht" : "", m.role === "guest" ? "Gast" : "", m.has_code || wiped(m) ? "" : "Code fehlt"].filter(Boolean).join(" · ") + '</span><span class="spacer"></span>' + (wiped(m) ? "</div>" : '<button class="btn alt sm" data-act="mreact" data-id="' + m.id + '">Wieder aktivieren</button>' + (m.id === S.me.id ? "" : '<button class="btn alt sm" data-act="mforget" data-id="' + m.id + '">Daten löschen</button>') + "</div>")).join("");
   h += "</div>" + guestLinkCard(d).replace("<h2>", '<h2 id="a-gl">');
   h += "<h2 id=\"a-st\">Staffeln</h2><div class=\"card\"><div class=\"row\"><input type=\"text\" id=\"ssName\" aria-label=\"Name der neuen Staffel\" placeholder=\"Name, z. B. S25\" value=\"" + esc(nextSeasonName()) + "\" style=\"max-width:150px\"><input type=\"date\" id=\"ssStart\" aria-label=\"Startdatum\" value=\"" + seasonStart() + "\" style=\"max-width:170px\"><button class=\"btn\" data-act=\"addseason\">Anlegen</button></div><label class=\"row small\" style=\"gap:8px;margin-top:10px;cursor:pointer\"><input type=\"checkbox\" id=\"ssSpecial\"> Einmaliges Event an einem Tag (z. B. Kurzfilmfestival), ohne Wochen</label><div class=\"mute small\" style=\"margin-top:8px\">Die Mitglieder der letzten Staffel werden übernommen. Danach kannst du oben pro Person „dabei“ umschalten. Bei einem Event gilt das Datum als Tag des Events und die Mitglieder tragen ihre Filme ohne Wochenzuordnung ein.</div><div id=\"ssHint\"></div></div>";
   if (season) h += '<div class="row" style="margin-top:10px"><button class="btn alt sm" data-act="toggleclose" data-season="' + season.id + '">' + esc(season.name) + (season.closed ? " wieder öffnen" : " abschließen (Bewertungen sperren)") + "</button>" + seasonActs(season) + "</div>";
@@ -5746,7 +5823,8 @@ function viewAdmin() {
   h += discordStatusCard(d).replace("<h2>", '<h2 id="a-dc">');
   h += ratingLogCard().replace("<h2>", '<h2 id="a-pr">');
   h += auditCard();
-  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">' + (S.master || S.me.id === S.owner ? "Die JSON-Datei enthält alles und dient als Backup, auch vorab eingetragene Filme und den Gast-Link." : "Vorab eingetragene Filme, Gast-Link und Protokolle stehen nur im Backup an Discord.") + ' Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
+  h += privacyCard(d);
+  h += '<h2 id="a-dt">Daten</h2><div class="card"><div class="row"><button class="btn" data-act="allchecks">Alles prüfen und aktualisieren</button><span class="mute small">Gleicht alles mit TMDB und OMDb ab.</span></div><div id="matchOut">' + (ALL.busy ? "" : ALL.out) + '</div>' + unmatchedList + freshInfo(d) + '<div class="row" style="margin-top:12px"><button class="btn alt" data-act="export">Export als JSON</button><button class="btn alt" data-act="exportcsv">Export als Tabelle</button><button class="btn alt" data-act="backup">Backup an Discord</button><button class="btn alt" data-act="remind">Erinnerung testen</button><button class="btn alt" data-act="alerttest">Warnung testen</button></div><div class="mute small" style="margin-top:8px">' + (S.master || S.me.id === S.owner ? "Die JSON-Datei enthält alles und dient als Backup, auch vorab eingetragene Filme und den Gast-Link." : "Vorab eingetragene Filme, Gast-Link und Protokolle stehen nur im Backup an Discord.") + ' Einspielen darf nur der Super-Admin.</div><label class="row small" style="gap:10px;margin-top:12px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + '><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label></div>';
   return h;
 }
 const GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>';
@@ -6011,6 +6089,7 @@ function viewNow() {
   if (r === "member") return viewMember(S.param);
   if (r === "compare") return viewCompare(S.param);
   if (r === "profile") return viewProfile();
+  if (r === "privacy") return viewPrivacy();
   return r === "admin" ? viewAdmin() : "";
 }
 function markNav() {
@@ -6060,6 +6139,7 @@ function renderChrome() {
   const items = [["home", "Start", "#/"], ["feed", "Aktivität", "#/feed"], ["archive", "Archiv", "#/archive"], ["seasons", "Staffeln", "#/seasons"], ["stats", "Statistik", "#/stats"]];
   if (S.admin) items.push(["admin", "Admin", "#/admin"]);
   setBox($("#nav"), items.map(([k, l, href]) => navTab(k, l, href)).join(""));
+  $("#priv").hidden = false;
   const vsw = $("#vsw");
   vsw.hidden = !S.adminReal;
   if (S.adminReal) { vsw.textContent = S.admin ? "Admin" : "Nutzer"; vsw.classList.toggle("adm", S.admin); vsw.title = S.admin ? "Admin-Ansicht. Wechseln zur Nutzer-Ansicht" : "Nutzer-Ansicht. Wechseln zur Admin-Ansicht"; vsw.setAttribute("aria-label", vsw.title); }
@@ -6073,7 +6153,7 @@ function renderChrome() {
 function route() {
   const hash = location.hash.replace(/^#\/?/, "");
   const parts = hash.split("/");
-  const legacy = { archiv: "archive", staffel: parts[1] ? "season" : "seasons", mitglied: "user", vergleich: "compare", profil: "settings" };
+  const legacy = { archiv: "archive", staffel: parts[1] ? "season" : "seasons", mitglied: "user", vergleich: "compare", profil: "settings", datenschutz: "privacy" };
   if (Object.hasOwn(legacy, parts[0])) { parts[0] = legacy[parts[0]]; try { navUrl("#/" + parts.join("/")); } catch (e) {} }
   const p = parts[0];
   if (p === "archive") S.route = "archive";
@@ -6084,6 +6164,7 @@ function route() {
   else if (p === "user" && parts[1]) { S.route = "member"; S.param = parts[1]; }
   else if (p === "compare") { S.route = "compare"; S.param = parts.slice(1).filter(Boolean).join("/"); }
   else if (p === "settings") S.route = "profile";
+  else if (p === "privacy") S.route = "privacy";
   else if (p === "admin") S.route = "admin";
   else S.route = "home";
   if (S.route === "feed") feedRoute(parts[1]);
@@ -6272,8 +6353,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) navSa
 function needLogin() { if (!$("#lCode")) showLogin(S.lost === "member_inactive" ? ERRORS.member_inactive : "Dein Code gilt nicht mehr. Frag einen Admin nach dem neuen.", true); }
 
 function showLogin(msg, bad) {
+  $("#priv").hidden = true;
   closeAll();
-  const el = openOverlay('<div class="login"><h1 class="brand" aria-label="Weekly">' + $(".top .brand").innerHTML + "</h1>" + (bad ? '<div class="err" role="alert">' + esc(msg) + "</div>" : '<div class="mute" style="margin-bottom:16px">' + esc(msg || "Gib deinen persönlichen Zugangscode ein.") + "</div>") + (DEFAULT_API ? '<input type="hidden" id="lApi" value="' + esc(DEFAULT_API) + '">' : '<label class="field"><span>Worker-Adresse</span><input type="url" id="lApi" placeholder="https://….workers.dev" value="' + esc(S.api) + '"></label>') + '<form id="lForm"><input type="text" name="username" autocomplete="username" value="Weekly" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0"><label class="field"><span>Zugangscode</span><input type="password" id="lCode" name="password" autocomplete="current-password"></label><button class="btn" id="lGo" type="submit" style="width:100%;justify-content:center">Anmelden</button></form></div>');
+  const el = openOverlay('<div class="login"><h1 class="brand" aria-label="Weekly">' + $(".top .brand").innerHTML + "</h1>" + (bad ? '<div class="err" role="alert">' + esc(msg) + "</div>" : '<div class="mute" style="margin-bottom:16px">' + esc(msg || "Gib deinen persönlichen Zugangscode ein.") + "</div>") + (DEFAULT_API ? '<input type="hidden" id="lApi" value="' + esc(DEFAULT_API) + '">' : '<label class="field"><span>Worker-Adresse</span><input type="url" id="lApi" placeholder="https://….workers.dev" value="' + esc(S.api) + '"></label>') + '<form id="lForm"><input type="text" name="username" autocomplete="username" value="Weekly" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0"><label class="field"><span>Zugangscode</span><input type="password" id="lCode" name="password" autocomplete="current-password"></label><button class="btn" id="lGo" type="submit" style="width:100%;justify-content:center">Anmelden</button></form><div class="mute small" style="margin-top:14px">weekly speichert Namen, Bewertungen und den letzten Besuch. Genaueres steht nach der Anmeldung unter „Datenschutz“.</div></div>');
   $(".close", el).remove();
   el.classList.add("logn");
   el.dataset.login = "1";
@@ -6916,7 +6998,7 @@ const H = {
   },
   week: (t) => {
     const n = t.dataset.n;
-    if (t.classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); return; }
+    if (t.closest(".wcd").classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); return; }
     const view = $("#view");
     if (!wideHome()) view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
     S.wk = n;
@@ -7090,8 +7172,24 @@ const H = {
     if (season && !season.closed && !inSeason(season, m.id) && (await ask({ t: m.name + " auch in " + season.name + " aufnehmen?", y: "Aufnehmen", n: "Nein" }))) await mutate("season_member", { season_id: season.id, member_id: m.id, in: true });
     if (!m.has_code) { const c = await mutate("member_code", { id: m.id }); if (c) showCode(m.name, c.code); }
   },
-  bulkcodes: async () => {
-    const list = S.data.members.filter((m) => m.active && !m.has_code && m.role !== "admin");
+  mforget: async (t) => {
+    const m = S.m.get(+t.dataset.id);
+    if (!(await askForget(m))) return;
+    const r = await mutate("member_forget", { id: m.id });
+    if (r) toast("Gelöscht. Die Bewertungen stehen jetzt unter „" + r.name + "“.");
+  },
+  contact: () => {
+    const c = S.data.contact || {};
+    const el = openOverlay('<h2 style="margin-top:0">Kontakt im Datenschutzhinweis</h2><div class="mute small" style="margin-bottom:12px">Sehen alle, die angemeldet sind.</div><form id="ctForm"><label class="field"><span>Name</span><input type="text" id="ctName" maxlength="80" autocomplete="off" value="' + esc(c.name || "") + '"></label><label class="field"><span>E-Mail</span><input type="email" id="ctMail" maxlength="120" autocomplete="off" value="' + esc(c.mail || "") + '"></label><button class="btn" type="submit">Speichern</button></form>');
+    $("#ctForm", el).onsubmit = async (e) => {
+      e.preventDefault();
+      if (await mutate("contact_set", { name: $("#ctName", el).value.trim(), mail: $("#ctMail", el).value.trim() }, "Gespeichert")) closeOverlay(el);
+    };
+  },
+  bulkcodes: async (t) => {
+    const dead = t.dataset.dead === "1";
+    if (dead && !(await ask({ t: "Neue Codes erzeugen?", s: "Nur nötig, wenn der Schlüssel CODE_KEY verloren ist. Die Betroffenen brauchen danach ihren neuen Code.", y: "Neue Codes erzeugen" }))) return;
+    const list = S.data.members.filter((m) => m.active && (!m.has_code || (m.dead && dead)) && (m.role !== "admin" || m.dead));
     const lines = [];
     for (const m of list) {
       try { const r = await api("member_code", { id: m.id }); lines.push(inviteText(m.name, r.code)); } catch (e) { toast(errText(e)); break; }
