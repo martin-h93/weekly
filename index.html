@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.11">
+<meta name="build" content="2026.12.25.12">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2605,7 +2605,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.11", d: "25.12.2026", items: [
+  { v: "2026.12.25.12", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -2966,7 +2966,7 @@ async function heartbeat() {
   beats++;
   if (stale || beats % 20 === 0) softRefresh();
 }
-function stopSession() { addonDrop(); moreDrop(); S.data = null; S.me = null; needLogin(); }
+function stopSession() { addonDrop(true); moreDrop(); S.data = null; S.me = null; needLogin(); }
 const POLL_IDLE = 60000;
 let verBusy = false;
 async function watchVersion() {
@@ -3305,6 +3305,7 @@ async function setRating(fid, mid, score) {
   refreshViews();
   try {
     await api("rate", { film_id: fid, score, member_id: mid !== m ? mid : undefined });
+    addonNews();
     return true;
   } catch (e) {
     if (e.login) { S.later = { m, fid, mid, score }; needLogin(); return false; }
@@ -6234,6 +6235,7 @@ async function bootSafe() {
 
 async function reloadData() {
   const d = await api("data", null, true);
+  addonNews();
   takeData(d);
   renderChrome();
   refreshViews();
@@ -6336,6 +6338,7 @@ function drawShare(el, r, quiet) {
 const ADDON = { on: false, code: "" };
 function addonPost(o) { window.postMessage(o, location.origin); }
 async function addonSync() {
+  if (ADDON.on && S.data && S.viewer && ADDON.code !== S.code) { ADDON.code = S.code; addonPost({ weekly: "leser" }); }
   if (!ADDON.on || !S.data || !S.me || S.viewer || !S.me.id || ADDON.code === S.code) return;
   const c = S.code;
   try {
@@ -6344,7 +6347,12 @@ async function addonSync() {
     addonPost({ weekly: "schluessel", token: r.token, name: r.name });
   } catch (e) {}
 }
-function addonDrop() { ADDON.code = ""; if (ADDON.on) addonPost({ weekly: "weg" }); }
+function addonNews() {
+  if (!ADDON.on || S.viewer) return;
+  clearTimeout(ADDON.t);
+  ADDON.t = setTimeout(() => addonPost({ weekly: "neu" }), 700);
+}
+function addonDrop(lost) { ADDON.code = ""; clearTimeout(ADDON.t); if (ADDON.on) addonPost({ weekly: "weg", grund: lost ? "zugang" : "" }); }
 window.addEventListener("message", (e) => {
   if (e.source !== window || !e.data || e.data.weekly !== "hallo") return;
   ADDON.on = true;
