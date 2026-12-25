@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.13">
+<meta name="build" content="2026.12.25.14">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2608,8 +2608,9 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.13", d: "25.12.2026", items: [
-    "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
+  { v: "2026.12.25.14", d: "25.12.2026", items: [
+    "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause",
+    "Mitgliederseite: klarere Texte bei Geschmack und Ø pro Staffel"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
     "Grundlegend überarbeitete Oberfläche mit Kartenlayout, Symbolnavigation, saisonabhängigem Farbschema und durchgängigen Überblendungen auf Basis der View Transitions API",
@@ -3081,6 +3082,7 @@ function buildIndex() {
   S.adminReal = d.me.role === "admin";
   S.admin = S.adminReal && LS.get("wk_asuser", "") !== "1";
   S.viewer = d.me.role === "viewer";
+  if (S.viewer) S.f.unrated = false;
   S.master = !!d.me.master;
 }
 
@@ -4657,7 +4659,7 @@ function viewArchive() {
   h += '<select data-filter="country" aria-label="Land">' + opt("", "Alle Länder", f.country) + countries.map((x) => opt(x, flag(x) + " " + countryName(x), f.country)).join("") + "</select>";
   h += '<select data-filter="min" aria-label="Mindest-Durchschnitt">' + opt("", "Beliebige Ø", f.min) + [5, 6, 7, 8].map((x) => opt(x, "Ø ab " + x, f.min)).join("") + "</select>";
   h += "</div></div></div>";
-  h += '<div class="row" style="margin-bottom:12px"><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="funr"' + (f.unrated ? " checked" : "") + '> Nur Filme, die ich noch nicht bewertet habe</label><span class="spacer"></span>' + (isSet ? '<button class="btn alt sm" data-act="resetf">Zurücksetzen</button>' : "") + '<div class="seg"><button data-act="view" data-v="wall" class="' + (wall ? "on" : "") + '">Poster</button><button data-act="view" data-v="deck" class="' + (deck ? "on" : "") + '">Stapel</button><button data-act="view" data-v="list" class="' + (f.view === "list" ? "on" : "") + '">Liste</button></div></div>';
+  h += '<div class="row" style="margin-bottom:12px">' + (S.viewer ? "" : '<label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" id="funr"' + (f.unrated ? " checked" : "") + '> Nur Filme, die ich noch nicht bewertet habe</label>') + '<span class="spacer"></span>' + (isSet ? '<button class="btn alt sm" data-act="resetf">Zurücksetzen</button>' : "") + '<div class="seg"><button data-act="view" data-v="wall" class="' + (wall ? "on" : "") + '">Poster</button><button data-act="view" data-v="deck" class="' + (deck ? "on" : "") + '">Stapel</button><button data-act="view" data-v="list" class="' + (f.view === "list" ? "on" : "") + '">Liste</button></div></div>';
   if (deck) return h + archDecks();
   if (!list.length) h += emptyArt("search", "Keine Filme gefunden.");
   const shown = list.slice(0, f.limit);
@@ -5266,7 +5268,7 @@ function viewMember(id) {
       { l: "Strenge", w: true, v: Math.abs(d.bias) < 0.15 ? "wie der Club" : (Math.abs(d.bias) < 0.5 ? "etwas " : "deutlich ") + (d.bias > 0 ? "milder" : "strenger"), scale: biasScale(d.bias), s: (d.bias > 0 ? "+" : "") + fmtNum(d.bias, 2) + " Punkte zum Club-Schnitt" },
       { l: "Abweichung", v: (d.bias > 0 ? "+" : "") + fmtNum(d.bias, 2), s: "Punkte zum Ø der anderen. Minus = strenger, Plus = milder." })) +
     (d.corr === null ? kpi("Geschmack wie der Club", "–", "") : kpiFlip("corr",
-      { l: "Geschmack wie der Club", w: true, v: d.corr >= 0.6 ? "hoch" : d.corr >= 0.35 ? "mittel" : d.corr >= 0.1 ? "niedrig" : "kaum", scale: tasteScale(d.corr), s: fmtNum(d.corr, 2) + " von 1 · mag meist dieselben Filme" },
+      { l: "Geschmack wie der Club", w: true, v: d.corr >= 0.6 ? "hoch" : d.corr >= 0.35 ? "mittel" : d.corr >= 0.1 ? "niedrig" : "kaum", scale: tasteScale(d.corr), s: fmtNum(d.corr, 2) + " von 1 · mag " + (d.corr >= 0.6 ? "meist dieselben Filme wie" : d.corr >= 0.35 ? "oft dieselben Filme wie" : d.corr >= 0.1 ? "nur manchmal dieselben Filme wie" : "oft andere Filme als") + " der Club" },
       { l: "Korrelation", v: fmtNum(d.corr, 2), s: "mit dem Ø der anderen. 1 = gleiche Rangfolge, 0 = kein Zusammenhang." })) +
     (d.pickAvg === null || !d.picks.length ? kpi("Picks", d.picks.length, "") : kpiFlip("picks",
       { l: "Picks", v: d.picks.length, scale: ruler(d.pickAvg, clubAvg), s: "Ø der Picks " + fmtNum(d.pickAvg, 2) },
@@ -5275,7 +5277,7 @@ function viewMember(id) {
   h += '<div class="grid2 nv" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Notenverteilung</h3><div class="bars">';
   for (let s = 10; s >= 1; s--) h += '<div class="bar2' + (d.dist[s] ? " link" : "") + '"' + (d.dist[s] ? ' data-act="distfilter" data-m="' + m.id + '" data-s="' + s + '" title="Filme mit ' + s + ' anzeigen"' : "") + ' style="grid-template-columns:28px 1fr 34px"><div class="v" style="text-align:left">' + s + '</div><div class="track"><div class="fill" style="width:' + (max ? d.dist[s] / max * 100 : 0) + "%;background:" + heat(s) + '"></div></div><div class="v">' + d.dist[s] + "</div></div>";
   h += "</div></div>";
-  if (d.bySeason.length > 1) h += '<div class="card"><h3 style="margin-top:0">Ø pro Staffel</h3>' + trendSvg(d.bySeason, null, chartColor(m.color)) + "</div>";
+  if (d.bySeason.length > 1) h += '<div class="card"><h3 style="margin-top:0">Ø pro Staffel</h3>' + (trendSvg(d.bySeason, null, chartColor(m.color)) || '<div class="mute small">Erst ab zwei Staffeln mit mindestens 3 Bewertungen.</div>') + "</div>";
   h += "</div>";
   const byHigh = d.rows.slice().sort((a, b) => b.sc - a.sc || (b.diff || 0) - (a.diff || 0) || a.f.title.localeCompare(b.f.title, "de")).slice(0, 8);
   const byLow = d.rows.slice().sort((a, b) => a.sc - b.sc || (a.diff || 0) - (b.diff || 0) || a.f.title.localeCompare(b.f.title, "de")).slice(0, 8);
