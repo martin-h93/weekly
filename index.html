@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.2">
+<meta name="build" content="2026.12.25.3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -973,7 +973,7 @@ html[data-theme=light] .wartb img.in{opacity:.26}
 .wph .extr .xb{flex-direction:row;align-items:baseline;gap:8px;min-width:0;padding:6px 12px}
 .wph .extr .xb b{font-size:.98rem}
 .wph .extr .xb small{order:-1;margin:0;font-size:.84rem}
-.wpv .votes.wrun{position:relative;display:block;height:6.4rem}
+.wpv .votes.wrun{position:relative;display:block;height:6.4rem;isolation:isolate}
 .wax{position:absolute;inset:0;pointer-events:none}
 .wax::before{content:"";position:absolute;left:0;right:0;top:3.13rem;height:1px;background:var(--line)}
 .wnow{position:absolute;left:0;top:calc(3.13rem - 1px);height:3px;border-radius:2px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
@@ -981,8 +981,11 @@ html[data-theme=light] .wartb img.in{opacity:.26}
 .wday.now{color:var(--gold);font-weight:700}
 html[data-theme=light] .wday.now{color:var(--text)}
 .wrun .pw{position:absolute;top:1.7rem;width:3.75rem;margin-left:-1.875rem}
+.wrun .pw .vote{position:relative;pointer-events:none;box-shadow:0 0 0 2px var(--panel);transition:transform .2s,opacity .2s}
 .wrun .vote.none{border-style:dashed;background:var(--panel)}
-.wrun .pw>.mute{transition:color .2s}
+.wrun .pw:is(:hover,:focus-visible) .vote{z-index:2;opacity:1;transform:scale(1.1)}
+.wrun .pw>.mute{transition:color .2s,opacity .2s}
+.wrun .pw[data-tight]:not(:hover,:focus-visible)>.mute{opacity:0}
 .wrun .pw:hover>.mute{color:var(--text)}
 .vat{position:absolute;top:100%;left:50%;transform:translateX(calc(-50% + var(--dx,0px)));padding-top:2px;font-size:.78rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
 .wrun .pw:is(:hover,:focus-visible)>.vat{opacity:1}
@@ -2503,7 +2506,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.2", d: "25.12.2026", items: [
+  { v: "2026.12.25.3", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -4218,12 +4221,21 @@ function weekLine(f, all, r) {
   let h = '<div class="wax" data-t="ax" data-q>' + days + '<i class="wnow" style="width:' + pc(X(now)) + '"></i>';
   if (!wide) return h + seen.map((x) => '<b style="left:' + pc(X(x.t)) + ";background:" + esc(x.m.color) + '"></b>').join("") + "</div>";
   h += "</div>";
-  const end = W - miss.length * C, xs = [];
-  seen.forEach((x, i) => xs.push(Math.max(X(x.t), i ? xs[i - 1] + C : C / 2)));
-  for (let i = xs.length - 1, lim = (miss.length ? end - C * 0.2 : W) - C / 2; i >= 0; i--, lim -= C) xs[i] = Math.min(xs[i], lim);
+  const G = Math.min(C * 0.6, (W - C - (miss.length ? C * (0.9 + 0.3 * miss.length) : 0)) / Math.max(1, seen.length - 1)), near = [];
+  seen.forEach((x, i) => {
+    near.push([X(x.t) - i * G, 1]);
+    while (near.length > 1 && near[near.length - 2][0] > near[near.length - 1][0]) {
+      const [v, n] = near.pop(), p = near[near.length - 1];
+      p[0] = (p[0] * p[1] + v * n) / (p[1] + n);
+      p[1] += n;
+    }
+  });
+  const xs = near.flatMap(([v, n]) => Array(n).fill(Math.max(C / 2, v))).map((v, i) => v + i * G);
+  const room = W - Math.max(X(now), xs.length ? xs[xs.length - 1] : 0) - C * 0.7, step = miss.length > 1 ? Math.max(C * 0.3, Math.min(C, (room - C) / (miss.length - 1))) : C, end = miss.length ? W - C - step * (miss.length - 1) : W, tight = step < C * 0.95;
+  for (let i = xs.length - 1, lim = (miss.length ? end - C * 0.2 : W) - C / 2; i >= 0; i--, lim -= G) xs[i] = Math.min(xs[i], lim);
   const half = 5.4 * fs, shift = (x) => Math.round(Math.max(0, half - 20 - x) - Math.max(0, x + half - 20 - W));
-  seen.forEach((x, i) => { h += voteDot(f, x.m, r.get(x.m.id), ' style="left:' + pc(xs[i]) + (shift(xs[i]) ? ";--dx:" + shift(xs[i]) + "px" : "") + '"', times.get(x.m.id)); });
-  miss.forEach((m, i) => { h += voteDot(f, m, 0, ' style="left:' + pc(end + C * (i + 0.5)) + '"'); });
+  seen.forEach((x, i) => { h += voteDot(f, x.m, r.get(x.m.id), (xs[i] - xs[i - 1] < C * 0.95 || xs[i + 1] - xs[i] < C * 0.95 ? " data-tight" : "") + ' style="left:' + pc(xs[i]) + (shift(xs[i]) ? ";--dx:" + shift(xs[i]) + "px" : "") + '"', times.get(x.m.id)); });
+  miss.forEach((m, i) => { h += voteDot(f, m, 0, (tight ? " data-tight" : "") + ' style="left:' + pc(end + C / 2 + step * i) + '"'); });
   if (miss.length && end - (xs.length ? xs[xs.length - 1] + C / 2 : 0) > 6 * fs) h += '<span class="wmis" data-t="wm" style="right:' + pc(W - end) + '">' + (miss.length === 1 ? "Fehlt noch:" : "Fehlen noch:") + "</span>";
   return h;
 }
