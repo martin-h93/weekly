@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.25.1">
+<meta name="build" content="2026.12.25.2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -179,6 +179,7 @@ table.sheet tr:last-child td{border-bottom:0}
 .field span{display:block;font-size:.8rem;color:var(--mute);margin-bottom:4px}
 .login{max-width:420px;margin:70px auto 0;padding:0 18px}
 .login h1{margin-bottom:6px}
+.login .err{margin:0 0 16px}
 .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px;flex-wrap:wrap}
 .mrow input[type=text]{width:140px;padding:6px 9px}
 .mrow>.pres{display:inline-block;visibility:hidden}
@@ -1500,7 +1501,7 @@ async function api(action, payload, get, keep) {
     }
   } catch (e) { throw new Error("net"); }
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) { const e = new Error("unauthorized"); e.login = true; throw e; }
+  if (res.status === 401 || data.error === "member_inactive") { const e = new Error(data.error === "member_inactive" ? data.error : "unauthorized"); S.lost = e.message; e.login = true; throw e; }
   if (!res.ok) throw new Error(data.error || String(res.status));
   return data;
 }
@@ -2502,7 +2503,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.25.1", d: "25.12.2026", items: [
+  { v: "2026.12.25.2", d: "25.12.2026", items: [
     "UI/UX-Tweaks und Fehlerbehebungen: konsistente Abarbeitung ausstehender Aktionen, erweiterte Staffelverwaltung mit Eingabevalidierung sowie eigenständige Ansicht für die Staffelpause"
   ] },
   { v: "2026.12.24.8", d: "24.12.2026", items: [
@@ -2863,7 +2864,7 @@ async function heartbeat() {
   beats++;
   if (stale || beats % 20 === 0) softRefresh();
 }
-function stopSession() { addonDrop(); moreDrop(); S.data = null; S.me = null; needLogin("Dein Code gilt nicht mehr. Bitte neu anmelden."); }
+function stopSession() { addonDrop(); moreDrop(); S.data = null; S.me = null; needLogin(); }
 const POLL_IDLE = 60000;
 let verBusy = false;
 async function watchVersion() {
@@ -3152,7 +3153,7 @@ function undoSend(u, leaving) {
   }, async (e) => {
     undoDrop(u);
     if (u.back) u.back();
-    if (e.login) { needLogin(); return; }
+    if (e.login) { if (u.rated) S.later = u.rated; needLogin(); return; }
     toast(errText(e));
     try { await reloadData(); } catch (x) { undoRestore(); }
   });
@@ -3182,12 +3183,14 @@ function rateIn(d, fid, mid, score, late) {
 function rateUndo(fid, mid, score, late, msg) {
   undoable({
     key: "r:" + fid + ":" + mid, msg, action: "rate",
+    rated: score === null ? null : { m: S.me.id, fid, mid, score },
     payload: { film_id: fid, score, member_id: mid !== S.me.id ? mid : undefined },
     apply: (d) => { rateIn(d, fid, mid, score, late); }
   });
 }
 
 async function setRating(fid, mid, score) {
+  const m = S.me.id;
   UNDO.list.filter((u) => u.key === "r:" + fid + ":" + mid && !u.sent).forEach(undoDrop);
   const map = S.r.get(fid) || new Map();
   S.r.set(fid, map);
@@ -3199,14 +3202,16 @@ async function setRating(fid, mid, score) {
   buildIndex();
   refreshViews();
   try {
-    await api("rate", { film_id: fid, score, member_id: mid !== S.me.id ? mid : undefined });
+    await api("rate", { film_id: fid, score, member_id: mid !== m ? mid : undefined });
+    return true;
   } catch (e) {
-    if (e.login) return needLogin();
+    if (e.login) { S.later = { m, fid, mid, score }; needLogin(); return false; }
     rateIn(S.data, fid, mid, null);
     if (prevRow) S.data.ratings.push(prevRow);
     buildIndex();
     refreshViews();
     toast(errText(e));
+    return false;
   }
 }
 
@@ -5929,19 +5934,18 @@ window.addEventListener("hashchange", () => { if (!history.state || !history.sta
 window.addEventListener("pagehide", navSave);
 document.addEventListener("visibilitychange", () => { if (document.hidden) navSave(); });
 
-function needLogin(msg) {
-  showLogin(msg);
-}
+function needLogin() { if (!$("#lCode")) showLogin(S.lost === "member_inactive" ? ERRORS.member_inactive : "Dein Code gilt nicht mehr. Frag einen Admin nach dem neuen.", true); }
 
-function showLogin(msg) {
+function showLogin(msg, bad) {
   closeAll();
-  const el = openOverlay('<div class="login"><h1>Weekly</h1><div class="mute" style="margin-bottom:16px">' + esc(msg || "Gib deinen persönlichen Zugangscode ein.") + '</div>' + (DEFAULT_API ? '<input type="hidden" id="lApi" value="' + esc(DEFAULT_API) + '">' : '<label class="field"><span>Worker-Adresse</span><input type="url" id="lApi" placeholder="https://….workers.dev" value="' + esc(S.api) + '"></label>') + '<form id="lForm"><input type="text" name="username" autocomplete="username" value="Weekly" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0"><label class="field"><span>Zugangscode</span><input type="password" id="lCode" name="password" autocomplete="current-password"></label><button class="btn" id="lGo" type="submit" style="width:100%;justify-content:center">Anmelden</button></form></div>');
+  const el = openOverlay('<div class="login"><h1>Weekly</h1>' + (bad ? '<div class="err" role="alert">' + esc(msg) + "</div>" : '<div class="mute" style="margin-bottom:16px">' + esc(msg || "Gib deinen persönlichen Zugangscode ein.") + "</div>") + (DEFAULT_API ? '<input type="hidden" id="lApi" value="' + esc(DEFAULT_API) + '">' : '<label class="field"><span>Worker-Adresse</span><input type="url" id="lApi" placeholder="https://….workers.dev" value="' + esc(S.api) + '"></label>') + '<form id="lForm"><input type="text" name="username" autocomplete="username" value="Weekly" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0"><label class="field"><span>Zugangscode</span><input type="password" id="lCode" name="password" autocomplete="current-password"></label><button class="btn" id="lGo" type="submit" style="width:100%;justify-content:center">Anmelden</button></form></div>');
   $(".close", el).remove();
   el.dataset.login = "1";
   $("#lForm").onsubmit = async (ev) => {
     ev.preventDefault();
     S.api = $("#lApi").value.trim();
     const typed = $("#lCode").value.trim();
+    if (!typed && !LS.get("wk_code", "")) { showLogin("Bitte gib deinen Zugangscode ein.", true); return; }
     S.code = typed || LS.get("wk_code", "");
     LS.set("wk_api", S.api);
     try {
@@ -5950,7 +5954,7 @@ function showLogin(msg) {
       await boot();
     } catch (e) {
       if (e.handled) return;
-      showLogin(e.login ? "Code oder Adresse stimmen nicht." : errText(e));
+      showLogin(e.login && e.message !== "member_inactive" ? "Dieser Code stimmt nicht." : errText(e), true);
     }
   };
   setTimeout(() => $("#lCode") && $("#lCode").focus(), 60);
@@ -5985,15 +5989,18 @@ async function boot() {
   heartbeat();
   addonSync();
   artBoot();
+  const l = S.later;
+  S.later = null;
+  if (l && S.me && l.m === S.me.id && S.fm.has(l.fid)) setRating(l.fid, l.mid, l.score).then((ok) => { if (ok) toast("Die Note " + l.score + " ist nachgetragen."); });
   setTimeout(moreSync, 1500);
 }
 
 async function bootSafe() {
   try { await boot(); } catch (e) {
     if (e.handled) return;
-    if (e.login) return showLogin(S.api && S.code ? "Anmeldung nicht möglich, bitte neu eingeben." : "");
-    if (e.message === "net") return S.code || LS.get("wk_code", "") ? showOffline() : showLogin("Keine Verbindung zum Server. Die Seite muss über https:// geöffnet werden.");
-    $("#view").innerHTML = '<div class="err">' + esc(errText(e)) + ' <button class="btn alt sm" data-act="retry" style="margin-left:8px">Erneut versuchen</button>' + (e.message === "member_inactive" ? ' <button class="btn alt sm" data-act="othercode" style="margin-left:8px">Mit anderem Code anmelden</button>' : "") + "</div>";
+    if (e.login) return S.api && S.code ? needLogin() : showLogin();
+    if (e.message === "net") return S.code || LS.get("wk_code", "") ? showOffline() : showLogin("Keine Verbindung zum Server. Die Seite muss über https:// geöffnet werden.", true);
+    $("#view").innerHTML = '<div class="err">' + esc(errText(e)) + ' <button class="btn alt sm" data-act="retry" style="margin-left:8px">Erneut versuchen</button>' + "</div>";
   }
 }
 
@@ -6755,7 +6762,6 @@ const H = {
     const go = (n) => { const i = $("#ssName"); if (S.route === "admin" && i) { i.scrollIntoView({ behavior: fxOff() ? "auto" : "smooth", block: "center" }); i.focus({ preventScroll: true }); } else if (n) setTimeout(() => go(n - 1), 100); };
     setTimeout(() => go(20), 500);
   },
-  othercode: () => showLogin(),
   toggleclose: async (t) => {
     const s = S.sn.get(+t.dataset.season);
     if (s.closed) {
