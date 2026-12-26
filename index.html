@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.26.2">
+<meta name="build" content="2026.12.26.3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -3258,7 +3258,7 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
-  { v: "2026.12.26.2", d: "26.12.2026", items: [
+  { v: "2026.12.26.3", d: "26.12.2026", items: [
     "Besprechungstag und Uhrzeit sind konfigurierbar, einzelne Termine lassen sich verschieben. Filmwochen, Fristen und Benachrichtigungen passen sich automatisch an.",
     "Staffeln und Sonderformate unterstützen einen individuellen Pick-Plan mit frei wählbarer Reihenfolge und mehreren Picks pro Person."
   ] },
@@ -5301,16 +5301,18 @@ function weekLine(f, all, r) {
   return h + (miss.length ? '<span class="wday wmis" data-t="wm" style="left:' + pc(stop) + '">' + (miss.length === 1 ? "Fehlt noch" : "Fehlen noch") + "</span>" : "");
 }
 function endAnchor(t, i, n) { return t.length < 6 || (i && i < n - 1) ? "middle" : i ? "end" : "start"; }
+function revealEve(f) { const d = f.week_start ? filmEnd(f) : ""; return S.admin && !!d && S.data.today === d && clubNow() >= meetAt(d); }
+function revealBtn(f, sm) { return '<button class="btn' + (sm ? " sm" : "") + '" data-act="reveal" data-film="' + f.id + '" data-on="1" data-t="gv">Bewertungen aufdecken</button>'; }
 function weekFilm(f, cur) {
   const s = S.sn.get(f.season_id), open = !!s && !s.closed, now = f === cur, soon = weekSoon(f, cur), pk = S.m.get(f.picked_by), r = S.r.get(f.id) || new Map(), run = now && f.hid && !!f.week_start, blind = S.viewer && f.hid && !soon;
-  const all = voters(f).map((id) => S.m.get(id)).filter(Boolean), miss = all.filter((m) => !r.has(m.id)), len = f.title.length, no = weekNo(f);
-  let h = '<div class="card wpan" data-w="f' + f.id + '" data-fid="' + f.id + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 26 ? ' class="lang"' : "") + "><span>" + esc(f.title) + '</span></h2><div class="mute" data-t="z1">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">' + filmFacts(f) + '</div><div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button>' + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + (f.week_start ? '<span class="mute small" data-t="wk">' + (no ? "Woche " + no + ", " : "") + fmtWeek(f) + "</span>" : "") + "</div></div>";
+  const all = voters(f).map((id) => S.m.get(id)).filter(Boolean), miss = all.filter((m) => !r.has(m.id)), len = f.title.length, no = weekNo(f), eve = run && open && revealEve(f), lead = eve && !wideHome();
+  let h = '<div class="card wpan" data-w="f' + f.id + '" data-fid="' + f.id + '"><div class="wartb"></div><div class="wp1">' + (lead ? '<div class="fea" data-t="fa"><div><b>Zeit zum Aufdecken</b><span class="mute small">' + r.size + " von " + all.length + " haben bewertet</span></div>" + revealBtn(f) + "</div>" : "") + '<div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 26 ? ' class="lang"' : "") + "><span>" + esc(f.title) + '</span></h2><div class="mute" data-t="z1">' + [f.year || "", esc((f.genres || "").split("|").filter(Boolean).join(", "))].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">' + filmFacts(f) + '</div><div class="row wpk"><button class="btn alt sm" data-act="film" data-film="' + f.id + '">Details &amp; Streaming</button>' + (pk ? '<span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(pk) + "</span>" : "") + (f.week_start ? '<span class="mute small" data-t="wk">' + (no ? "Woche " + no + ", " : "") + fmtWeek(f) + "</span>" : "") + "</div></div>";
   if (soon) h += '<div class="mute wsoon" data-t="so">' + (f.week_start > S.data.today ? "Bewerten geht ab dem " + fmtDay(f.week_start) : "Läuft ab Mitternacht.") + "</div>";
   else if (!S.viewer) h += '<div class="wr"><h3 data-t="rl">Meine Bewertung</h3>' + ratingWidget(f).replace(/data-score="(\d+)"/g, '$& data-t="b$1"').replace('<div class="mute small', '<div data-t="rn" class="mute small') + (canRate(f) ? "" : '<div class="mute small" data-t="rn">' + (open ? "Du bist in dieser Staffel nicht dabei." : "Staffel abgeschlossen.") + "</div>") + "</div>";
   h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (f.hid && !soon && !blind ? "Gesehen" : "Bewertungen") + (blind ? "" : " (" + r.size + " von " + all.length + ")") + "</h3>";
   if (blind) return h + '</div><div class="wpv bl"><span class="mute" data-t="so">Sichtbar, sobald sie aufgedeckt sind.</span></div></div></div>';
   if (run) {
-    h += '<div class="row wpe">' + (miss.length ? "" : '<span class="mute small" data-t="ga">Alle haben bewertet.</span>') + (r.size ? '<span class="wpb" data-t="gp" data-q><span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span></span>" : "") + (S.admin && miss.length ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '" data-t="gn">In Discord erinnern</button>' : "") + meetQuick(f) + (S.admin && open ? '<button class="btn sm" data-act="reveal" data-film="' + f.id + '" data-on="1" data-t="gv">Bewertungen aufdecken</button>' : "") + "</div>";
+    h += '<div class="row wpe">' + (miss.length ? "" : '<span class="mute small" data-t="ga">Alle haben bewertet.</span>') + (r.size ? '<span class="wpb" data-t="gp" data-q><span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span></span>" : "") + (S.admin && miss.length ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '" data-t="gn">In Discord erinnern</button>' : "") + meetQuick(f) + (S.admin && open && !lead ? revealBtn(f, !eve) : "") + "</div>";
   } else if (!f.hid && f.tmdb_id && !soon) h += '<div class="extr" data-fid="' + f.id + '" data-t="ex"></div>';
   h += "</div>";
   if (run && wideHome()) return h + '<div class="wpv"><div class="votes wrun">' + weekLine(f, all, r) + "</div></div></div></div>";
@@ -5343,7 +5345,7 @@ function weekPause(s) {
   const l = weekFilms(s).filter((f) => f.avg !== null), sc = rbScope("s-" + s.id), d = rbData(sc), wait = !rbOver(s), next = rbNext(s), last = weekFilms(s).filter((f) => f.week_start).pop(), top = d.top[0] || l[0], tie = d.top.length ? rbTies(d) : [], first = next && ((S.fs.get(next.id) || []).map((f) => f.week_start).filter(Boolean).sort()[0] || next.start_date);
   const slot = next && openSlots(next).find((o) => o.m.id === S.me.id), mine = slot && !slot.first && aheadMay(S.me.id) ? slot : null, lead = next && openSlots(next)[0];
   let h = '<div class="card wpan" data-w="pz" data-fid="' + (!wait && top ? top.id : 0) + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"><span>Das war ' + esc(seasonTitle(s)) + '</span></h2><div class="mute" data-t="z1">';
-  if (wait) h += "„" + esc(last.title) + '“ ist noch verdeckt.</div><div class="mute" data-t="z2">Der Rückblick öffnet, sobald der Film aufgedeckt ist, spätestens um Mitternacht.</div><div class="row wpk"><button class="btn alt" data-act="week" data-n="f' + last.id + '">Zum letzten Film</button></div></div><div class="rhf" data-t="so">' + rbShade() + "</div>";
+  if (wait) h += "„" + esc(last.title) + '“ ist noch verdeckt.</div><div class="mute" data-t="z2">Der Rückblick öffnet nach dem Aufdecken, spätestens um Mitternacht.</div><div class="row wpk">' + (S.admin && last.hid ? revealBtn(last) : "") + '<button class="btn alt" data-act="week" data-n="f' + last.id + '">Zum letzten Film</button></div></div><div class="rhf" data-t="so">' + rbShade() + "</div>";
   else h += (tie.length ? (tie.length > 1 ? "Filme" : "Film") + " der Staffel: " + rbNames(tie) : rbLead({ ...sc, done: false }, d)) + '</div><div class="mute" data-t="z2">' + (next ? '<a class="slink" href="#/season/' + next.id + '">' + esc(seasonTitle(next)) + "</a>" + (first ? " beginnt am " + fmtDay(first) : " ist angelegt.") : s.closed ? "Die nächste Staffel ist noch nicht angelegt." : rbMiss(s).length ? "Noch ohne Film: " + rbMiss(s).map((m) => esc(m.name)).join(", ").replace(/, ([^,]*)$/, " und $1") + ". Kommt noch einer dazu, zählt er mit." : "Neue Bewertungen zählen noch mit, bis die Staffel abgeschlossen ist.") + '</div><div class="row wpk">' + (top ? rbBtns(sc) : "") + (mine ? '<button class="btn alt" data-act="addahead" data-m="' + S.me.id + '" data-season="' + next.id + '">' + (mine.pre ? "Meinen Film ändern" : "Meinen Film eintragen") + "</button>" : "") + (S.admin ? (next ? (lead && lead.m.id !== S.me.id ? '<button class="btn alt" data-act="addfilm" data-season="' + next.id + '">Film für ' + esc(lead.m.name) + " eintragen</button>" : "") : '<button class="btn alt" data-act="newseason">Neue Staffel anlegen</button>') : "") + "</div></div>" + (d.top.length > 3 ? '<div class="rhf" data-t="so">' + rbFan(d.top.slice(0, 3), false, true) + "</div>" : "");
   h += '</div><div class="wp2"><div class="wph">';
   if (wait && S.viewer) return h + '<h3 data-t="gh">Bewertungen</h3></div><div class="wpv bl"><span class="mute" data-t="p0">Sichtbar, sobald sie aufgedeckt sind.</span></div></div></div>';
@@ -8798,7 +8800,7 @@ const H = {
   },
   week: (t) => {
     const n = t.dataset.n;
-    if (t.closest(".wcd").classList.contains("on")) { if (n[0] === "f") openFilm(+n.slice(1)); else if (n[0] === "s") location.hash = "#/season/" + n.slice(1); else if (n === "yr") H.rbgift(); return; }
+    if (t.closest(".wcd.on")) { if (n[0] === "f") openFilm(+n.slice(1)); else if (n[0] === "s") location.hash = "#/season/" + n.slice(1); else if (n === "yr") H.rbgift(); return; }
     const view = $("#view");
     if (!wideHome()) view.style.minHeight = Math.ceil(view.getBoundingClientRect().height) + "px";
     S.wk = n;
