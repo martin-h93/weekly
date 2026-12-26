@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.26.6">
+<meta name="build" content="2026.12.26.7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -581,10 +581,6 @@ html[data-theme=light] .rate10 button.sel{color:#fff}
 .fdt{font-weight:800;font-size:1.3rem;line-height:1.2;margin:0 0 6px}
 .fdt span{font-weight:500;font-size:.95rem;color:var(--mute)}
 @media(max-width:520px){.fdr{grid-template:"a m x" auto "a w x" auto/auto minmax(0,1fr) auto;padding:9px 12px}.fda{margin-right:10px}.fdg .fdm{font-size:.95rem}.fdw{margin:2px 0 0}.fdc{gap:12px;padding:8px 12px}.fdp{width:78px}.fdb{grid-template:"h x" auto "m m" auto "w w" auto/minmax(0,1fr) auto}.fdh{padding:1px 0 3px;font-size:.88rem}.fdt{font-size:1.15rem;margin-bottom:4px}}
-.sthumb{width:46px;flex:none;border-radius:7px;padding:0;box-shadow:none}
-.sthumb .ph svg{width:66%}
-.srow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
-.crownf{font-weight:600}
 .rldh{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
 .rldh:first-child{margin-top:2px}
 .rlrow{align-items:flex-start;gap:10px}
@@ -765,7 +761,6 @@ body{padding-right:0}
 #view[data-r=home]{overflow-anchor:none}
 #view[data-r=profile]{max-width:65rem}
 #view[data-r=admin]{max-width:72rem}
-#view[data-r=seasons] .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts .opt{margin:0;background:var(--panel)}
 html[data-theme] .top{background:transparent;border-bottom:1px solid transparent;box-shadow:none;transition:background .25s,border-color .25s}
@@ -1003,7 +998,6 @@ html[data-theme=light] .wday.now{color:var(--text)}
 .dkh h2{margin:0;font-size:1.25rem}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:24px 20px;padding-right:8px}
 .dk .kb{box-shadow:4px -4px 0 var(--edge1),8px -8px 0 var(--edge2)}
-html[data-theme] .sthumb.stk{box-shadow:3px -3px 0 var(--edge1),6px -6px 0 var(--edge2)}
 .dk .dkt{display:flex;justify-content:space-between;gap:6px;width:100%;padding:8px 2px 0;font-size:.82rem;color:var(--mute)}
 .dk .dkt b{color:var(--text)}
 .dkopen .kc{animation:deal .42s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*26ms)}
@@ -1026,9 +1020,6 @@ html[data-theme] .tile:hover{border-color:var(--gold);box-shadow:none}
 .tile .poster{padding:0}
 .tile .badge .avg{box-shadow:none}
 .scard{border-radius:14px}
-.sthumb.stk{width:54px;margin:8px 10px 2px 2px;border:3px solid #fffdf6;border-radius:7px}
-.sthumb.sback{display:grid;place-items:center;aspect-ratio:2/3;background:var(--back);color:#f7f2e6}
-.sback svg{width:62%;height:auto}
 .own{display:inline-block;min-width:33px;padding:2px 5px;border-radius:7px;background:#f7f2e6;color:#5b5343;font-size:.74rem;font-weight:600;line-height:1.35;text-align:center;white-space:nowrap}
 .own b{color:#221d14;font-weight:800;font-variant-numeric:tabular-nums}
 .tile .badge{display:flex}
@@ -1044,6 +1035,113 @@ html[data-theme] .tile:hover{border-color:var(--gold);box-shadow:none}
 .strow::-webkit-scrollbar{display:none}
 .strow>*{flex:none;white-space:nowrap}
 }
+.svy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.svy.solo{grid-template-columns:minmax(0,44rem)}
+.svy .btn{text-decoration:none}
+.svl{display:grid;gap:12px;min-width:0}
+.enter .svl>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.svq{padding:26px 28px 28px;border-radius:16px}
+html[data-theme] .svq{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.svk{display:flex;align-items:center;gap:9px;margin:0 0 4px;color:var(--mute);font-weight:600}
+.svk i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.svq h2{margin:0;font-size:3rem;font-weight:800;letter-spacing:-.035em;line-height:1.05;overflow-wrap:anywhere}
+.svqh{display:flex;align-items:flex-end;gap:26px}
+.svqp{flex:none;width:38%;max-width:220px;padding:0;border-radius:9px}
+.svq .kb .poster{border-radius:5px}
+html[data-theme=light] .svq .kb{box-shadow:0 0 0 1px var(--line)}
+.svqp:is(:hover,:focus-visible) .kb{transform:translateY(-4px)}
+.svh{min-width:0}
+.svh h2{margin-bottom:16px}
+.svh h2~.mute{line-height:1.8}
+.svft{margin:2px 0 6px;font-size:1.3rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.svg{margin-top:24px}
+.svgb{display:flex;gap:4px;margin-bottom:9px}
+.svgb i{flex:1 1 0;min-width:0;height:8px;border-radius:3px;background:color-mix(in srgb,var(--gold) 55%,var(--panel))}
+.svgb i.on{background:var(--gold)}
+html[data-theme=light] .svgb i{background:color-mix(in srgb,var(--accent) 55%,var(--panel))}
+html[data-theme=light] .svgb i.on{background:color-mix(in srgb,var(--accent) 80%,#000)}
+html[data-theme] .svgb i.nx{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.svgt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.svf{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px}
+.svf dt{font-size:.82rem;color:var(--mute)}
+.svf dd{margin-top:2px;font-weight:700;overflow-wrap:anywhere}
+.svnx{margin-top:18px;line-height:2}
+.svb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.svn h2{margin-bottom:14px;font-size:2.4rem;text-wrap:balance}
+.svn .mute{margin-top:6px;line-height:1.7}
+.svp{flex-wrap:wrap;gap:2px 14px;padding:14px 20px}
+.svp b{overflow-wrap:anywhere}
+.svj{gap:10px;min-width:0}
+.svw{position:relative}
+.svo{padding:0;overflow:hidden}
+.svo>summary{display:flex;align-items:center;gap:18px;min-height:4.4rem;padding:10px 18px;border-radius:13px;list-style:none;cursor:pointer}
+.svo>summary::-webkit-details-marker{display:none}
+.svw:has(>.svrb)>.svo>summary{padding-right:10.5rem}
+.svo>summary>svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+html[data-theme=light] .svo>summary>svg{stroke:var(--mute)}
+.svo[open]:not(.shut)>summary>svg{transform:rotate(90deg)}
+.svo>summary>b{flex:none;font-size:1.4rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.svo>summary:hover>b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.svo>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.svj .svw>.svrb.btn{position:absolute;gap:.35em;right:18px;top:2.2rem;translate:0 -50%}
+.svox{display:flex;align-items:center;gap:18px;min-width:0}
+.svm{display:flex;flex:none;width:138px;gap:5px}
+html[data-theme] :is(.svm,.svi) .poster{flex:none;width:30px;padding:0;border-radius:4px;box-shadow:none}
+.svoi{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.svoi small{display:block;font-size:.82rem}
+.svol{padding:6px 8px 8px;border-top:1px solid var(--line)}
+.svol:empty{display:none}
+.svi{display:grid;grid-template-columns:38px 3rem minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .2s}
+.svi:hover{background:var(--panel2)}
+.svi:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+html[data-theme] .svi .poster{width:38px}
+.svz{background:var(--back);color:#f7f2e6}
+.svz svg{width:62%}
+.svi.sp{grid-template-columns:38px minmax(0,10rem) minmax(0,1fr) auto}
+.svin{overflow-wrap:anywhere}
+.svit{min-width:0;font-weight:600}
+.svit>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svit small{font-size:.8rem;font-weight:400}
+@media(min-width:1001px) and (min-height:880px){.svl{position:sticky;top:84px}}
+@media(min-width:1800px){
+.svqp{max-width:290px}
+.svo>summary{gap:26px;min-height:6.4rem;padding-left:26px}
+.svj .svw>.svrb.btn{top:3.25rem}
+.svo>summary>b{font-size:1.7rem}
+.svm{width:200px;gap:8px}
+html[data-theme] .svm .poster{width:44px}
+}
+@media(max-width:1000px){.svy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.svq{padding:18px 16px}
+.svq h2{font-size:1.8rem}
+.svn h2{font-size:1.7rem}
+.svqh{gap:16px}
+.svqp{width:112px}
+.svh h2{margin-bottom:10px}
+.svft{font-size:1.1rem}
+.svg{margin-top:18px}
+.svf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:16px}
+.svf>:last-child:not(:first-child){grid-column:1/-1}
+.svb .btn{flex:1 1 100%;justify-content:center}
+.svo>summary{gap:10px;min-height:4.55rem;padding:9px 14px}
+.svw:has(>.svrb)>.svo>summary{padding-right:7rem}
+.svo>summary>b{font-size:1.2rem}
+.svj .svw>.svrb.btn{right:12px;top:2.3rem;min-height:42px;padding:9px 11px}
+.svrb span{display:none}
+.svm{flex:0 1 auto;width:auto;min-width:0;gap:3px}
+html[data-theme] .svm .poster{width:23px}
+.svoi>span{display:none}
+.svox{flex-direction:column;align-items:flex-start;gap:4px}
+.svoi small{font-size:.75rem}
+.svi,.svi.sp{grid-template-columns:38px minmax(0,1fr) auto;gap:0 12px}
+.svi .poster{grid-row:1/3}
+.svin{grid-area:1/2;align-self:end}
+.svit{grid-area:2/2;align-self:start}
+.svip{display:none}
+.svi .avg{grid-area:1/3/3/4}
+}
+@media(prefers-reduced-motion:reduce){.svo>summary>svg,.svi{transition:none}.enter .svl>*{animation:none}}
 #view[data-r=feed]{max-width:47rem}
 .fdl{gap:0}
 .fgr{display:grid;grid-template-columns:4.3rem minmax(0,1fr);gap:0 18px;align-items:start;padding:18px 0;border-top:1px solid var(--gl)}
@@ -1276,7 +1374,7 @@ html.vts::view-transition-old(fq){display:none}
 html.vts::view-transition-new(fq){animation:none;mix-blend-mode:normal}
 #view .fdl{transition:opacity .25s}
 #view.busy .fdl{opacity:.5;transition-delay:.18s}
-@media(max-width:1000px){#view[data-r=seasons] .list{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1001px){.nv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 @media(min-width:1001px) and (max-width:1290px){.wcd .mchip{font-size:.7rem;padding:2px 7px}.wcd .mchip .mav{display:none}}
@@ -1779,8 +1877,6 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 .rvs b{padding:4px 8px;border-radius:8px;color:#fff;font-size:1.05rem}
 .rvs>i{flex:0 1 34px;height:2px;background:var(--gl)}
 .rno{margin-top:30px}
-.rdk{grid-template-columns:repeat(auto-fill,98px);margin-bottom:34px}
-.rdk a{text-decoration:none}
 .rhf{justify-self:end;align-self:center;margin-right:40px}
 .rsk{display:flex;align-items:flex-end;gap:4px;flex:1;height:5.4rem}
 .rsk i{flex:1;min-height:6px;border-radius:3px 3px 0 0}
@@ -1819,9 +1915,7 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 .rpe{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
 .rpe>div:nth-child(n){padding:18px 0;border-left:0}
 .rpe>div+div{border-top:1px solid var(--gl)}
-.rdk{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rhf{align-self:center;margin:22px 0 0}
-.rdk .dkt span{display:none}
 .rsk{gap:2px;height:4rem}
 .wpan .wpk>.btn{flex:1 1 40%;justify-content:center}
 }
@@ -3437,6 +3531,9 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Tab" && (i < 0 || (e.shiftKey ? i === 0 : i === l.length - 1))) { if (e.shiftKey) e.preventDefault(); onlClose(true); }
 }, true);
 const CHANGES = [
+  { v: "2026.12.26.7", d: "26.12.2026", items: [
+    "Die Staffelübersicht ist neu strukturiert: Die laufende Staffel erscheint als eigenständiger Bereich mit Fortschritt, Besprechungstermin und Zwischenstand. Abgeschlossene Staffeln und Sonderformate sind nach Jahren gruppiert und bedarfsweise aufklappbar."
+  ] },
   { v: "2026.12.26.6", d: "26.12.2026", items: [
     "Die Online-Anzeige ist als aufklappbare Mitgliederliste mit Anwesenheitsstatus und direkter Profilnavigation ausgeführt. Aktionen im Mitgliederprofil sind neu angeordnet, Rückblicke zentral unter Staffeln gebündelt. Layoutberechnung des Zeitstrahls beim Seitenwechsel korrigiert. Ladeanimationen beruhigt, Anmeldedialog gegen versehentliches Schließen gesichert."
   ] },
@@ -6161,23 +6258,59 @@ function viewFeed() {
   return head + hints.map((t) => '<div class="mute small" style="margin:-4px 0 12px">' + t + "</div>").join("") + '<div class="fdl">' + h + "</div>" + feedPager();
 }
 
+const SV = { open: new Set() };
+function svOf(s) {
+  const all = weekFilms(s), open = openSlots(s).filter((o) => !o.extra), c = s.kind === "season" ? currentFilm(true) : null, cur = c && c.season_id === s.id ? c : null, top = all.filter((f) => f.avg !== null).sort((a, b) => b.avg - a.avg);
+  return { s, all, open, cur, avg: seasonMean(all), best: all.find((f) => f.crown) || top[0] || null, n: all.length + open.length, over: s.kind === "season" && !s.closed && rbOver(s) };
+}
+function svYear(s) {
+  const n = new Map();
+  if (s.kind === "special") return (s.start_date || "").slice(0, 4);
+  weekFilms(s).forEach((f) => { const y = rbYear(f); if (y) n.set(y, (n.get(y) || 0) + 1); });
+  return n.size ? [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0] : (s.start_date || "").slice(0, 4);
+}
+function svLink(href, text, alt) { return '<a class="btn' + (alt ? " alt" : "") + '" href="' + href + '">' + text + "</a>"; }
+function svFact(k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
+function svFilm(f) { return '<button class="flk" data-act="film" data-film="' + f.id + '">' + esc(f.title) + "</button>"; }
+function svMeet(f) { const m = meetOf(filmEnd(f)); return DAYS[dayOfWeek(m.day)].slice(0, 2) + " " + fmtDay(m.day) + ", " + clockText(m.time); }
+function svRun(s) {
+  const d = svOf(s), c = d.cur, o = d.open[0], next = c ? d.open : d.open.slice(1), wk = c ? weekNo(c) : Math.min(d.n, d.all.length + 1), end = seasonEnd(s);
+  const now = c ? '<p class="mute">Diese Woche</p><p class="svft">' + svFilm(c) + "</p>" + (S.m.get(c.picked_by) ? '<p class="mute">Pick von ' + mchip(S.m.get(c.picked_by)) + "</p>" : "") : d.over ? '<p class="mute">Alle Filme sind gelaufen.</p>' : o ? '<p class="mute">' + (o.week > S.data.today ? "Weiter geht es am " + fmtDay(o.week) : "Noch kein Film für diese Woche") + "</p><p class=\"mute\">Dran ist " + mchip(o.m) + "</p>" : "";
+  let h = '<section class="card svq" aria-label="' + esc(seasonTitle(s)) + '"><div class="svqh">' + (c ? '<button class="svqp" data-act="film" data-film="' + c.id + '" aria-label="' + esc(c.title) + ' öffnen"><span class="kb">' + (c.poster ? '<div class="poster ld"><img decoding="async" src="' + posterUrl(c) + '" alt=""></div>' : posterBox(c)) + "</span></button>" : "") + '<div class="svh"><p class="svk"><i></i>' + (d.over ? "Zu Ende" : "Läuft gerade") + "</p><h2>" + esc(seasonTitle(s)) + "</h2>" + now + "</div></div>";
+  if (d.n) h += '<div class="svg"><div class="svgb" aria-hidden="true">' + d.all.map((f) => "<i" + (f === c ? ' class="on"' : f.week_start > S.data.today ? ' class="nx"' : "") + "></i>").join("") + d.open.map(() => '<i class="nx"></i>').join("") + '</div><div class="svgt"><b>' + (d.over ? d.n + " Filme" : "Woche " + wk + " von " + d.n) + "</b>" + (end ? '<span class="mute">bis ' + fmtFull(end) + "</span>" : "") + "</div></div>";
+  const facts = (c ? svFact("Besprechung", svMeet(c)) : "") + (d.avg === null ? "" : svFact("Bisher im Schnitt", fmtNum(d.avg))) + (d.best ? svFact("Bisher vorn", svFilm(d.best) + " " + fmtNum(d.best.avg)) : "");
+  if (facts) h += '<dl class="svf">' + facts + "</dl>";
+  if (next.length) h += '<p class="mute svnx">Danach ' + next.slice(0, 3).map((x) => mchip(x.m)).join(" ") + "</p>";
+  return h + '<div class="svb">' + svLink("#/season/" + s.id, "Zur ganzen Staffel") + (d.over ? svLink("#/recap/s-" + s.id, "Rückblick", true) : "") + "</div></section>";
+}
+function svRest(p, l) {
+  const days = p && p.start_date ? dayCount(S.data.today, p.start_date) : 0, d = l && svOf(l), who = p && S.m.get((picksOf(p) ? picksLeft(p) : (S.sm.get(p.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest"))[0]);
+  let h = '<section class="card svq svn"><p class="svk">Staffelpause</p><h2>' + (p ? esc(seasonTitle(p)) + (days > 0 ? " beginnt " + (days === 1 ? "morgen" : "in " + days + " Tagen") : " ist geplant") : "Gerade läuft keine Staffel") + "</h2>";
+  if (days > 0) h += '<p class="mute">Los geht es am ' + dayLong(p.start_date) + "</p>";
+  else if (!p) h += '<p class="mute">Die nächste ist noch nicht geplant.</p>';
+  if (who) h += '<p class="mute">Den Anfang macht ' + mchip(who) + "</p>";
+  if (d && d.best) h += '<p class="mute">Film der ' + esc(seasonTitle(l)) + ": " + svFilm(d.best) + "</p>";
+  return h + '<div class="svb">' + (d && d.best ? svLink("#/recap/s-" + l.id, "Rückblick auf " + esc(seasonTitle(l))) : "") + (p ? svLink("#/season/" + p.id, "Zur " + esc(seasonTitle(p)), !!(d && d.best)) : "") + "</div></section>";
+}
+function svNote(s) {
+  const st = seasonState(s), n = (S.fs.get(s.id) || []).length;
+  return '<div class="card scard svp" data-act="gotoseason" data-s="' + s.id + '" role="link" tabindex="0"><b>' + esc(seasonTitle(s)) + '</b><span class="mute">' + (s.kind === "special" ? "Sonderformat, " : "") + (st === "geplant" ? "geplant" + (s.start_date ? " ab " + fmtFull(s.start_date) : "") : s.kind === "special" && !s.start_date ? n + (n === 1 ? " Film" : " Filme") : "läuft") + "</span></div>";
+}
+function svLine(s) {
+  const d = svOf(s), t = d.best, m = t && s.kind !== "special" && S.m.get(t.picked_by), sp = s.kind === "special", n = d.all.length;
+  return '<div class="svi' + (sp ? " sp" : "") + '" data-act="gotoseason" data-s="' + s.id + '" role="link" tabindex="0">' + (t ? posterBox(t, true) : '<div class="poster svz">' + RING + "</div>") + '<b class="svin">' + esc(s.name) + '</b><span class="svit">' + (t ? "<span>♕ " + esc(t.title) + "</span>" : "") + '<small class="mute">' + (sp ? "Sonderformat, " : "") + n + (n === 1 ? " Film" : " Filme") + (s.start_date ? (sp ? ", " : ", ab ") + fmtDay(s.start_date) : "") + "</small></span>" + (m ? '<span class="svip">' + mchip(m) + "</span>" : "") + (d.avg === null ? "" : '<span class="avg" style="background:' + heat(d.avg) + '">' + fmtNum(d.avg) + "</span>") + "</div>";
+}
+function svFold(y, l, rb) {
+  const reg = l.filter((s) => s.kind !== "special"), sp = l.length - reg.length, names = reg.map((s) => esc(s.name)).join(", "), more = sp ? sp + (sp === 1 ? " Sonderformat" : " Sonderformate") : "";
+  return '<div class="svw"><details class="card svo" data-y="' + y + '"' + (SV.open.has(y) ? " open" : "") + '><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b>' + (y || "Ohne Datum") + '</b><span class="svox"><span class="svm" aria-hidden="true">' + reg.map((s) => svOf(s).best).filter(Boolean).slice(0, 4).map((f) => posterBox(f, true)).join("") + '</span><span class="svoi mute">' + (names ? "<span>" + names + "</span>" : "") + (more ? "<small>" + more + "</small>" : "") + '</span></span></summary><div class="svol">' + l.map(svLine).join("") + "</div></details>" + (rb ? '<a class="btn sm' + (rbShut(rbScope(y)) ? "" : " alt") + ' svrb" href="' + rbHref(y) + '" aria-label="Rückblick ' + y + '">Rückblick<span>' + y + "</span></a>" : "") + "</div>";
+}
 function viewSeasons() {
-  const d = S.data;
-  const card = (s) => {
-    const fl = S.fs.get(s.id) || [];
-    const avgs = fl.filter((f) => f.avg !== null);
-    const sa = avgs.length ? avgs.reduce((a, f) => a + f.avg, 0) / avgs.length : null;
-    const crown = fl.find((f) => f.crown);
-    const cur = s.kind === "season" && seasonState(s) === "läuft" ? currentFilm() : null, top = crown || (cur && cur.season_id === s.id ? cur : null);
-    const cp = top ? S.m.get(top.picked_by) : null;
-    const th = top ? posterBox(top, true, "sthumb stk") : '<div class="sthumb stk sback">' + RING + "</div>";
-    return '<div class="card scard" data-act="gotoseason" data-s="' + s.id + '" role="link" tabindex="0">' + th + '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:1.05rem">' + esc(s.name) + (seasonState(s) === "läuft" ? ' <span class="lock" style="color:var(--good)">· läuft</span>' : ' <span class="lock mute">· ' + seasonState(s) + "</span>") + '</div><div class="mute small">' + (s.kind === "special" ? "Sonderformat" : fl.length + " Filme") + (s.start_date ? " · ab " + fmtFull(s.start_date) : "") + "</div>" + (top ? '<div class="small srow"><span class="crownf">' + (crown ? "♕ " : "Diese Woche: ") + esc(top.title) + "</span>" + (cp ? '<span class="mute">Pick von</span>' + mchip(cp) : "") + "</div>" : "") + "</div>" + (sa !== null ? '<span class="avg" style="background:' + heat(sa) + '">' + fmtNum(sa) + "</span>" : "") + "</div>";
-  };
-  const reg = d.seasons.filter((s) => s.kind !== "special").reverse();
-  const sp = d.seasons.filter((s) => s.kind === "special").reverse();
-  let h = '<h1>Staffeln</h1><div class="list">' + reg.map(card).join("") + "</div>" + rbDecks();
-  if (sp.length) h += '<h2>Sonderformate</h2><div class="mute small" style="margin-bottom:10px">Events zählen nicht in Statistik und Profilen.</div><div class="list">' + sp.map(card).join("") + "</div>";
-  return h;
+  const all = S.data.seasons, open = all.filter((s) => s.kind === "season" && !s.closed), film = currentFilm(true), live = open.filter((s) => seasonState(s) === "läuft"), run = live.find((s) => film && s.id === film.season_id) || live.find((s) => !rbOver(s)) || live[0], plan = open.find((s) => s !== run);
+  const by = new Map(), last = all.filter((s) => s.kind === "season" && s.closed).pop(), rb = new Set(rbYears().map(String));
+  all.filter((s) => s.closed).reverse().forEach((s) => { const y = svYear(s); by.set(y, (by.get(y) || []).concat(s)); });
+  rb.forEach((y) => { if (!by.has(y)) by.set(y, []); });
+  const side = all.filter((s) => !s.closed && s !== run && (run || s !== plan)), ys = [...by.keys()].sort().reverse();
+  return '<h1>Staffeln</h1><div class="svy' + (ys.length ? "" : " solo") + '"><div class="svl">' + (run ? svRun(run) : svRest(plan, last)) + side.map(svNote).join("") + "</div>" + (ys.length ? '<section class="list svj" aria-label="Frühere Staffeln">' + ys.map((y) => svFold(y, by.get(y).sort((a, b) => (b.start_date || "").localeCompare(a.start_date || "")), rb.has(y))).join("") + "</section>" : "") + "</div>";
 }
 
 function nameWidth(names) {
@@ -7072,10 +7205,6 @@ function rbBtns(sc) { return '<a class="btn" href="' + rbHref(sc.key) + '">' + (
 function weekYear(sc) {
   const d = rbData(sc), gift = rbGift(sc), shy = gift ? " inert" : "";
   return '<div class="card wpan ryr' + (gift ? " gift" : "") + '" data-w="yr" data-fid="0"><div class="wartb"></div><div class="wp1"' + shy + '><div class="wpl"><h2 data-t="ti"><span>Das war ' + sc.y + '</span></h2><div class="mute" data-t="z1">' + rbLead({ ...sc, done: false }, d) + '</div><div class="mute" data-t="z2">' + (!rbShut(sc) ? (rbTies(d).length > 1 ? "Filme" : "Film") + " des Jahres: " + rbNames(rbTies(d)) : "Der Film des Jahres liegt noch verdeckt.") + '</div><div class="row wpk">' + rbBtns(sc) + '</div></div><div class="rhf" data-t="so">' + (rbShut(sc) ? rbBacks(sc.key, true) : rbFan(d.top.slice(0, 3), false, true)) + '</div></div><div class="wp2"' + shy + '><div class="wph"><h3 data-t="gh">Woche für Woche</h3><span class="mute small" data-t="gr">Je höher, desto besser</span></div><div class="wpv">' + rbSpark(sc) + "</div></div>" + (gift ? rbWrap(sc) : "") + "</div>";
-}
-function rbDecks() {
-  const ys = rbYears();
-  return ys.length ? '<div class="dkh"><h2>Jahresrückblicke</h2></div><div class="decks rdk">' + ys.map((y) => { const sc = rbScope(String(y)), l = sc.films.filter((f) => f.avg !== null), t = l.slice().sort((a, b) => b.avg - a.avg)[0], shut = rbShut(sc); return '<a class="dk" href="' + rbHref(sc.key) + '" aria-label="Rückblick ' + y + '">' + (shut ? cardBack(String(y), null) : cardFace(t)) + '<span class="dkt"><b>' + y + "</b><span>" + l.length + " Filme" + "</span></span></a>"; }).join("") + "</div>" : "";
 }
 document.addEventListener("change", (e) => {
   if (!e.target.matches || !e.target.matches("[data-rb]")) return;
@@ -9733,6 +9862,10 @@ setInterval(() => {
   document.querySelectorAll("[data-cd]").forEach((n) => { n.textContent = cdText(+n.dataset.cd - clubNow()); });
 }, 30000);
 bootSafe();
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (d.matches && d.matches(".svo")) SV.open[d.open ? "add" : "delete"](d.dataset.y);
+}, true);
 </script>
 </body>
 </html>
