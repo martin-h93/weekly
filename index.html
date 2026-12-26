@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.26.5">
+<meta name="build" content="2026.12.26.6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -1031,9 +1031,12 @@ html[data-theme] .tile:hover{border-color:var(--gold);box-shadow:none}
 .sback svg{width:62%;height:auto}
 .own{display:inline-block;min-width:33px;padding:2px 5px;border-radius:7px;background:#f7f2e6;color:#5b5343;font-size:.74rem;font-weight:600;line-height:1.35;text-align:center;white-space:nowrap}
 .own b{color:#221d14;font-weight:800;font-variant-numeric:tabular-nums}
-.tile .badge{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tile .badge{display:flex}
+.rmk{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f7f2e6;color:#221d14}
+.rmk.no{background:var(--gold);color:var(--ink)}
+.rmk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .kb>.own{position:absolute;top:10px;right:10px}
-.kb>.avg+.own{top:42px}
+.kb>.rmk{position:absolute;top:10px;right:10px}
 .item .own{flex:none;border:1px solid var(--line)}
 .strow{gap:6px;margin:10px 0 6px}
 @media(max-width:760px){
@@ -3434,7 +3437,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Tab" && (i < 0 || (e.shiftKey ? i === 0 : i === l.length - 1))) { if (e.shiftKey) e.preventDefault(); onlClose(true); }
 }, true);
 const CHANGES = [
-  { v: "2026.12.26.5", d: "26.12.2026", items: [
+  { v: "2026.12.26.6", d: "26.12.2026", items: [
     "Die Online-Anzeige ist als aufklappbare Mitgliederliste mit Anwesenheitsstatus und direkter Profilnavigation ausgeführt. Aktionen im Mitgliederprofil sind neu angeordnet, Rückblicke zentral unter Staffeln gebündelt. Layoutberechnung des Zeitstrahls beim Seitenwechsel korrigiert. Ladeanimationen beruhigt, Anmeldedialog gegen versehentliches Schließen gesichert."
   ] },
   { v: "2026.12.26.4", d: "26.12.2026", items: [
@@ -4970,6 +4973,12 @@ function ownBadge(f) {
   const v = S.viewer ? undefined : myScore(f);
   return v === undefined ? "" : '<span class="own" title="Deine Bewertung">Du <b>' + v + "</b></span>";
 }
+function rateMark(f) {
+  if (S.viewer || !f.hid || f.sp) return "";
+  const done = myScore(f) !== undefined, t = done ? "Von dir bewertet" : "Deine Bewertung fehlt noch";
+  if (!done && !(canRate(f) && inSeason(S.sn.get(f.season_id), S.me.id))) return "";
+  return '<span class="rmk' + (done ? "" : " no") + '" role="img" aria-label="' + t + '" title="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (done ? "M5 12.5l4.5 4.5L19 7.5" : "M4.5 19.5l1-4.5L16 4.5l3.5 3.5L9 18.5zM13.5 7l3.5 3.5") + '"/></svg></span>';
+}
 function filmItem(f, extra, own) {
   const pk = S.m.get(f.picked_by);
   const go = ' data-act="film" data-film="' + f.id + '"';
@@ -5116,7 +5125,7 @@ function openSlots(s) {
   return order.map((_, k) => order[(from + k) % order.length]).filter((id, i) => S.m.has(id) && (i === 0 || !had.has(id))).map((id, i) => ({ k: "" + id, n: 0, m: S.m.get(id), week: weekStep(np.week, i), end: addDays(weekStep(np.week, i + 1), -1), first: i === 0, pause: i === 0 ? np.pause : 0, extra: had.has(id), pre: aheadOf(s.id, id) }));
 }
 function weekSoon(f, cur) { return f !== cur && !!f.week_start && !(S.sn.get(f.season_id) || {}).closed && (f.week_start > S.data.today || (f.week_end || addDays(f.week_start, 6)) >= S.data.today); }
-function cardFace(f, own) { return '<span class="kb">' + posterBox(f) + avgBadge(f) + (own ? ownBadge(f) : "") + (f.crown ? '<span class="cr" title="Film der Staffel">♕</span>' : "") + "</span>"; }
+function cardFace(f, mark) { return '<span class="kb">' + posterBox(f) + (avgBadge(f) || (mark ? rateMark(f) : "")) + (f.crown ? '<span class="cr" title="Film der Staffel">♕</span>' : "") + "</span>"; }
 function cardBack(text, m) { return '<span class="kb back"' + (m && /^#[0-9a-f]{6}$/i.test(m.color) ? ' style="--back:' + backHex(m.color) + '"' : "") + '><span' + (text && text.length > 5 ? ' class="tx" lang="de"' : "") + ">" + (text ? esc(text) : RING) + "</span></span>"; }
 function lockPage(on) { document.body.style.overflow = on ? "hidden" : ""; }
 function barSync() {
@@ -5970,7 +5979,7 @@ function viewArchive() {
   if (f.view !== "list") {
     h += '<div class="wall">' + shown.map((x) => {
       const pk = S.m.get(x.picked_by);
-      return '<button class="tile" data-act="film" data-film="' + x.id + '">' + posterBox(x) + '<span class="badge">' + avgBadge(x) + ownBadge(x) + '</span><div class="pickbar" style="background:' + (pk ? esc(pk.color) : "transparent") + '"></div><div class="cap"><div class="t">' + (x.crown ? "♕ " : "") + esc(x.title) + '</div><div class="mute small">' + (x.year || "") + "</div></div></button>";
+      return '<button class="tile" data-act="film" data-film="' + x.id + '">' + posterBox(x) + '<span class="badge">' + (avgBadge(x) || rateMark(x)) + '</span><div class="pickbar" style="background:' + (pk ? esc(pk.color) : "transparent") + '"></div><div class="cap"><div class="t">' + (x.crown ? "♕ " : "") + esc(x.title) + '</div><div class="mute small">' + (x.year || "") + "</div></div></button>";
     }).join("") + "</div>";
   } else {
     h += '<div class="list">' + shown.map((x) => filmItem(x, (S.sn.get(x.season_id) || {}).name + (x.week_start ? " · " + fmtWeek(x) : ""), true)).join("") + "</div>";
