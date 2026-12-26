@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.26.7">
+<meta name="build" content="2026.12.26.8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -2016,7 +2016,7 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 @media(min-width:2000px) and (min-height:1200px){.fgo .kc{width:8rem}}
 @media(max-width:760px){
 .fep{margin-top:8px}
-.wpan[data-w^=s] .wpk .btn{padding-inline:10px;white-space:nowrap}
+.wpan[data-w^=s] .wpk .btn{flex:1 1 auto;padding-inline:10px;white-space:nowrap}
 .fgo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;overflow:visible}
 .fgo .kc{width:auto}
 .fep .fes{gap:3px}
@@ -2122,6 +2122,19 @@ html[data-theme=light] .actl svg{stroke:currentColor}
 .mhead.act .macts{grid-column:1/-1}
 }
 body:has(>.logn:not(.closing)) #view .sk{animation-play-state:paused}
+.pht{container-type:inline-size;flex-direction:column;gap:5%}
+.pht>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;width:100%;padding:0 6%;font-size:max(9px,var(--fs));font-weight:700;line-height:1.18;letter-spacing:-.01em;text-align:center;text-wrap:balance;hyphens:none;overflow-wrap:anywhere}
+.pht.h3>span{hyphens:manual}
+@container (max-width:99.9px){
+.pht.h2>span{hyphens:manual}
+.kb:not(.fek):has(>:is(.avg,.rmk,.cr,.lk,.own:not(.feo))) .pht>span{margin-top:28px;-webkit-line-clamp:6}
+.fek:has(>:is(.avg,.own)) .fec>:nth-child(2) .pht>span{margin-top:26px;-webkit-line-clamp:4}
+.kb:has(>.feo) .pht>span{margin-bottom:18px;-webkit-line-clamp:4}
+}
+@container (max-width:74.9px){.pht.h1>span{hyphens:manual}}
+@container (max-width:45.9px){.pht>span{display:none}}
+@container (min-width:46px){:is(.poster,.item,.fdp) .pht>svg{display:none}}
+@container (min-width:100px){:is(.poster,.item,.fdp) .pht>svg{display:block;width:34%;opacity:.55}}
 </style>
 </head>
 <body>
@@ -3531,6 +3544,9 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Tab" && (i < 0 || (e.shiftKey ? i === 0 : i === l.length - 1))) { if (e.shiftKey) e.preventDefault(); onlClose(true); }
 }, true);
 const CHANGES = [
+  { v: "2026.12.26.8", d: "26.12.2026", items: [
+    "Filme ohne verfügbares Poster werden in Postersicht mit ihrem Titel dargestellt."
+  ] },
   { v: "2026.12.26.7", d: "26.12.2026", items: [
     "Die Staffelübersicht ist neu strukturiert: Die laufende Staffel erscheint als eigenständiger Bereich mit Fortschritt, Besprechungstermin und Zwischenstand. Abgeschlossene Staffeln und Sonderformate sind nach Jahren gruppiert und bedarfsweise aufklappbar."
   ] },
@@ -5056,7 +5072,11 @@ function openFilm(fid, ids, quiet) {
 
 const PH_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="28" width="44" height="28" rx="3" fill="rgba(255,255,255,.08)"/><path d="M10 38h44M17 46h12M17 51h20" opacity=".6"/><g transform="rotate(-14 10 26)"><rect x="10" y="17" width="44" height="9" rx="2" fill="rgba(255,255,255,.14)"/><path d="M20 17l-4 9M30 17l-4 9M40 17l-4 9M50 17l-4 9"/></g></svg>';
 function phHue(t) { let n = 0; for (const c of String(t || "")) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n % 360; }
-function phHtml(title) { const hu = phHue(title); return '<div class="ph" role="img" aria-label="Kein Poster" style="background:linear-gradient(160deg,hsl(' + hu + " 45% 26%),hsl(" + ((hu + 30) % 360) + ' 40% 10%))">' + PH_SVG + "</div>"; }
+function phBreak(t) { return t.replace(/[\p{L}]{9,}/gu, (w) => w.replace(/([aeiouyäöü][^aeiouyäöü]*?)(?=(?:sch|ch|ck|ph|th|qu|[^aeiouyäöü])[aeiouyäöü])/gi, (m, x, i) => (i + m.length < 3 || w.length - i - m.length < 3 ? m : m + "\u00ad"))); }
+function phHtml(title) {
+  const hu = phHue(title), t = String(title || "").trim(), long = Math.max(1, ...t.split(/[\s-]+/).map((w) => w.length)), size = Math.min(15, 140 / Math.min(long, 17), 96 / Math.sqrt(t.length || 1)).toFixed(1), cut = long > 17 ? " h3" : long > 13 ? " h2" : long > 8 ? " h1" : "";
+  return '<div class="ph' + (t ? " pht" + cut : "") + '" role="img" aria-label="' + (t ? esc(t) : "Kein Poster") + '" style="background:linear-gradient(160deg,hsl(' + hu + " 45% 26%),hsl(" + ((hu + 30) % 360) + ' 40% 10%))">' + PH_SVG + (t ? '<span style="--fs:' + size + 'cqw">' + esc(phBreak(t)) + "</span>" : "") + "</div>";
+}
 function posterBox(f, small, cls) {
   const c = cls ? " " + cls : "";
   if (!f.poster) return '<div class="poster' + c + '">' + phHtml(f.title) + "</div>";
@@ -5714,7 +5734,7 @@ function deckHtml(s) {
 }
 function archCards(s) {
   const n = (S.fs.get(s.id) || []).length + openSlots(s).length;
-  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<div class="kc" data-n="k' + f.id + '"><button type="button" class="wcb" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f, true) + (f.poster ? "" : '<span class="kt">' + esc(f.title) + "</span>") + "</button>" + mchip(S.m.get(f.picked_by)) + "</div>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.k + '">' + cardBack("", o.m) + mchip(o.m) + "</div>").join("") + "</div>";
+  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<div class="kc" data-n="k' + f.id + '"><button type="button" class="wcb" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f, true) + "</button>" + mchip(S.m.get(f.picked_by)) + "</div>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.k + '">' + cardBack("", o.m) + mchip(o.m) + "</div>").join("") + "</div>";
 }
 function archDecks() {
   const all = S.data.seasons.slice().reverse(), top = S.sn.get(+S.f.deck) || activeSeason(), rest = all.filter((s) => s !== top), reg = rest.filter((s) => s.kind !== "special"), sp = rest.filter((s) => s.kind === "special");
@@ -6276,7 +6296,7 @@ function svMeet(f) { const m = meetOf(filmEnd(f)); return DAYS[dayOfWeek(m.day)]
 function svRun(s) {
   const d = svOf(s), c = d.cur, o = d.open[0], next = c ? d.open : d.open.slice(1), wk = c ? weekNo(c) : Math.min(d.n, d.all.length + 1), end = seasonEnd(s);
   const now = c ? '<p class="mute">Diese Woche</p><p class="svft">' + svFilm(c) + "</p>" + (S.m.get(c.picked_by) ? '<p class="mute">Pick von ' + mchip(S.m.get(c.picked_by)) + "</p>" : "") : d.over ? '<p class="mute">Alle Filme sind gelaufen.</p>' : o ? '<p class="mute">' + (o.week > S.data.today ? "Weiter geht es am " + fmtDay(o.week) : "Noch kein Film für diese Woche") + "</p><p class=\"mute\">Dran ist " + mchip(o.m) + "</p>" : "";
-  let h = '<section class="card svq" aria-label="' + esc(seasonTitle(s)) + '"><div class="svqh">' + (c ? '<button class="svqp" data-act="film" data-film="' + c.id + '" aria-label="' + esc(c.title) + ' öffnen"><span class="kb">' + (c.poster ? '<div class="poster ld"><img decoding="async" src="' + posterUrl(c) + '" alt=""></div>' : posterBox(c)) + "</span></button>" : "") + '<div class="svh"><p class="svk"><i></i>' + (d.over ? "Zu Ende" : "Läuft gerade") + "</p><h2>" + esc(seasonTitle(s)) + "</h2>" + now + "</div></div>";
+  let h = '<section class="card svq" aria-label="' + esc(seasonTitle(s)) + '"><div class="svqh">' + (c ? '<button class="svqp" data-act="film" data-film="' + c.id + '" aria-label="' + esc(c.title) + ' öffnen"><span class="kb">' + (c.poster ? '<div class="poster ld"><img decoding="async" src="' + posterUrl(c) + '" alt="' + esc(c.title) + '"></div>' : posterBox(c)) + "</span></button>" : "") + '<div class="svh"><p class="svk"><i></i>' + (d.over ? "Zu Ende" : "Läuft gerade") + "</p><h2>" + esc(seasonTitle(s)) + "</h2>" + now + "</div></div>";
   if (d.n) h += '<div class="svg"><div class="svgb" aria-hidden="true">' + d.all.map((f) => "<i" + (f === c ? ' class="on"' : f.week_start > S.data.today ? ' class="nx"' : "") + "></i>").join("") + d.open.map(() => '<i class="nx"></i>').join("") + '</div><div class="svgt"><b>' + (d.over ? d.n + " Filme" : "Woche " + wk + " von " + d.n) + "</b>" + (end ? '<span class="mute">bis ' + fmtFull(end) + "</span>" : "") + "</div></div>";
   const facts = (c ? svFact("Besprechung", svMeet(c)) : "") + (d.avg === null ? "" : svFact("Bisher im Schnitt", fmtNum(d.avg))) + (d.best ? svFact("Bisher vorn", svFilm(d.best) + " " + fmtNum(d.best.avg)) : "");
   if (facts) h += '<dl class="svf">' + facts + "</dl>";
