@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1512">
-<meta name="build" content="2026.12.26.1">
+<meta name="build" content="2026.12.26.2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://weekly-api.nartim.de; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://weekly-api.nartim.de" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -990,6 +990,17 @@ html[data-theme=light] .wday.now{color:var(--text)}
 #waitbar{display:block;margin:12px auto 0;max-width:calc(100% - 28px);padding:8px 14px;border:1px solid var(--gold);border-radius:10px;background:var(--panel);color:var(--pt);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
 #waitbar[hidden]{display:none}
 .waits{color:var(--gold)}
+.mtb{display:flex;gap:10px 14px;margin-bottom:14px;overflow:clip}
+.mtb:empty{display:none}
+.mtn{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:11px;min-height:42px;padding:5px 6px 5px 14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:12px;color:var(--gt);line-height:1.35}
+.mtn svg{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtn>span{flex:1;min-width:0}
+.mtn>span>b{margin-right:10px;font-weight:650}
+@media(min-width:1001px){.mtn>span{display:flex;flex-wrap:wrap;align-items:baseline;height:1.5rem;overflow:hidden}.mtn>span>*{white-space:nowrap;line-height:1.5rem}}
+.mtn>span>span{color:var(--gm);font-size:.9rem}
+.mtn button{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}
+.mtn button svg{width:1rem;height:1rem;stroke:var(--gm);transition:stroke .15s}
+.mtn button:hover svg{stroke:var(--gold)}
 .dkh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:26px 0 14px}
 .dkh h2{margin:0;font-size:1.25rem}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:24px 20px;padding-right:8px}
@@ -1088,10 +1099,11 @@ footer.foot>div{margin:0!important}
 }
 @media(min-width:1001px){
 :root{--air:clamp(-12px,calc((100vh - 1080px)*.14),34px)}
+#view[data-r=home]:has(.mtn){--mt:58px}
 #view[data-r=home]{display:flex;flex-direction:column;padding-top:calc(20px + var(--air)*.4);padding-bottom:4px}
 .hsea{margin-bottom:calc(18px + var(--air))}
 .wkw{flex:none;margin-top:auto}
-.wks{margin-inline:auto;max-width:calc((var(--n) + .8)*max((100% - 13*var(--g))/14.8,(100vh - 3.3*var(--air) - 212px - 30.5rem)/2.7) + (var(--n) - 1)*var(--g))}
+.wks{margin-inline:auto;max-width:calc((var(--n) + .8)*max((100% - 13*var(--g))/14.8 - var(--mt,0px)/2.7,(100vh - 3.3*var(--air) - 212px - 30.5rem - var(--mt,0px))/2.7) + (var(--n) - 1)*var(--g))}
 .wcd{padding-bottom:calc(26px + var(--air)*.3)}
 #view[data-r=home]>.wpan{flex:1 0 auto;max-height:44rem;margin-bottom:auto}
 :is(#view[data-r=home],.wgh)>.wpan{display:flex;flex-direction:column}
@@ -1105,8 +1117,11 @@ footer.foot>div{margin:0!important}
 @media(max-width:1420px){:root{--fo:17px}}
 footer.foot{gap:0 14px;padding-top:calc(16px - var(--lo)*.045);padding-bottom:calc(18px - var(--lo)*.05);line-height:1.4}
 #view[data-r=home]{padding-top:calc(16px - var(--lo)*.045);padding-bottom:0}
+#view[data-r=home]:has(.mtn){--mt:46px}
+#view[data-r=home] .mtb{margin-bottom:10px}
+#view[data-r=home] .mtn{min-height:36px;padding-block:1px}
 #view[data-r=home] .hsea{padding-bottom:calc(16px - var(--lo)*.03);margin-bottom:calc(12px - var(--lo)*.03)}
-#view[data-r=home] .wks{max-width:calc((var(--n) + .8)*clamp(56px,(100vh - 694px - var(--fo,0px) + var(--lo)*.76)/2.7,(100% - 13*var(--g))/14.8) + (var(--n) - 1)*var(--g))}
+#view[data-r=home] .wks{max-width:calc((var(--n) + .8)*clamp(56px - var(--mt,0px)/4.4,(100vh - 694px - var(--fo,0px) - var(--mt,0px) + var(--lo)*.76)/2.7,(100% - 13*var(--g))/14.8) + (var(--n) - 1)*var(--g))}
 #view[data-r=home] .wcd{padding-bottom:calc(24px - var(--lo)*.04)}
 #view[data-r=home] .wcd .wd{padding-bottom:calc(8px - var(--lo)*.025)}
 #view[data-r=home] .wcd .mchip{margin-top:calc(9px - var(--lo)*.015)}
@@ -1330,6 +1345,13 @@ table.sheet th.gcol .gtag{opacity:1;font-weight:700}
 .fwide .fme h3,.fwide .fwo h3{margin-top:18px}
 .fwide .fav{margin-top:18px}
 .fwide .fme .rate10{max-width:none}
+@media(max-width:1000px){
+.mtb{flex-direction:column;margin-bottom:12px}
+.mtn{flex:none;padding-block:8px}
+.mtn>span>:is(b,span){display:block;margin:0}
+.mtn>span>b{font-size:.94rem}
+.mtn button{width:40px;height:40px}
+}
 footer.foot .tmdb{display:inline-flex;align-items:center}
 footer.foot [hidden]{display:none}
 .dsg{max-width:780px}
@@ -1414,6 +1436,77 @@ html[data-theme=light] .mpop button.bad{color:#a1361b}
 .fwide .fme .rate10 button{aspect-ratio:auto;height:3.1rem;font-size:1.1rem}
 .fwide .wash{height:360px}
 }
+.mtx{display:block;margin-top:2px}
+.mtr{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.mtr+.mtr{margin-top:12px}
+.mtr>span{flex:1;min-width:190px}
+.mtr>span>.mute{display:block}
+.mtf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:14px}
+.mtf .field{margin:0;min-width:0}
+.mtf .field:is(:nth-child(3):last-child:not(.mtw~.field),.mtw){grid-column:1/-1}
+.mtf select{width:100%}
+.mtp{display:grid;gap:5px;align-content:start;min-height:4.6rem;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.94rem;line-height:1.45}
+.mtl{display:grid;gap:5px;margin-top:7px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.mtl>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
+.mtl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mtl .mute{text-decoration:line-through;text-decoration-thickness:1px}
+.mts{gap:10px;margin-top:14px;cursor:pointer}
+@media(max-width:480px){.mtw~.field{grid-column:1/-1}.mtl>div{grid-template-columns:auto 1fr;gap:0 12px}.mtl b{grid-column:1/-1}}
+.ppo2 .sheetbox{max-width:880px}
+.ppx{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;margin-top:16px;align-items:start}
+.pps{order:2;position:sticky;top:16px;display:grid;gap:18px}
+.ppw{display:flex;flex-wrap:wrap;gap:8px}
+.ppp{position:relative;padding:6px 7px 6px 12px;font-size:.92rem;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ppp i{min-width:20px;margin-left:8px;padding:0 5px;border-radius:99px;background:rgba(0,0,0,.24);color:#fff;font-style:normal;font-size:.74rem;line-height:20px;text-align:center}
+.ppv{display:flex;flex-wrap:wrap;gap:8px}
+.ppv>span{flex:1 0 100%}
+.ppo{margin-bottom:8px}
+.ppl{border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.ppr{position:relative;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 12px}
+.ppr+.ppr{border-top:1px solid var(--line)}
+.ppn{flex:none;display:flex;align-items:baseline;gap:10px;width:92px;font-size:.84rem;font-variant-numeric:tabular-nums}
+.ppn b{min-width:20px;text-align:right}
+.ppc{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px 0 2px;border:1px solid transparent;border-radius:9px;color:inherit;text-align:left;cursor:grab;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
+.ppc:hover{background:var(--panel2)}
+.ppc .mchip{flex:none;font-size:.88rem;padding:3px 12px}
+.ppr.free .ppc{border:1px dashed var(--line);cursor:pointer}
+.ppg{flex:none;display:grid;place-items:center;width:32px;height:40px;color:var(--mute);touch-action:none;-webkit-touch-callout:none}
+.ppg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.ppr.free .ppg{visibility:hidden}
+.ppt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.84rem}
+.ppr.pick .ppc{background:var(--panel2);border:1px solid var(--accent)}
+.ppr.held .ppc{opacity:.35}
+.ppr.on .ppc{background:var(--panel2);border:1px solid var(--accent)}
+.ppr::before,.ppr::after{content:"";position:absolute;left:8px;right:8px;height:3px;border-radius:3px;background:var(--accent);opacity:0;transition:opacity .12s;pointer-events:none}
+.ppr::before{top:-2px}
+.ppr::after{bottom:-2px}
+.ppr.pre::before,.ppr.post::after{opacity:1}
+.ppghost{position:fixed;left:0;top:0;z-index:9;flex:none;pointer-events:none;background-color:var(--panel2);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:grabbing}
+.ppghost.ppp{background-color:var(--c)}
+.ppd,.ppd *{cursor:grabbing!important}
+.ppf{position:sticky;bottom:0;z-index:3;margin:16px -16px -36px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 18px 18px}
+.ppb{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.ppb.in{grid-template-rows:1fr;opacity:1}
+.ppb>div{min-height:0;overflow:hidden}
+.ppb .row{justify-content:space-between;flex-wrap:nowrap}
+.ppk{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 12px}
+.ppk .btn{flex:1 1 auto;justify-content:center;min-height:42px}
+.ppk .btn:disabled{opacity:.4}
+@media(max-width:799px){
+.ppx{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px}
+.pps{display:contents}
+.ppv{order:0}
+.ppw{order:1;position:sticky;top:0;z-index:2;gap:7px;margin:0 -16px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ppm{order:2}
+.ppp{padding:5px 5px 5px 10px;font-size:.88rem}
+.ppp i{margin-left:6px}
+.ppr{padding-left:8px;gap:6px}
+.ppn{width:78px;gap:7px}
+.ppf{border-radius:0}
+.ppk{gap:6px}
+.ppk .btn{padding-inline:10px}
+}
+.ppe .ppn{width:26px}
 .mstk,.mnum{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,16px)}
 .mstk{align-items:end;margin-top:26px}
 .mstk>*{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;padding:0;border:0;background:none;color:var(--gm);font-size:.84rem;font-weight:700}
@@ -2040,6 +2133,14 @@ const ERRORS = {
   not_your_turn: "Du bist gerade nicht mit dem Pick dran.",
   bad_request: "Ungültige Eingabe.",
   bad_date: "Ungültiges Datum.",
+  bad_time: "Diese Uhrzeit geht nicht.",
+  plan_changed: "Der Termin wurde gerade schon geändert. Bitte noch einmal ansehen.",
+  plan_pending: "Es ist schon ein neuer Termin geplant. Nimm ihn zuerst zurück.",
+  picks_changed: "Inzwischen hat sich etwas geändert. Bitte den Pick-Plan neu öffnen.",
+  picks_started: "Die Staffel läuft schon. Ein Pick-Plan geht erst für die nächste.",
+  plan_same: "Das ist der bisherige Termin.",
+  plan_over: "Diese Besprechung ist schon vorbei.",
+  plan_running: "Dafür ist es zu spät, der alte Termin ist schon vorbei.",
   net: "Keine Verbindung zum Server.",
   other_person: "Hier ist gerade jemand anderes angemeldet.",
   tmdb_401: "TMDB lehnt den API-Key ab (401). Key im Worker prüfen.",
@@ -2187,16 +2288,15 @@ function mchip(m) {
   const av = (S.m && S.m.get(m.id) || m).avatar;
   return '<span class="mchip link" data-act="member" data-id="' + m.id + '" style="--c:' + esc(m.color) + ";--ct:" + textOn(m.color) + '">' + (av ? '<img class="mav" src="' + av + '" alt="">' : "") + esc(m.name) + "</span>";
 }
-const DEADLINE_HOUR = 21;
 const BERLIN = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
 function berlinOffset(ms) {
   const p = {};
   BERLIN.formatToParts(new Date(ms)).forEach((x) => { p[x.type] = +x.value; });
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
 }
-function berlinInstant(iso, hour) {
+function berlinInstant(iso, hour, min) {
   const [y, m, d] = iso.split("-").map(Number);
-  const wall = Date.UTC(y, m - 1, d, hour, 0, 0);
+  const wall = Date.UTC(y, m - 1, d, hour, min || 0, 0);
   let t = wall - berlinOffset(wall);
   t = wall - berlinOffset(t);
   return t;
@@ -2205,12 +2305,12 @@ function nextDeadline(hour) {
   if (!S.data) return null;
   const now = clubNow();
   let best = null;
-  const near = addDays(S.data.today, -21), far = addDays(S.data.today, 1);
+  const near = addDays(S.data.today, plan().v ? -35 : -21), far = addDays(S.data.today, 1);
   S.data.films.forEach((f) => {
     if (!f.week_start || f.week_start < near || f.week_start > far) return;
     const s = S.sn.get(f.season_id);
     if (!s || s.closed || s.kind !== "season" || !f.week_start) return;
-    const end = berlinInstant(addDays(f.week_end || addDays(f.week_start, 6), 1), hour === undefined ? DEADLINE_HOUR : hour);
+    const end = hour === undefined ? meetAt(filmEnd(f)) : berlinInstant(filmEnd(f), hour);
     const start = berlinInstant(f.week_start, 0);
     if (start <= now && end > now && (!best || end < best.end)) best = { f, end };
   });
@@ -3158,6 +3258,10 @@ document.addEventListener("visibilitychange", () => {
   else if (Date.now() - UPD.t > 900000) updCheck();
 });
 const CHANGES = [
+  { v: "2026.12.26.2", d: "26.12.2026", items: [
+    "Besprechungstag und Uhrzeit sind konfigurierbar, einzelne Termine lassen sich verschieben. Filmwochen, Fristen und Benachrichtigungen passen sich automatisch an.",
+    "Staffeln und Sonderformate unterstützen einen individuellen Pick-Plan mit frei wählbarer Reihenfolge und mehreren Picks pro Person."
+  ] },
   { v: "2026.12.26.1", d: "26.12.2026", items: [
     "Sonderformate erscheinen auf der Startseite als gemeinsame Kachel mit Fortschrittsanzeige und direkter Navigation zwischen den Filmen. Bewertungen bleiben serverseitig verdeckt und werden Film für Film aufgedeckt.",
     "Aufgedeckte Bewertungen erscheinen während der Besprechung nahezu zeitgleich auf allen geöffneten Geräten.",
@@ -3490,7 +3594,7 @@ async function heartbeat() {
 function stopSession() { addonDrop(true); moreDrop(); S.data = null; S.me = null; needLogin(); }
 const POLL_IDLE = 60000;
 const LIVE = { before: 30, after: 90 };
-function meetingAt(day) { return mondayOf(day) === day ? berlinInstant(day, DEADLINE_HOUR) : 0; }
+function meetingAt(day) { const m = meetOn(day); return m ? meetAt(m) : 0; }
 function liveNow() {
   if (!S.data || !S.fm) return false;
   const now = clubNow(), day = berlinDay(now), meet = meetingAt(day);
@@ -3541,11 +3645,6 @@ function addDays(iso, n) {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
-function mondayOf(iso) {
-  const d = new Date(iso + "T12:00:00Z");
-  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  return d.toISOString().slice(0, 10);
-}
 function flag(code) {
   if (!/^[A-Z]{2}$/.test(code)) return "";
   return String.fromCodePoint(...[...code].map((c) => 127397 + c.charCodeAt(0)));
@@ -3565,6 +3664,7 @@ function applyTitles(films) {
 }
 function buildIndex() {
   const d = S.data;
+  S.plan = planRead(d.plan);
   applyTitles(d.films);
   toneAll(d);
   S.tix = null;
@@ -3599,7 +3699,7 @@ function buildIndex() {
     f.crown = false;
     const sn = S.sn.get(f.season_id);
     f.sp = !!(sn && sn.kind === "special");
-    f.hid = sealed.has(f.id) || !!(sn && sn.kind === "season" && !sn.closed && f.revealed === 0 && !(f.week_start && d.today > addDays(f.week_end || addDays(f.week_start, 6), 1)));
+    f.hid = sealed.has(f.id) || !!(sn && sn.kind === "season" && !sn.closed && f.revealed === 0 && !(f.week_start && d.today > filmEnd(f)));
     if (f.hid) { f.peekAvg = f.sp ? null : f.avg; f.peekN = f.sp ? 0 : f.n; f.avg = null; f.n = 0; f.sd = 0; } else { f.peekAvg = null; f.peekN = 0; }
   });
   S.rv = new Map([...S.r].filter(([fid]) => !(S.fm.get(fid) || {}).hid));
@@ -3635,14 +3735,14 @@ function seasonEnd(s) {
   const o = openSlots(s).filter((x) => !x.extra), l = weekFilms(s).filter((f) => f.week_start).map((f) => f.week_end || addDays(f.week_start, 6)).concat(o.length ? o[o.length - 1].end : []).sort();
   return l[l.length - 1] || "";
 }
-function nextMonday(iso) { return mondayOf(addDays(iso, 6)); }
+function nextWeek(iso) { const w = weekOf(iso); return w === iso ? w : weekNext(w); }
 function seasonRun(id) { return S.data.seasons.filter((x) => x.kind === "season" && !x.closed && x.id !== id).map((x) => ({ x, e: seasonEnd(x) })).filter((o) => o.e >= S.data.today).sort((a, b) => b.e.localeCompare(a.e))[0] || null; }
-function seasonStart() { const r = seasonRun(0); return nextMonday(r ? addDays(r.e, 1) : S.data.today); }
+function seasonStart() { const r = seasonRun(0); return nextWeek(r ? addDays(r.e, 1) : S.data.today); }
 function seasonTwice(name, id) { return S.data.seasons.some((x) => x.id !== id && x.name.toLowerCase() === name.toLowerCase()); }
 function seasonClash(id, start) { const r = seasonRun(id); return r && (!start || start <= r.e) ? r.x.name + " läuft noch bis " + fmtFull(r.e) + ". Bis dahin laufen beide gleichzeitig." : ""; }
 function seasonHint(name, start, special, s) {
-  const id = s ? s.id : 0, day = !special && start && mondayOf(start) !== start && start !== (s || {}).start_date, warn = special || (s && (s.closed || (S.fs.get(id) || []).length)) ? "" : seasonClash(id, start);
-  return { bad: name && seasonTwice(name, id) ? ERRORS.season_exists : day ? "Staffeln beginnen montags, zum Beispiel am " + fmtFull(nextMonday(start)) + "." : "", warn };
+  const id = s ? s.id : 0, day = !special && start && weekOf(start) !== start && start !== (s || {}).start_date, warn = special || (s && (s.closed || (S.fs.get(id) || []).length)) ? "" : seasonClash(id, start);
+  return { bad: name && seasonTwice(name, id) ? ERRORS.season_exists : day ? "Staffeln beginnen " + DAYS[ruleAt(nextWeek(start)).day].toLowerCase() + "s, zum Beispiel am " + fmtFull(nextWeek(start)) + "." : "", warn };
 }
 function hintBox(h) { return h.bad ? '<div class="err" role="alert">' + esc(h.bad) + "</div>" : h.warn ? '<div class="note">' + esc(h.warn) + "</div>" : ""; }
 function newSeasonHint() {
@@ -3651,7 +3751,7 @@ function newSeasonHint() {
 }
 function seasonActs(s) {
   const x = ' data-season="' + s.id + '">';
-  return '<button class="btn alt sm" data-act="sedit"' + x + "Bearbeiten</button>" + ((S.fs.get(s.id) || []).length ? "" : '<button class="btn danger sm" data-act="sdel"' + x + "Löschen</button>");
+  return (picksMay(s) ? '<button class="btn alt sm" data-act="pickplan"' + x + "Pick-Plan</button>" : "") + '<button class="btn alt sm" data-act="sedit"' + x + "Bearbeiten</button>" + ((S.fs.get(s.id) || []).length ? "" : '<button class="btn danger sm" data-act="sdel"' + x + "Löschen</button>");
 }
 function seasonForm(s) {
   const sp = s.kind === "special", el = openOverlay('<h2 style="margin-top:0">' + esc(seasonTitle(s)) + ' bearbeiten</h2><form id="sfF"><div class="row" style="align-items:flex-end"><label class="field" style="flex:1 1 180px;margin:0"><span>Name</span><input type="text" id="sfN" maxlength="60" value="' + esc(s.name) + '"></label><label class="field" style="flex:1 1 180px;margin:0"><span>' + (sp ? "Tag des Events" : "Startdatum") + '</span><input type="date" id="sfD" value="' + esc(s.start_date || "") + '"></label></div><div id="sfH"></div><button class="btn" type="submit" id="sfG" style="margin-top:16px">Speichern</button></form>');
@@ -3680,13 +3780,13 @@ function nextPick(season) {
   const order = (S.sm.get(season.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest");
   if (!order.length) return null;
   const films = S.fs.get(season.id) || [], had = new Set(films.map((f) => f.picked_by)), last = [...films].reverse().find((f) => order.includes(f.picked_by));
-  const mid = !last ? order[0] : order[order.indexOf(last.picked_by) + 1] || order.find((id) => !had.has(id)) || order[0];
+  const mid = picksOf(season) ? picksLeft(season)[0] : !last ? order[0] : order[order.indexOf(last.picked_by) + 1] || order.find((id) => !had.has(id)) || order[0];
   const lastEnd = films.filter((f) => f.week_start).map((f) => f.week_end || addDays(f.week_start, 6)).sort().pop();
-  const cm = mondayOf(S.data.today);
+  const cm = weekOf(S.data.today);
   const first = lastEnd ? addDays(lastEnd, 1) : season.start_date || "", base = first > cm ? first : cm;
   const pu = (S.data.pauses || {})[season.id] || "";
   const week = pu > base ? pu : base;
-  return { member: S.m.get(mid), week, end: addDays(week, 6), base, pause: Math.round((Date.parse(week) - Date.parse(base)) / 604800000) };
+  return { member: S.m.get(mid), week, end: addDays(weekNext(week), -1), base, pause: weekCount(base, week) };
 }
 function memberSince(m) {
   let first = "";
@@ -3720,6 +3820,158 @@ function ratingWidget(f) {
   return h + note;
 }
 
+const DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const PLAN0 = { v: 0, rules: [{ from: "", was: "", day: 1, time: "21:00" }], once: {} };
+const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8 3.5V8M16 3.5V8"/></svg>';
+function plan() { return S.plan || PLAN0; }
+function planRead(p) { return p && Array.isArray(p.rules) ? { v: p.v || 0, rules: PLAN0.rules.concat(p.rules), once: p.once || {} } : PLAN0; }
+function dayCount(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+function dayOfWeek(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+function ruleAt(iso) { return plan().rules.filter((r) => r.from <= iso).pop(); }
+function regOf(iso) {
+  const l = plan().rules, r = ruleAt(iso), n = l[l.indexOf(r) + 1];
+  if (n && n.was <= iso) return regOf(addDays(n.was, -1));
+  return addDays(iso, -(r.from ? dayCount(r.from, iso) % 7 : (dayOfWeek(iso) - r.day + 7) % 7));
+}
+function regNext(day) {
+  const next = addDays(day, 7), r = plan().rules.find((x) => x.from !== x.was && x.from > day && next >= (x.was < x.from ? x.was : x.from));
+  return r ? r.from : next;
+}
+function regPrev(day) { return plan().rules.some((r) => r.from && r.from === day) ? regOf(addDays(day, -1)) : addDays(day, -7); }
+function slotKey(day) { const o = plan().once; return Object.keys(o).find((k) => o[k].day === day) || day; }
+function slotDay(key) { const o = plan().once[key]; return o ? o.day : key; }
+function weekOf(iso) {
+  const k = regOf(iso), n = slotDay(regNext(k));
+  return n <= iso ? n : slotDay(k) <= iso ? slotDay(k) : slotDay(regPrev(k));
+}
+function weekNext(day) { return slotDay(regNext(slotKey(day))); }
+function weekPrev(day) { return slotDay(regPrev(slotKey(day))); }
+function weekStep(day, n) { for (let i = 0; i < n; i++) day = weekNext(day); return day; }
+function weekCount(from, to) {
+  if (!plan().v) return Math.round((Date.parse(to) - Date.parse(from)) / 604800000);
+  let n = 0;
+  for (let d = from; d < to && n < 900; n++) d = weekNext(d);
+  return n;
+}
+function filmEnd(f) { return addDays(f.week_end || addDays(f.week_start, 6), 1); }
+function meetOf(day) { const o = plan().once[slotKey(day)]; return o || { day, time: ruleAt(day).time }; }
+function dayAt(iso, time) { const [h, m] = time.split(":").map(Number); return berlinInstant(iso, h, m); }
+function meetAt(day) { const m = meetOf(day); return dayAt(m.day, m.time); }
+function meetOn(iso) { return weekOf(iso) === iso || slotKey(iso) !== iso ? iso : ""; }
+function meetNext() {
+  let d = weekOf(S.data.today);
+  while (meetAt(d) <= clubNow()) d = weekNext(d);
+  return d;
+}
+function clockText(t) { return (t.endsWith(":00") ? t.slice(0, 2) : t) + " Uhr"; }
+function dayLong(iso) { return DAYS[dayOfWeek(iso)] + ", " + fmtDay(iso); }
+function weekly(r) { return DAYS[r.day].toLowerCase() + "s um " + clockText(r.time); }
+function planAhead() { return plan().rules.slice(1).filter((r) => dayAt(r.from, r.time) > clubNow()).pop() || null; }
+function meetOpen() { const d = weekOf(S.data.today); return d === S.data.today ? d : meetNext(); }
+function meetQuick(f) {
+  const d = f.week_start ? filmEnd(f) : "", k = d && slotKey(d), t = S.data.today;
+  if (!S.admin || !S.data.plan || !k) return "";
+  return k === t && d > t ? '<button class="btn alt sm" data-act="meetdrop" data-k="' + k + '" data-t="gm">Verschiebung zurücknehmen</button>' : d === t ? '<button class="btn alt sm" data-act="meetonce" data-t="gm">Besprechung verschieben</button>' : "";
+}
+function onceAhead() { return Object.keys(plan().once).sort().filter((k) => meetAt(k) > clubNow()); }
+function meetFilms(day) { return S.data.films.filter((f) => { const s = S.sn.get(f.season_id); return f.week_start && s && s.kind === "season" && !s.closed && filmEnd(f) === day; }); }
+function meetNews() {
+  const out = onceAhead().map((k) => {
+    const o = plan().once[k];
+    return { at: o.day, id: k + o.day + o.time, t: o.day === k ? "Besprechung am " + dayLong(k) + " um " + clockText(o.time) : "Besprechung verschoben: " + dayLong(o.day) + " um " + clockText(o.time), s: o.day === k ? "statt um " + clockText(ruleAt(k).time) : "statt " + dayLong(k) };
+  });
+  const r = planAhead();
+  if (r) {
+    const old = plan().rules[plan().rules.indexOf(r) - 1], n = dayCount(r.was, r.from), f = n ? meetFilms(r.from)[0] : null;
+    out.push({ at: r.from, id: r.from + r.time + r.day, t: "Besprechung ab " + fmtDay(r.from) + " " + weekly(r), s: n && f ? f.title + " läuft einmalig " + dayWord(n) : "bisher " + weekly(old) });
+  }
+  const seen = LS.get("wk_meet", []);
+  return out.filter((x) => !seen.includes(x.id)).sort((a, b) => a.at.localeCompare(b.at)).slice(0, 2);
+}
+function dayWord(n) { return Math.abs(n) + (Math.abs(n) === 1 ? " Tag " : " Tage ") + (n > 0 ? "länger" : "kürzer"); }
+function meetBar() {
+  return '<div class="mtb">' + meetNews().map((x) => '<div class="mtn" data-k="' + x.id + '">' + CAL + '<span title="' + esc(x.t + ", " + x.s) + '"><b>' + esc(x.t) + "</b><span>" + esc(x.s) + '</span></span><button type="button" data-act="meetseen" data-k="' + x.id + '" aria-label="Hinweis ausblenden" title="Ausblenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>').join("") + "</div>";
+}
+function meetCard() {
+  const r = ruleAt(S.data.today), nx = meetNext(), m = meetOf(nx), p = planAhead(), row = (t, s, act) => '<div class="mtr"><span><b>' + t + '</b><span class="mute small">' + s + '</span></span>' + (act ? '<button class="btn alt sm" type="button" ' + act + ">Zurücknehmen</button>" : "") + "</div>";
+  let h = '<div class="row"><span style="flex:1;min-width:200px"><b>' + weekly(r).replace(/^./, (c) => c.toUpperCase()) + '</b><span class="mute small mtx">Nächste Besprechung: ' + dayLong(m.day) + " um " + clockText(m.time) + '</span></span><button class="btn alt sm" type="button" data-act="meetonce">Einzelne Besprechung verschieben</button>' + (p ? "" : '<button class="btn alt sm" type="button" data-act="meetrule">Tag oder Uhrzeit ändern</button>') + "</div>";
+  const l = (p ? row("Ab " + dayLong(p.from) + " " + weekly(p), "Neuer fester Termin", 'data-act="meetdrop"') : "") + onceAhead().map((k) => { const o = plan().once[k]; return row(dayLong(o.day) + " um " + clockText(o.time), "Einmalig statt " + dayLong(k) + " um " + clockText(ruleAt(k).time), k < S.data.today ? "" : 'data-act="meetdrop" data-k="' + k + '"'); }).join("");
+  return h + (l ? '<div class="sub">' + l + "</div>" : "");
+}
+function meetClock(now) {
+  const l = [];
+  for (let i = 24; i <= 46; i++) l.push(pad2(i >> 1) + (i % 2 ? ":30" : ":00"));
+  if (!l.includes(now)) l.push(now);
+  return l.sort().map((t) => '<option value="' + t + '"' + (t === now ? " selected" : "") + ">" + clockText(t) + "</option>").join("");
+}
+function meetMoves(r) {
+  const l = r.moves.slice(0, 5), wk = ([a, z]) => fmtDay(a) + " – " + fmtDay(z);
+  return (l.length ? '<div class="mtl">' + l.map((x) => { const f = S.fm.get(x.id); return "<div><b>" + esc(f ? f.title : "") + '</b><span class="mute">' + wk(x.was) + "</span><span>" + wk(x.now) + "</span></div>"; }).join("") + "</div>" + (r.moves.length > 5 ? '<div class="mute small">und ' + (r.moves.length - 5) + " weitere</div>" : "") : "") + r.lost.map((k) => { const o = plan().once[k]; return o ? '<div class="mute small">Die Verschiebung auf ' + dayLong(o.day) + " entfällt.</div>" : ""; }).join("");
+}
+function meetDialog(title, fields, read, fill, name) {
+  const el = openOverlay('<h2 style="margin-top:0">' + title + "</h2>" + (fields ? '<div class="mtf">' + fields + "</div>" : "") + '<div class="mtp" id="mtP" aria-live="polite"></div><label class="row small mts"><span class="sw"><input type="checkbox" id="mtS" checked><i></i></span> In Discord ankündigen</label><div class="row" style="margin-top:16px"><button class="btn" type="button" id="mtG" disabled>Speichern</button><button class="btn alt" type="button" id="mtN">Abbrechen</button></div>');
+  let no = 0, wait = 0;
+  const box = $("#mtP", el), go = $("#mtG", el), v = plan().v;
+  const look = async () => {
+    const mine = ++no;
+    go.disabled = true;
+    if (name) go.textContent = name(el);
+    try {
+      const r = await api("meeting_try", { ...read(el), v });
+      if (mine !== no || !el.isConnected) return;
+      const [a, ...b] = r.text.split("\n");
+      box.innerHTML = "<div>" + esc(a) + "</div>" + b.filter((x) => !r.moves.length || !/^\u{1F3AC} /u.test(x) || / l\u00E4uft einmalig /.test(x)).map((x) => "<div>" + esc(x.replace(/^\u{1F3AC} /u, "")) + "</div>").join("") + meetMoves(r);
+      go.disabled = false;
+    } catch (e) {
+      if (mine !== no || !el.isConnected) return;
+      if (e.login) return needLogin();
+      box.innerHTML = '<div class="mute">' + esc(e.message === "bad_date" ? "Dieser Tag geht nicht, er liegt zu nah an einer anderen Besprechung." : errText(e)) + "</div>";
+    }
+  };
+  el.querySelectorAll("select").forEach((n) => n.addEventListener("change", () => { if (fill) fill(el, n.id); clearTimeout(wait); wait = setTimeout(look, 60); }));
+  $("#mtN", el).onclick = () => closeOverlay(el);
+  go.onclick = async () => {
+    const say = $("#mtS", el).checked;
+    go.disabled = true;
+    const r = await mutate("meeting_set", { ...read(el), v, say });
+    if (!r) { closeOverlay(el); softRefresh(true); return; }
+    closeOverlay(el);
+    toast(say && !r.said ? "Gespeichert, aber Discord war nicht erreichbar." : say ? "Gespeichert und in Discord angekündigt" : "Gespeichert");
+  };
+  look();
+  return el;
+}
+function meetRule() {
+  const r = ruleAt(S.data.today), opt = (l, on) => l.map(([v, t]) => '<option value="' + v + '"' + (v === on ? " selected" : "") + ">" + t + "</option>").join("");
+  const dates = (day, time, on) => {
+    const l = [], first = addDays(S.data.today, (day - dayOfWeek(S.data.today) + 7) % 7);
+    for (let i = 0; i < 26; i++) { const d = addDays(first, 7 * i); if (dayAt(d, time) > clubNow()) l.push([d, dayLong(d) + d.slice(0, 4)]); }
+    return opt(l, l.some((x) => x[0] === on) ? on : (l.find((x) => x[0] > meetNext()) || l[0])[0]);
+  };
+  const f = '<label class="field"><span>Wochentag</span><select id="mtD">' + opt([1, 2, 3, 4, 5, 6, 0].map((d) => [d, DAYS[d]]), r.day) + '</select></label><label class="field"><span>Uhrzeit</span><select id="mtT">' + meetClock(r.time) + '</select></label><label class="field"><span>Erste Besprechung am neuen Termin</span><select id="mtF">' + dates(r.day, r.time, "") + "</select></label>";
+  meetDialog("Tag oder Uhrzeit ändern", f, (el) => ({ op: "rule", day: +$("#mtD", el).value, time: $("#mtT", el).value, from: $("#mtF", el).value }), (el, id) => { if (id !== "mtF") $("#mtF", el).innerHTML = dates(+$("#mtD", el).value, $("#mtT", el).value, $("#mtF", el).value); });
+}
+function meetOnce() {
+  const l = [], own = new Set(S.data.films.filter((f) => f.week_start && meetFilms(filmEnd(f)).length).map(filmEnd)), soon = addDays(S.data.today, 1);
+  for (let d = meetOpen(), i = 0; i < 16; i++, d = weekNext(d)) l.push(slotKey(d));
+  own.forEach((d) => { if (!l.includes(slotKey(d)) && d >= S.data.today) l.push(slotKey(d)); });
+  l.sort();
+  const days = (k) => {
+    const was = meetOf(k), on = was.day === S.data.today ? soon : was.day, lo = slotDay(regOf(addDays(k, -1))), hi = slotDay(regNext(k)), out = [];
+    for (let i = -6; i <= 6; i++) { const d = addDays(k, i); if (d > lo && d < hi && dayAt(d, "23:00") > clubNow()) out.push('<option value="' + d + '"' + (d === on ? " selected" : "") + ">" + (d === S.data.today ? "Heute, " : d === soon ? "Morgen, " : "") + dayLong(d) + (d === k && d !== was.day ? " (üblich)" : "") + "</option>"); }
+    return out.join("");
+  };
+  const f = '<label class="field mtw"><span>Welche Besprechung</span><select id="mtW">' + l.map((k) => { const m = meetOf(k), x = meetFilms(m.day)[0]; return '<option value="' + k + '">' + dayLong(m.day) + " um " + clockText(m.time) + (x ? ", " + esc(x.title) : "") + "</option>"; }).join("") + '</select></label><label class="field"><span>Neuer Tag</span><select id="mtD">' + days(l[0]) + '</select></label><label class="field"><span>Uhrzeit</span><select id="mtT">' + meetClock(meetOf(l[0]).time) + "</select></label>";
+  meetDialog("Einzelne Besprechung verschieben", f, (el) => ({ op: "once", week: $("#mtW", el).value, day: $("#mtD", el).value, time: $("#mtT", el).value }), (el, id) => { if (id === "mtW") { const k = $("#mtW", el).value; $("#mtD", el).innerHTML = days(k); $("#mtT", el).innerHTML = meetClock(meetOf(k).time); } }, (el) => ($("#mtD", el).value === soon && slotDay($("#mtW", el).value) === S.data.today ? "Auf morgen verschieben" : "Speichern"));
+}
+function meetDrop(k) { meetDialog(k ? "Verschiebung zurücknehmen" : "Neuen Termin zurücknehmen", "", () => (k ? { op: "once_drop", week: k } : { op: "rule_drop" })); }
+function meetSeen(n) {
+  LS.set("wk_meet", LS.get("wk_meet", []).concat(n.dataset.k).slice(-20));
+  if (!n.nextElementSibling && !n.previousElementSibling) n = n.parentNode;
+  if (fxOff()) { refreshMain(); return; }
+  n.inert = true;
+  n.animate([{ height: n.offsetHeight + "px", opacity: 1 }, { height: "0px", marginBottom: "0px", paddingBlock: "0px", opacity: 0 }], { duration: 300, easing: "cubic-bezier(.22,.8,.24,1)", fill: "forwards" }).onfinish = () => refreshMain();
+}
 const UNDO = { list: [], snap: null, q: Promise.resolve(), feed: new Set() };
 const UNDO_MS = 10000;
 function cloneData(d) { return typeof structuredClone === "function" ? structuredClone(d) : JSON.parse(JSON.stringify(d)); }
@@ -4487,7 +4739,7 @@ function filmHtml(f) {
   }
   h += "</div></div>" + feBar(f, s);
   if (canEditFilm(f)) {
-    h += '<div class="row" style="margin-top:22px">' + (f.week_start && s && !s.closed && (f === currentFilm() || (f.week_end || addDays(f.week_start, 6)) >= S.data.today) ? '<button class="btn alt sm" data-act="fshift" data-mode="extend" data-film="' + f.id + '" title="Der Film läuft eine Woche länger. Alle folgenden Filme rücken mit.">Eine Woche länger</button>' + ((f.week_end || "") > addDays(f.week_start, 6) ? '<button class="btn alt sm" data-act="fshift" data-mode="shorten" data-film="' + f.id + '" title="Nimmt die Verlängerung zurück. Alle folgenden Filme rücken wieder vor.">Verlängerung zurücknehmen</button>' : "") + '' : "") + '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">Film ändern</button><button class="btn danger sm" data-act="delfilm" data-film="' + f.id + '">Löschen</button></div>';
+    h += '<div class="row" style="margin-top:22px">' + (f.week_start && s && !s.closed && (f === currentFilm() || (f.week_end || addDays(f.week_start, 6)) >= S.data.today) ? '<button class="btn alt sm" data-act="fshift" data-mode="extend" data-film="' + f.id + '" title="Der Film läuft eine Woche länger. Alle folgenden Filme rücken mit.">Eine Woche länger</button>' + ((f.week_end || "") >= weekNext(f.week_start) ? '<button class="btn alt sm" data-act="fshift" data-mode="shorten" data-film="' + f.id + '" title="Nimmt die Verlängerung zurück. Alle folgenden Filme rücken wieder vor.">Verlängerung zurücknehmen</button>' : "") + '' : "") + '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">Film ändern</button><button class="btn danger sm" data-act="delfilm" data-film="' + f.id + '">Löschen</button></div>';
   }
   else if (f.picked_by === S.me.id && s && !s.closed && !S.viewer) h += '<div class="mute small" style="margin-top:22px">Schon bewertet. Ändern können deinen Pick jetzt nur noch Admins.</div>';
   return h;
@@ -4543,8 +4795,8 @@ function filmItem(f, extra, own) {
 function viewHome() {
   const season = rbHome(), cur = currentFilm(true);
   HF.ev = HF.raw && feedMine(HF.raw);
-  const weeks = season ? weekFilms(season).filter((f) => f.week_start || season.kind === "special").map((f) => ({ k: "f" + f.id, f, m: S.m.get(f.picked_by) })).concat(openSlots(season).map((o) => ({ k: "o" + o.m.id, o, m: o.m }))) : [];
-  if (!weeks.length) return "<h1>" + (season ? '<a class="shl" href="#/season/' + season.id + '">' + esc(seasonTitle(season)) + "</a>" : "Diese Woche") + '</h1><div class="card">' + emptyArt("week", "Für diese Woche ist noch kein Film eingetragen.") + "</div>";
+  const weeks = season ? weekFilms(season).filter((f) => f.week_start || season.kind === "special").map((f) => ({ k: "f" + f.id, f, m: S.m.get(f.picked_by) })).concat(openSlots(season).map((o) => ({ k: "o" + o.k, o, m: o.m }))) : [];
+  if (!weeks.length) return meetBar() + "<h1>" + (season ? '<a class="shl" href="#/season/' + season.id + '">' + esc(seasonTitle(season)) + "</a>" : "Diese Woche") + '</h1><div class="card">' + emptyArt("week", "Für diese Woche ist noch kein Film eingetragen.") + "</div>";
   const fx = seasonFacts(season, weeks, cur);
   if (season.kind === "season" && rbDue(season)) weeks.push({ k: "pz", p: true });
   const yr = rbNow();
@@ -4553,7 +4805,7 @@ function viewHome() {
   if (soon) weekFilms(soon).filter((f) => f.week_start).forEach((f) => weeks.push({ k: "f" + f.id, f, m: S.m.get(f.picked_by), n: true }));
   feTiles(weeks, season);
   const next = season.kind === "season" && rbDue(season) ? weeks.findIndex((w) => w.p) : weeks.findIndex((w) => w.o || (w.f && weekSoon(w.f, cur))), at = [weeks.findIndex((w) => w.k === S.wk), weeks.findIndex((w) => w.f && w.f === cur), weeks.findIndex((w) => w.s && feState(w.s) === "now"), next, weeks.length - 1].find((i) => i >= 0), on = weeks[at];
-  let h = '<div class="hsea"><a class="shl" href="#/season/' + season.id + '" title="Zur Staffelseite"><h1>' + esc(seasonTitle(season)) + '</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="hfac">' + fx.l.map((x) => (x[3] ? '<button type="button"' + x[3] : "<div") + ' class="hf hf-' + x[0] + '" data-t="f' + x[0] + '"' + (x[0] === "cd" ? " data-q" : "") + "><b>" + x[1] + "</b><span>" + x[2] + "</span>" + (x[3] ? "</button>" : "</div>")).join("") + "</div>" + turnBar(rbNext(season) ? openSlots(rbNext(season)).map((o) => ({ o })) : weeks, rbNext(season) || season) + '<i class="hprog" style="--p:' + fx.p.toFixed(4) + '"></i></div>';
+  let h = meetBar() + '<div class="hsea"><a class="shl" href="#/season/' + season.id + '" title="Zur Staffelseite"><h1>' + esc(seasonTitle(season)) + '</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="hfac">' + fx.l.map((x) => (x[3] ? '<button type="button"' + x[3] : "<div") + ' class="hf hf-' + x[0] + '" data-t="f' + x[0] + '"' + (x[0] === "cd" ? " data-q" : "") + "><b>" + x[1] + "</b><span>" + x[2] + "</span>" + (x[3] ? "</button>" : "</div>")).join("") + "</div>" + turnBar(rbNext(season) ? openSlots(rbNext(season)).map((o) => ({ o })) : weeks, rbNext(season) || season) + '<i class="hprog" style="--p:' + fx.p.toFixed(4) + '"></i></div>';
   h += '<div class="wkw"><div class="wks" style="--n:' + weeks.length + ";--i:" + at + ";grid-template-columns:" + weeks.map((w, i) => "minmax(0," + (i === at ? 1.8 : 1) + "fr)").join(" ") + '">';
   weeks.forEach((w, i) => {
     const now = w.s ? feState(w.s) === "now" : !!w.f && w.f === cur, day = w.s ? feDay(w.s) : w.y ? (rbGift(w.y) ? "Für dich" : "Rückblick") : w.p ? "Rückblick" : w.n ? "ab " + fmtDay(w.f.week_start) : w.f ? (now ? "Diese Woche" : weekSoon(w.f, cur) && w.f.week_start <= S.data.today ? "ab Mitternacht" : (season.closed ? fmtDay(w.f.week_start) : dayNear(w.f.week_start)) || "Event") : dayNear(w.o.week);
@@ -4620,7 +4872,7 @@ function seasonSync() {
 function navTab(k, l, href) { return '<a href="' + href + '" data-r="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + NAVI[k] + '</svg><span class="nl"><span>' + l + "</span></span></a>"; }
 function seasonTitle(s) { return s.name.replace(/^S(?=\d+$)/, "Staffel "); }
 function seasonMean(list) { const l = list.filter((f) => f.avg !== null); return l.length ? l.reduce((a, f) => a + f.avg, 0) / l.length : null; }
-function weekFilms(s) { return (S.fs.get(s.id) || []).slice().sort((a, b) => (a.week_start || "9").localeCompare(b.week_start || "9") || (a.sort || 0) - (b.sort || 0) || a.id - b.id); }
+function weekFilms(s) { const own = festOf(s); return (S.fs.get(s.id) || []).slice().sort((a, b) => (own ? 0 : (a.week_start || "9").localeCompare(b.week_start || "9")) || (a.sort || 0) - (b.sort || 0) || a.id - b.id); }
 function weekNo(f) {
   const s = S.sn.get(f.season_id);
   return !s || s.kind !== "season" || !f.week_start ? 0 : weekFilms(s).filter((x) => x.week_start).indexOf(f) + 1;
@@ -4653,13 +4905,14 @@ function seasonCols(s, films) {
 }
 function openFrom(d, sid) {
   const fl = d.films.filter((f) => f.season_id === sid && f.week_start), end = (f) => f.week_end || addDays(f.week_start, 6), open = fl.filter((f) => f.revealed === 0 && d.today <= addDays(end(f), 1)).map((f) => f.week_start).sort();
-  return open.length ? open[0] : fl.map((f) => addDays(end(f), 1)).concat(mondayOf(d.today)).sort().pop();
+  return open.length ? open[0] : fl.map((f) => addDays(end(f), 1)).concat(weekOf(d.today)).sort().pop();
 }
-function aheadOf(id, mid) { return S.viewer || (mid !== S.me.id && !S.admin) ? null : ((mid === S.me.id ? S.data.my_ahead : S.data.ahead) || []).find((a) => a.s === id && (mid === S.me.id || a.m === mid)) || null; }
+function aheadOf(id, mid, n) { return S.viewer || (mid !== S.me.id && !S.admin) ? null : ((mid === S.me.id ? S.data.my_ahead : S.data.ahead) || []).find((a) => a.s === id && (mid === S.me.id || a.m === mid) && (a.n || 0) === (n || 0)) || null; }
 function aheadMay(mid) { return !S.viewer && !!(mid === S.me.id ? S.data.my_ahead : S.admin && S.data.ahead); }
 function aheadHint(m) { return m.id === S.me.id ? "Nur du und die Admins sehen ihn, bis du als Nächstes dran bist." : "Nur " + m.name + " und die Admins sehen ihn, bis " + m.name + " als Nächstes dran ist."; }
 function preFace(a) { return '<span class="kb pre">' + posterBox({ poster: a.p, title: a.t }) + '<span class="lk" title="Noch verdeckt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2c.5-.1.9-.2 1.4-.2 5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.3M6.3 7.8A14 14 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.5 0 2.8-.3 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span></span>'; }
 function seasonFull(s) {
+  if (picksOf(s)) return !picksLeft(s).length;
   const had = new Set((S.fs.get(s.id) || []).map((f) => f.picked_by));
   return (S.sm.get(s.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest").every((id) => had.has(id));
 }
@@ -4667,8 +4920,16 @@ function openSlots(s) {
   if (!s || s.kind !== "season" || s.closed) return [];
   const order = (S.sm.get(s.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest"), np = nextPick(s);
   if (!np || !np.member || seasonFull(s)) return [];
+  if (picksOf(s)) {
+    const seen = new Map();
+    return picksLeft(s).map((id, i) => {
+      const n = seen.get(id) || 0;
+      seen.set(id, n + 1);
+      return { k: id + (n ? "-" + n : ""), n, m: S.m.get(id), week: weekStep(np.week, i), end: addDays(weekStep(np.week, i + 1), -1), first: i === 0, pause: i === 0 ? np.pause : 0, extra: false, pre: aheadOf(s.id, id, n) };
+    });
+  }
   const had = new Set((S.fs.get(s.id) || []).map((f) => f.picked_by)), from = order.indexOf(np.member.id);
-  return order.map((_, k) => order[(from + k) % order.length]).filter((id, i) => S.m.has(id) && (i === 0 || !had.has(id))).map((id, i) => ({ m: S.m.get(id), week: addDays(np.week, 7 * i), end: addDays(np.week, 7 * i + 6), first: i === 0, pause: i === 0 ? np.pause : 0, extra: had.has(id), pre: aheadOf(s.id, id) }));
+  return order.map((_, k) => order[(from + k) % order.length]).filter((id, i) => S.m.has(id) && (i === 0 || !had.has(id))).map((id, i) => ({ k: "" + id, n: 0, m: S.m.get(id), week: weekStep(np.week, i), end: addDays(weekStep(np.week, i + 1), -1), first: i === 0, pause: i === 0 ? np.pause : 0, extra: had.has(id), pre: aheadOf(s.id, id) }));
 }
 function weekSoon(f, cur) { return f !== cur && !!f.week_start && !(S.sn.get(f.season_id) || {}).closed && (f.week_start > S.data.today || (f.week_end || addDays(f.week_start, 6)) >= S.data.today); }
 function cardFace(f, own) { return '<span class="kb">' + posterBox(f) + avgBadge(f) + (own ? ownBadge(f) : "") + (f.crown ? '<span class="cr" title="Film der Staffel">♕</span>' : "") + "</span>"; }
@@ -4995,7 +5256,7 @@ function weekCenter(soft) {
 }
 function weekSpan(f) {
   const last = (x) => x.week_end || addDays(x.week_start, 6), a = berlinInstant(f.week_start, 0), before = (S.fs.get(f.season_id) || []).some((x) => x !== f && x.week_start && x.week_start < f.week_start && addDays(last(x), 1) === f.week_start);
-  return [before ? berlinInstant(addDays(f.week_start, 1), 0) : a, berlinInstant(addDays(last(f), 1), DEADLINE_HOUR)];
+  return [before ? berlinInstant(addDays(f.week_start, 1), 0) : a, meetAt(addDays(last(f), 1))];
 }
 function rateTimes(f) {
   const out = new Map();
@@ -5049,7 +5310,7 @@ function weekFilm(f, cur) {
   h += '</div><div class="wp2"><div class="wph"><h3 data-t="gh">' + (f.hid && !soon && !blind ? "Gesehen" : "Bewertungen") + (blind ? "" : " (" + r.size + " von " + all.length + ")") + "</h3>";
   if (blind) return h + '</div><div class="wpv bl"><span class="mute" data-t="so">Sichtbar, sobald sie aufgedeckt sind.</span></div></div></div>';
   if (run) {
-    h += '<div class="row wpe">' + (miss.length ? "" : '<span class="mute small" data-t="ga">Alle haben bewertet.</span>') + (r.size ? '<span class="wpb" data-t="gp" data-q><span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span></span>" : "") + (S.admin && miss.length ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '" data-t="gn">In Discord erinnern</button>' : "") + (S.admin && open ? '<button class="btn sm" data-act="reveal" data-film="' + f.id + '" data-on="1" data-t="gv">Bewertungen aufdecken</button>' : "") + "</div>";
+    h += '<div class="row wpe">' + (miss.length ? "" : '<span class="mute small" data-t="ga">Alle haben bewertet.</span>') + (r.size ? '<span class="wpb" data-t="gp" data-q><span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span></span>" : "") + (S.admin && miss.length ? '<button class="btn alt sm" data-act="nudge" data-film="' + f.id + '" data-t="gn">In Discord erinnern</button>' : "") + meetQuick(f) + (S.admin && open ? '<button class="btn sm" data-act="reveal" data-film="' + f.id + '" data-on="1" data-t="gv">Bewertungen aufdecken</button>' : "") + "</div>";
   } else if (!f.hid && f.tmdb_id && !soon) h += '<div class="extr" data-fid="' + f.id + '" data-t="ex"></div>';
   h += "</div>";
   if (run && wideHome()) return h + '<div class="wpv"><div class="votes wrun">' + weekLine(f, all, r) + "</div></div></div></div>";
@@ -5059,7 +5320,7 @@ function weekFilm(f, cur) {
     if (f.hid) h += '<span class="mute">Ø bisher</span><span class="big sec"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span></span>";
     else if (f.avg !== null) h += '<span class="mute">' + (now ? "Ø bisher" : "Ø aus " + f.n) + '</span><span class="big" style="color:' + heatText(f.avg) + '">' + fmtNum(f.avg) + "</span>";
     if (S.admin && open && (f.hid || (now && f.revealed === 0))) h += '<button class="btn" data-act="reveal" data-film="' + f.id + '" data-on="1">Bewertungen aufdecken</button>';
-    else if (S.admin && open && f.revealed === 1 && f.week_start && S.data.today <= addDays(f.week_end || addDays(f.week_start, 6), 1)) h += '<button class="btn alt sm" data-act="reveal" data-film="' + f.id + '" data-on="0">Wieder verdecken</button>';
+    else if (S.admin && open && f.revealed === 1 && f.week_start && S.data.today <= filmEnd(f)) h += '<button class="btn alt sm" data-act="reveal" data-film="' + f.id + '" data-on="0">Wieder verdecken</button>';
     h += "</div>";
   }
   return h + "</div></div></div>";
@@ -5094,13 +5355,13 @@ function weekPause(s) {
   return h + '<h3 data-t="gh">Rangliste ' + esc(seasonTitle(s)) + '</h3><span class="mute small" data-t="gr">' + (l.length ? "Ø " + fmtNum(seasonMean(l)) + (l.length === 1 ? " aus 1 Film" : " aus " + l.length + " Filmen") : "") + '</span></div><div class="wpv">' + (l.length ? pickStrip(l, pickRoom()) : '<span class="mute" data-t="p0">Noch keine Bewertungen.</span>') + "</div></div></div>";
 }
 function weekOpen(o, season) {
-  const mine = !S.viewer && o.m.id === S.me.id, pre = o.pre, later = !pre && !mine && !o.first, long = pre ? pre.t.length : later ? o.m.name.length + 19 : 0, sid = ' data-season="' + season.id + '">', mid = ' data-m="' + o.m.id + '"' + sid, act = [], past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past), room = pickRoom();
-  let h = '<div class="card wpan" data-w="o' + o.m.id + '" data-fid="0"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (long > (later ? 33 : 44) ? ' class="xl"' : later || long > 26 ? ' class="lang"' : "") + "><span>" + (pre ? esc(pre.t) : mine ? "Dein Pick" : esc(o.m.name) + (later ? " ist am " + dayNear(o.week) + " dran" : " ist dran")) + '</span></h2><div class="mute" data-t="z1">' + (pre ? (pre.y ? pre.y + " · " : "") + dayText(o.week) : "Noch kein Film eingetragen") + '</div><div class="mute" data-t="z2">' + (pre ? esc(aheadHint(o.m)) : dayText(o.week) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "")) + '</div><div class="row wpk"><span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(o.m) + '</span><span class="mute small" data-t="wk">' + fmtDay(o.week) + " – " + fmtDay(o.end) + "</span></div></div>";
+  const mine = !S.viewer && o.m.id === S.me.id, pre = o.pre, later = !pre && !mine && !o.first, long = pre ? pre.t.length : later ? o.m.name.length + 19 : 0, sid = ' data-season="' + season.id + '">', mid = ' data-m="' + o.m.id + '"' + (o.n ? ' data-k="' + o.n + '"' : "") + sid, act = [], past = S.data.films.filter((f) => f.picked_by === o.m.id && f.avg !== null && !f.sp).sort((a, b) => filmDate(b).localeCompare(filmDate(a))), v = seasonMean(past), room = pickRoom();
+  let h = '<div class="card wpan" data-w="o' + o.k + '" data-fid="0"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (long > (later ? 33 : 44) ? ' class="xl"' : later || long > 26 ? ' class="lang"' : "") + "><span>" + (pre ? esc(pre.t) : mine ? "Dein Pick" : esc(o.m.name) + (later ? " ist am " + dayNear(o.week) + " dran" : " ist dran")) + '</span></h2><div class="mute" data-t="z1">' + (pre ? (pre.y ? pre.y + " · " : "") + dayText(o.week) : "Noch kein Film eingetragen") + '</div><div class="mute" data-t="z2">' + (pre ? esc(aheadHint(o.m)) : dayText(o.week) + (o.pause ? ", davor " + (o.pause === 1 ? "eine Woche" : o.pause + " Wochen") + " Pause" : "")) + '</div><div class="row wpk"><span class="wpb" data-t="pk"><span>Pick von</span>' + mchip(o.m) + '</span><span class="mute small" data-t="wk">' + fmtDay(o.week) + " – " + fmtDay(o.end) + "</span></div></div>";
   if (pre) act.push('<button class="btn alt" data-act="addahead"' + mid + "Film ändern</button>", '<button class="btn alt" data-act="dropahead"' + mid + "Entfernen</button>");
   else if (o.first && (mine || S.admin)) act.push('<button class="btn" data-act="addfilm"' + sid + (mine ? "Meinen Film eintragen" : "Film eintragen") + "</button>");
   else if (aheadMay(o.m.id)) act.push('<button class="btn" data-act="addahead"' + mid + (mine ? "Meinen Film eintragen" : "Film eintragen") + "</button>", '<span class="mute small">' + esc(aheadHint(o.m)) + "</span>");
   if (o.first && S.admin) {
-    if ((S.sm.get(season.id) || []).length > 1) act.push('<button class="btn alt" data-act="swapnext"' + sid + "Pick tauschen …</button>");
+    if (picksOf(season) || (S.sm.get(season.id) || []).length > 1) act.push('<button class="btn alt" data-act="swapnext"' + sid + "Pick tauschen …</button>");
     act.push('<button class="btn alt" data-act="npause" data-d="1" title="Die nächste Woche fällt aus. Der Pick rückt eine Woche nach hinten."' + sid + "Woche pausieren</button>");
     if (o.pause) act.push('<button class="btn alt" data-act="npause" data-d="-1"' + sid + "Pause aufheben</button>");
   }
@@ -5161,7 +5422,7 @@ function deckHtml(s) {
 }
 function archCards(s) {
   const n = (S.fs.get(s.id) || []).length + openSlots(s).length;
-  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f, true) + (f.poster ? "" : '<span class="kt">' + esc(f.title) + "</span>") + mchip(S.m.get(f.picked_by)) + "</button>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.m.id + '">' + cardBack("", o.m) + mchip(o.m) + "</div>").join("") + "</div>";
+  return '<div class="kgrid"' + (n > 12 && n < 15 ? ' style="--k:' + n + '"' : "") + ">" + weekFilms(s).map((f) => '<button type="button" class="kc" data-act="film" data-film="' + f.id + '" title="' + esc(filmTitle(f)) + '">' + cardFace(f, true) + (f.poster ? "" : '<span class="kt">' + esc(f.title) + "</span>") + mchip(S.m.get(f.picked_by)) + "</button>").join("") + openSlots(s).map((o) => '<div class="kc" data-n="o' + o.k + '">' + cardBack("", o.m) + mchip(o.m) + "</div>").join("") + "</div>";
 }
 function archDecks() {
   const all = S.data.seasons.slice().reverse(), top = S.sn.get(+S.f.deck) || activeSeason(), rest = all.filter((s) => s !== top), reg = rest.filter((s) => s.kind !== "special"), sp = rest.filter((s) => s.kind === "special");
@@ -5284,7 +5545,7 @@ function feMissing(s) {
 function feSide(s, st) {
   const l = feOpen(s), me = feMine(s), shut = l.filter((f) => f.hid).length, full = (f) => { const r = ratedBy(f.id); return !f.hid && voters(f).every((id) => r.has(id)); };
   if (st === "soon") {
-    const had = new Set((S.fs.get(s.id) || []).map((f) => f.picked_by)), no = (S.sm.get(s.id) || []).filter((id) => !had.has(id) && S.m.has(id)).map((id) => esc(S.m.get(id).name));
+    const had = new Set((S.fs.get(s.id) || []).map((f) => f.picked_by)), no = (festOf(s) ? [...new Set(festFree(s).map((x) => x.m))] : (S.sm.get(s.id) || []).filter((id) => !had.has(id) && S.m.has(id))).map((id) => esc(S.m.get(id).name));
     return no.length ? '<div class="fep" data-t="so"><h3>Noch ohne Film</h3><div class="mute">' + no.join(", ") + "</div></div>" : "";
   }
   if (!l.length) return "";
@@ -5298,9 +5559,9 @@ function feSide(s, st) {
 }
 function weekFest(s) {
   const st = feState(s), { from, to } = feSpan(s), l = weekFilms(s), me = feMine(s), top = l.filter((f) => f.avg !== null && f.n >= 3).sort((a, b) => b.avg - a.avg), best = l.some((f) => f.hid) && top.length < 2 ? null : top[0], name = seasonTitle(s), len = name.length, v = seasonMean(l), shut = l.filter((f) => f.hid).length, stage = feStage(s, st);
-  const when = from ? fmtDay(from) + (to && to !== from ? " – " + fmtDay(to) : "") : "", mine = !S.viewer && !s.closed && inSeason(s, S.me.id) && !l.some((f) => f.picked_by === S.me.id), act = [];
+  const when = from ? fmtDay(from) + (to && to !== from ? " – " + fmtDay(to) : "") : "", free = festFree(s).find((x) => x.m === S.me.id), mine = !S.viewer && !s.closed && inSeason(s, S.me.id) && (festOf(s) ? !!free : !l.some((f) => f.picked_by === S.me.id)), act = [];
   if (me && me.left.length && !s.closed) act.push('<button class="btn" data-act="film" data-film="' + me.left[0].id + '">' + (me.left.length === me.all ? "Ersten Film bewerten" : "Weiter bewerten") + "</button>");
-  if (mine) act.push('<button class="btn' + (act.length ? " alt" : "") + '" data-act="addfilm" data-season="' + s.id + '">Meinen Film eintragen</button>');
+  if (mine) act.push('<button class="btn' + (act.length ? " alt" : "") + '" data-act="addfilm" data-season="' + s.id + (free ? '" data-m="' + free.m + '" data-k="' + free.k : "") + '">Meinen Film eintragen</button>');
   act.push('<button class="btn alt" data-act="gotoseason" data-s="' + s.id + '">Zur Tabelle</button>');
   let h = '<div class="card wpan" data-w="s' + s.id + '" data-fid="' + (best || l[0] || { id: 0 }).id + '"><div class="wartb"></div><div class="wp1"><div class="wpl"><h2 data-t="ti"' + (len > 44 ? ' class="xl"' : len > 22 ? ' class="lang"' : "") + "><span>" + esc(name) + '</span></h2><div class="mute" data-t="z1">' + [feCount(l.length), when, s.closed ? "abgeschlossen" : ""].filter(Boolean).join(" · ") + '</div><div class="mute" data-t="z2">';
   h += (st === "soon" ? dayText(from) : best ? (s.closed ? "Bester Film: " : "Vorn liegt ") + "„" + esc(best.title) + "“ mit " + fmtNum(best.avg) + (shut ? " · " + (l.length - shut) + " von " + l.length + " aufgedeckt" : "") : shut ? (shut === l.length ? "Bewertungen sind noch verdeckt" : l.length - shut + " von " + l.length + " Filmen aufgedeckt") : l.length ? "Noch zu wenige Bewertungen für einen Favoriten" : "Noch kein Film eingetragen") + '</div><div class="row wpk">' + act.join("") + "</div></div>" + (stage ? '<div class="fer">' + stage + feSide(s, st) + "</div>" : feSide(s, st)) + "</div>";
@@ -5698,12 +5959,14 @@ function viewSeason(id) {
   const sf = films.filter((f) => f.avg !== null);
   const sAvg = sf.length ? sf.reduce((x, f) => x + f.avg, 0) / sf.length : null;
   h += "</div><h1 style=\"margin-top:12px\">" + esc(seasonTitle(s)) + (s.closed ? ' <span class="lock mute">· abgeschlossen</span>' : "") + '</h1><div class="row" style="margin:-6px 0 12px;gap:8px;align-items:baseline"><span class="mute">Staffel-Ø</span><span class="big">' + fmtNum(sAvg) + '</span><span class="mute small">aus ' + sf.length + " " + (sf.length === 1 ? "Film" : "Filmen") + "</span></div>";
-  const nw = nameWidth(mem.map((m) => m.name)).toFixed(2), ww = s.kind === "special" ? nw : 0;
+  const fest = s.closed ? null : festOf(s) && festRows(s), num = fest && new Map(fest.map((x, i) => [x[1], i + 1])), nw = nameWidth(mem.map((m) => m.name)).toFixed(2), ww = fest ? nameWidth(mem.map((m) => "88. " + m.name)).toFixed(2) : s.kind === "special" ? nw : 0, line = new Map();
   h += '<div class="tablewrap seat" tabindex="0" role="region" aria-label="Staffeltabelle" style="--nw:' + nw + "rem;--ww:" + ww + "rem;--mg:" + (mem.some((m) => m.role === "guest") ? 3.6 : 2.9) + "rem;--nc:" + Math.max(1, mem.length) + '"><table class="sheet"><colgroup><col class="cw"><col class="cf">' + put('<col class="cm" span="' + Math.max(1, mem.length) + '">', '<col class="ca">') + '</colgroup><thead><tr><th>' + (s.kind === "special" ? "Pick" : "Woche") + '</th><th style="text-align:left">Film</th>' + put(mem.map((m) => '<th class="link' + (m.role === "guest" ? " gcol" : "") + '" data-act="member" data-id="' + m.id + '" style="background:' + esc(m.color) + ";color:" + textOn(m.color) + '" title="' + esc(m.name) + '">' + esc(m.name) + gTag(m) + "</th>").join(""), "<th>Ø</th>") + "</tr></thead><tbody>";
   films.forEach((f) => {
+    const top = h;
+    h = "";
     const pk = S.m.get(f.picked_by);
     const r = S.r.get(f.id) || new Map(), did = ratedBy(f.id);
-    h += "<tr><td class=\"wk\" style=\"background:" + (pk ? esc(pk.color) : "var(--panel2)") + ";color:" + (pk ? textOn(pk.color) : "var(--mute)") + '">' + esc(f.week_start ? fmtDay(f.week_start) : s.kind === "special" && pk ? pk.name : "") + '</td><td class="film" data-act="film" data-film="' + f.id + '">' + (f.crown ? "♕ " : "") + esc(f.title) + (f.year && !slim ? ' <span class="mute">(' + f.year + ")</span>" : "") + "</td>";
+    h += "<tr><td class=\"wk\" style=\"background:" + (pk ? esc(pk.color) : "var(--panel2)") + ";color:" + (pk ? textOn(pk.color) : "var(--mute)") + '">' + esc(f.week_start ? fmtDay(f.week_start) : s.kind === "special" && pk ? (num ? num.get(f.id) + ". " : "") + pk.name : num ? num.get(f.id) + "." : "") + '</td><td class="film" data-act="film" data-film="' + f.id + '">' + (f.crown ? "♕ " : "") + esc(f.title) + (f.year && !slim ? ' <span class="mute">(' + f.year + ")</span>" : "") + "</td>";
     let z = "";
     mem.forEach((m) => {
       const sc = r.get(m.id);
@@ -5713,7 +5976,14 @@ function viewSeason(id) {
       else z += '<td class="sc' + gc + '" style="' + (sc ? "background:" + heat(sc) + ";color:#fff" : "color:var(--mute)") + '">' + (sc || (dueIn(f, m.id) ? "–" : "")) + "</td>";
     });
     h += put(z, '<td class="sc' + (f.hid && !f.sp ? " sec" : "") + '"' + (f.hid && f.sp ? ' style="background:var(--panel2);color:var(--mute)">?' : f.hid ? ' style="--hb:' + (f.peekAvg ? heat(f.peekAvg) : "transparent") + '"><span class="c">?</span><span class="o">' + fmtNum(f.peekAvg) + "</span>" : ">" + fmtNum(f.avg)) + "</td>") + "</tr>";
+    line.set(f.id, h);
+    h = fest ? top : top + h;
   });
+  if (fest) h += fest.map(([mid, id], i) => {
+    if (id) return line.get(id);
+    const pk = S.m.get(mid), may = S.admin || mid === S.me.id;
+    return '<tr class="ph"><td class="wk" style="background:' + esc(pk.color) + ";color:" + textOn(pk.color) + '">' + (i + 1) + ". " + esc(pk.name) + '</td><td class="film"' + (may ? ' data-act="addfilm" data-season="' + s.id + '" data-m="' + mid + '" data-k="' + i + '" style="cursor:pointer"' : "") + ">noch offen" + (may ? " · eintragen" : "") + "</td>" + put(mem.map((m) => '<td class="sc">' + (inSeason(s, m.id) ? "·" : "") + "</td>").join(""), '<td class="sc">·</td>') + "</tr>";
+  }).join("");
   if (s.kind === "season" && !s.closed) {
     const order = (S.sm.get(s.id) || []).filter((id) => (S.m.get(id) || {}).role !== "guest");
     const np = nextPick(s);
@@ -5725,12 +5995,13 @@ function viewSeason(id) {
         const mid = order[(start + k) % order.length];
         if (!picked.has(mid)) queue.push(mid);
       }
-      queue.forEach((mid, i) => {
+      const own = picksOf(s) ? openSlots(s) : null;
+      (own ? own.map((o) => o.m.id) : queue).forEach((mid, i) => {
         const pk = S.m.get(mid);
         if (!pk) return;
-        const wk = addDays(np.week, 7 * i);
-        const pre = aheadOf(s.id, pk.id), later = aheadMay(pk.id) && (i > 0 || pre), canAdd = later || (i === 0 && (S.admin || pk.id === S.me.id));
-        h += '<tr class="ph"><td class="wk" style="background:' + esc(pk.color) + ";color:" + textOn(pk.color) + '">' + fmtDay(wk) + '</td><td class="film"' + (canAdd ? ' data-act="' + (later ? "addahead" : "addfilm") + '" data-season="' + s.id + '" data-m="' + pk.id + '" style="cursor:pointer"' : "") + ">" + (pre ? esc(pre.t) + ' <span class="mute">(noch verdeckt)</span>' : (slim ? "" : "Pick von ") + esc(pk.name) + (canAdd ? " · eintragen" : "")) + "</td>" + put(mem.map((m) => '<td class="sc">' + (inSeason(s, m.id) ? "·" : "") + "</td>").join(""), '<td class="sc">·</td>') + "</tr>";
+        const wk = weekStep(np.week, i);
+        const n = own ? own[i].n : 0, pre = aheadOf(s.id, pk.id, n), later = aheadMay(pk.id) && (i > 0 || pre), canAdd = later || (i === 0 && (S.admin || pk.id === S.me.id));
+        h += '<tr class="ph"><td class="wk" style="background:' + esc(pk.color) + ";color:" + textOn(pk.color) + '">' + fmtDay(wk) + '</td><td class="film"' + (canAdd ? ' data-act="' + (later ? "addahead" : "addfilm") + '" data-season="' + s.id + '" data-m="' + pk.id + '"' + (n ? ' data-k="' + n + '"' : "") + ' style="cursor:pointer"' : "") + ">" + (pre ? esc(pre.t) + ' <span class="mute">(noch verdeckt)</span>' : (slim ? "" : "Pick von ") + esc(pk.name) + (canAdd ? " · eintragen" : "")) + "</td>" + put(mem.map((m) => '<td class="sc">' + (inSeason(s, m.id) ? "·" : "") + "</td>").join(""), '<td class="sc">·</td>') + "</tr>";
       });
     }
   }
@@ -6297,17 +6568,18 @@ function rbEnd(f) {
   const s = S.sn.get(f.season_id);
   return s && s.start_date ? addDays(s.start_date, 7 * S.fs.get(s.id).indexOf(f) + 6) : "";
 }
-function rbLastDay(y) { return addDays(mondayOf(y + 1 + "-01-01"), -1); }
+function rbLastDay(y) { return addDays(weekOf(y + 1 + "-01-01"), -1); }
+function rbMeet(y) { return weekOf(y + 1 + "-01-01"); }
 function rbYears() {
   const ys = new Set(S.data.films.filter((f) => !f.sp && f.avg !== null && rbEnd(f)).map((f) => +rbEnd(f).slice(0, 4)));
-  return [...ys].filter((y) => S.data.today > addDays(rbLastDay(y), 1)).sort((a, b) => b - a);
+  return [...ys].filter((y) => S.data.today > rbMeet(y)).sort((a, b) => b - a);
 }
 function rbDue(s) {
   if (s.closed || s.kind !== "season") return !!s.closed;
   const l = weekFilms(s).filter((f) => f.week_start), end = l.map(rbEnd).sort().pop();
   if (!end) return false;
-  const n = rbMiss(s).length, stop = (S.data.pauses || {})[s.id] || "", from = addDays(end, 1), day = n ? addDays(stop > from ? stop : from, 7 * n) : from;
-  return clubNow() >= berlinInstant(day, DEADLINE_HOUR);
+  const n = rbMiss(s).length, stop = (S.data.pauses || {})[s.id] || "", from = addDays(end, 1), day = n ? weekStep(stop > from ? stop : from, n) : from;
+  return clubNow() >= meetAt(day);
 }
 function rbMiss(s) { return openSlots(s).filter((o) => !o.extra).map((o) => o.m); }
 function rbOver(s) { return rbDue(s) && (!!s.closed || !weekFilms(s).some((f) => f.hid)); }
@@ -6326,7 +6598,7 @@ function rbScope(key) {
   if (s) return s.kind !== "season" ? null : { key, s, name: seasonTitle(s), done: rbOver(s), films: weekFilms(s).filter((f) => !f.week_start || f.week_start <= S.data.today) };
   if (!/^\d{4}$/.test(key || "")) return null;
   const y = +key, films = S.data.films.filter((f) => !f.sp && rbEnd(f).slice(0, 4) === key && (!f.week_start || f.week_start <= S.data.today)).sort((a, b) => rbEnd(a).localeCompare(rbEnd(b)) || seasonSort(a) - seasonSort(b) || (a.sort || 0) - (b.sort || 0));
-  return { key, y, name: key, done: S.data.today > addDays(rbLastDay(y), 1), films };
+  return { key, y, name: key, done: S.data.today > rbMeet(y), films };
 }
 function rbSince(sc, m) {
   const was = (f) => dueIn(f, m.id) || (S.r.get(f.id) || new Map()).has(m.id), l = sc.films.filter((f) => f.week_start), own = l.filter(was);
@@ -6530,7 +6802,7 @@ function rbMember(sc, d, me) {
 function viewRecap(param) {
   const [key, who] = String(param || "").split("/"), sc = rbScope(key || String(rbYears()[0] || "")), me = who ? memberFromParam(who) : null;
   if (!sc || (sc.y && sc.done && !sc.films.length)) return '<div class="err">Diesen Rückblick gibt es nicht.</div>';
-  if (sc.y && !sc.done) return '<div class="card">' + emptyArt("week", "Den Rückblick auf " + sc.y + " gibt es ab " + fmtDay(addDays(rbLastDay(sc.y), 2)) + (sc.y === +S.data.today.slice(0, 4) ? "" : sc.y + ".")) + "</div>";
+  if (sc.y && !sc.done) return '<div class="card">' + emptyArt("week", "Den Rückblick auf " + sc.y + " gibt es ab " + fmtDay(addDays(rbMeet(sc.y), 1)) + (sc.y === +S.data.today.slice(0, 4) ? "" : sc.y + ".")) + "</div>";
   if (sc.s && !sc.done) return '<div class="card">' + emptyArt("week", "Den Rückblick auf " + sc.name + " gibt es, sobald die Staffel zu Ende ist.") + '<div class="row" style="justify-content:center;margin-top:12px"><a class="btn alt" style="text-decoration:none" href="#/season/' + sc.s.id + '">Zur Staffel</a></div></div>';
   const d = rbData(sc), mark = S.me.id + ":" + sc.key;
   if (me && me.id === S.me.id && !S.viewer && sc.y && !rbShut(sc) && !LS.get("wk_rbm", []).includes(mark)) LS.set("wk_rbm", [...LS.get("wk_rbm", []), mark]);
@@ -6968,11 +7240,11 @@ async function loadAudit(page, patch) {
 function discordStatusCard(d) {
   const set = d.settings || {};
   const today = d.today;
-  const monday = mondayOf(today);
+  const last = weekOf(today), monday = last, rule = ruleAt(today);
   let rec = null;
   try { rec = set.status_reminder ? JSON.parse(set.status_reminder) : null; } catch (e) {}
   const due = today > monday || berlinHourNow() >= 11;
-  const weekFilm = d.films.find((f) => f.week_start === monday && (S.sn.get(f.season_id) || {}).kind === "season");
+  const weekFilm = d.films.find((f) => f.week_start === last && (S.sn.get(f.season_id) || {}).kind === "season");
   let warnR = "";
   if (set.reminder_paused === "1") warnR = "Die Erinnerung ist pausiert.";
   else if (due && weekFilm && (!rec || berlinDay(rec.at) < monday)) warnR = "Die Erinnerung dieser Woche ist bisher nicht gelaufen.";
@@ -6980,7 +7252,7 @@ function discordStatusCard(d) {
   const lb = set.last_backup;
   if (!lb) warnB = "Es gibt noch kein erfolgreiches automatisches Backup.";
   else if (Date.now() - Date.parse(lb) > 8 * 86400000) warnB = "Das letzte erfolgreiche Backup ist älter als 8 Tage (" + berlinStamp(lb) + ").";
-  return statusRow("Montags-Erinnerung", set.status_reminder, "reminder", warnR) + statusRow("Wöchentliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung montags 10:00 Uhr, Backup montags ab 6:00 Uhr.</div>';
+  return statusRow(rule.day === 1 ? "Montags-Erinnerung" : "Erinnerung am Besprechungstag", set.status_reminder, "reminder", warnR) + statusRow("Wöchentliches Backup", set.status_backup, "backup", warnB) + '<div class="mute small" style="margin-top:10px">Erinnerung ' + DAYS[rule.day].toLowerCase() + 's 10:00 Uhr, Backup montags ab 6:00 Uhr.</div>';
 }
 
 function memberRow(m, x) {
@@ -7001,7 +7273,7 @@ function freshInfo(d) {
 }
 function memberBlank(m) { return !S.data.films.some((f) => f.picked_by === m.id) && !S.data.ratings.concat(S.data.rated || []).some((r) => r[1] === m.id) && !(S.data.ahead || []).some((a) => a.m === m.id); }
 function memberMenu(m) {
-  const l = [["mcode", "Neuer Code"]], o = memberOrder(), i = o.indexOf(m.id);
+  const l = [["mcode", "Neuer Code"]], o = picksOf(S.sn.get(S.adminSeason)) ? [] : memberOrder(), i = o.indexOf(m.id);
   if (i > 0) l.push(["mup", "Nach oben"]);
   if (i >= 0 && i < o.length - 1) l.push(["mdown", "Nach unten"]);
   l.push(["mrole", m.role === "admin" ? "Adminrechte entziehen" : "Zum Admin machen"]);
@@ -7016,7 +7288,7 @@ function viewAdmin() {
   const season = S.adminSeason ? S.sn.get(S.adminSeason) : activeSeason();
   S.adminSeason = season ? season.id : null;
   const missing = d.members.filter((m) => m.active && !m.has_code && m.role !== "admin");
-  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-st", "Staffeln"], ["a-gl", "Gast-Link"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-ds", "Datenschutz"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
+  let h = '<h1>Admin</h1><div class="chips ajump" role="group" aria-label="Zum Abschnitt springen">' + [["a-mi", "Mitglieder"], ["a-st", "Staffeln"], ...(d.plan ? [["a-be", "Besprechung"]] : []), ["a-gl", "Gast-Link"], ["a-dc", "Discord"], ["a-pr", "Protokolle"], ["a-ds", "Datenschutz"], ["a-dt", "Daten"]].map((x) => '<button class="fchip" type="button" data-act="ajump" data-to="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
   if (!d.seasons.length) h += '<div class="card"><h3 style="margin-top:0">Altdaten importieren</h3><div class="mute small" style="margin-bottom:10px">Wähle die Datei <b>seed.json</b>, die ich dir mitgeschickt habe. Sie enthält alle Staffeln, Filme, Bewertungen und Picks aus deiner Excel-Datei.</div><input type="file" id="seedFile" accept="application/json"><div id="impOut"></div></div>';
   h += '<h2 id="a-mi">Mitglieder</h2><div class="card lz mit">';
   if (missing.length) h += '<div class="note">' + (missing.length === 1 ? "Ein Mitglied hat" : missing.length + " Mitglieder haben") + ' noch keinen Zugangscode. <button class="btn sm" data-act="bulkcodes" style="margin-left:8px">Codes erzeugen</button></div>';
@@ -7026,7 +7298,7 @@ function viewAdmin() {
   h += '<div class="madd"><div class="row"><input type="text" id="nmName" maxlength="30" aria-label="Name" placeholder="Neue Person, Name"><input type="color" id="nmColor" aria-label="Farbe" value="' + (S.nmc = S.nmc || randomColor()) + '"><span class="seg" role="group" aria-label="Art des Zugangs">' + NMKIND.map((x) => '<button type="button" data-act="nmkind" data-v="' + x[0] + '"' + (kind === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>").join("") + '</span><button class="btn" data-act="addmember">Hinzufügen</button></div><div class="row small"><span class="mute" id="nmHint">' + NMKIND.find((x) => x[0] === kind)[2] + "</span>" + (season && !season.closed ? '<label class="row" id="nmSeasonBox"' + (kind === "viewer" ? " hidden" : "") + '><input type="checkbox" id="nmSeason" checked> in ' + esc(season.name) + " aufnehmen</label>" : "") + "</div></div>";
   const active = d.members.filter((m) => m.active), order = season ? (S.sm.get(season.id) || []) : [];
   const inn = order.map((id) => S.m.get(id)).filter((m) => m && m.active), out = active.filter((m) => !order.includes(m.id));
-  h += '<div class="mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: auf die 6 Punkte tippen oder daran ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1, season })).join("") + "</div>";
+  h += '<div class="mlist"><div class="row mlhd"><select id="admSeason" aria-label="Staffel">' + d.seasons.slice().reverse().map((s) => '<option value="' + s.id + '"' + (season && s.id === season.id ? " selected" : "") + ">Dabei in " + esc(s.name) + "</option>").join("") + '</select><span class="mute small">' + (season && !season.closed ? "Gilt ab dem laufenden Film. " : "") + (picksOf(season) ? "Wer wann wählt, steht im Pick-Plan." : inn.length > 1 ? (matchMedia("(pointer:coarse)").matches ? "Reihenfolge ändern: auf die 6 Punkte tippen oder daran ziehen." : "Am Griff ziehen ändert die Reihenfolge.") : "") + '</span></div><div class="mord">' + inn.map((m, i) => memberRow(m, { on: true, i, many: inn.length > 1 && !picksOf(season), season })).join("") + "</div>";
   if (out.length) h += (inn.length ? '<div class="msub mute small">Nicht dabei</div>' : "") + out.map((m) => memberRow(m, { on: false, season })).join("");
   const former = d.members.filter((m) => !m.active), viewers = d.viewers || [];
   if (viewers.length) h += '<div class="msub mute small">Leser</div>' + viewers.map((m) => '<div class="mrow" data-mid="' + m.id + '"><span class="mgrip"></span><span class="pres"></span><span class="dot" style="background:' + esc(m.color) + '"></span><b class="mnl">' + esc(m.name) + '</b><span class="mute mrole">' + (m.has_code ? "" : "Code fehlt") + '</span><span class="spacer"></span><button class="btn alt sm mmore" type="button" data-act="mmenu" data-id="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Mehr zu ' + esc(m.name) + '" title="Mehr">' + DOTS + "</button></div>").join("");
@@ -7038,7 +7310,7 @@ function viewAdmin() {
   const unmatchedFilms = d.films.filter((f) => !f.tmdb_id);
   const unmatchedList = unmatchedFilms.length ? '<div class="mute small" style="margin-top:12px">TMDB findet diese Filme nicht. Anklicken und von Hand suchen:</div><div class="row" style="margin-top:8px;gap:6px">' + unmatchedFilms.slice(0, 40).map((f) => '<button class="btn alt sm" data-act="editfilm" data-film="' + f.id + '">' + esc(f.title) + (f.year ? " (" + f.year + ")" : "") + "</button>").join("") + "</div>" : "";
   const lt = S.logtab === "a" ? "a" : "r";
-  h += sect("Staffeln", st, "a-st") + sect("Gast-Link", guestLinkCard(d), "a-gl", "Nur lesen");
+  h += sect("Staffeln", st, "a-st") + (d.plan ? sect("Besprechung", meetCard(), "a-be") : "") + sect("Gast-Link", guestLinkCard(d), "a-gl", "Nur lesen");
   h += sect("Discord", discordStatusCard(d) + '<div class="row sub"><button class="btn alt sm" data-act="backup">Backup an Discord</button><button class="btn alt sm" data-act="remind">Erinnerung testen</button><button class="btn alt sm" data-act="alerttest">Warnung testen</button></div><label class="row small sub" style="gap:10px;cursor:pointer"><span class="sw"><input type="checkbox" data-act="pausetoggle"' + ((d.settings || {}).reminder_paused === "1" ? " checked" : "") + "><i></i></span> Wöchentliche Discord-Erinnerung pausieren (z. B. zwischen Staffeln)</label>", "a-dc");
   h += sect("Protokolle", '<div class="chips logtab" role="group" aria-label="Protokoll wählen">' + [["r", "Bewertungen"], ["a", "Änderungen"]].map((x) => '<button type="button" class="fchip' + (lt === x[0] ? " on" : "") + '" data-act="logtab" data-v="' + x[0] + '" aria-pressed="' + (lt === x[0]) + '">' + x[1] + "</button>").join("") + "</div>" + (lt === "a" ? auditCard() : ratingLogCard()), "a-pr");
   h += sect("Datenschutz", privacyCard(d), "a-ds");
@@ -7255,6 +7527,292 @@ document.addEventListener("keydown", (e) => {
   }
 }, true);
 
+function picksOf(s) { return (s && (S.data.picks || {})[s.id]) || null; }
+function picksLeft(s) {
+  const left = picksOf(s).slice(), ok = S.sm.get(s.id) || [];
+  (S.fs.get(s.id) || []).forEach((f) => { const i = left.indexOf(f.picked_by); if (i >= 0) left.splice(i, 1); });
+  return left.filter((id) => ok.includes(id) && S.m.has(id) && S.m.get(id).role !== "guest");
+}
+function picksRun(s) { return (S.fs.get(s.id) || []).some((f) => f.week_start && f.week_start <= S.data.today); }
+function festOf(s) { return (s && s.kind === "special" && (S.data.fests || {})[s.id]) || null; }
+function festRows(s) {
+  const own = festOf(s), l = weekFilms(s), had = new Set(l.map((f) => f.picked_by)), ids = new Set(l.map((f) => f.id));
+  return own ? own.map(([m, id]) => [m, ids.has(id) ? id : 0]).filter((x) => x[1] || S.m.has(x[0])) : l.map((f) => [f.picked_by || 0, f.id]).concat((S.sm.get(s.id) || []).filter((id) => !had.has(id)).map((id) => [id, 0]));
+}
+function festFree(s) { return festOf(s) && !s.closed ? festRows(s).map(([m, id], k) => ({ m, id, k })).filter((x) => !x.id) : []; }
+function picksMay(s) {
+  if (!S.admin || !s || s.closed) return false;
+  if (s.kind === "special") return !!S.data.fests && (!!festOf(s) || feState(s) !== "past");
+  return !!S.data.picks && (!!picksOf(s) || !picksRun(s));
+}
+const PP = { el: null, s: null, src: [], rows: [], sel: null, no: 0, keep: new Map(), drag: null };
+function ppFest(s) {
+  const who = (S.sm.get(s.id) || []).filter((id) => S.m.has(id)), src = [], lock = [];
+  festRows(s).forEach(([m, id], i) => { const f = S.fm.get(id); if (id && (!f.hid || !who.includes(m))) lock.push(i); else src.push({ m, t: f ? f.title : "", id, d: (f && f.week_start) || "" }); });
+  return { src, who, lock, fixed: lock.length, week: "", fest: true };
+}
+function ppNo(i) {
+  if (!PP.fest) return PP.fixed + i + 1;
+  let n = i;
+  PP.lock.forEach((x) => { if (x <= n) n++; });
+  return n + 1;
+}
+function ppHeld(l) {
+  const n = l.map((i) => i + 1), run = n.every((x, i) => !i || x === n[i - 1] + 1);
+  return n.length === 1 ? "Platz " + n[0] + " steht fest." : "Platz " + (run && n.length > 2 ? n[0] + " bis " + n[n.length - 1] : n.join(", ").replace(/, (\d+)$/, " und $1")) + " stehen fest.";
+}
+function ppSource(s) {
+  if (s.kind === "special") return ppFest(s);
+  const who = (S.sm.get(s.id) || []).filter((id) => S.m.has(id) && S.m.get(id).role !== "guest"), films = (S.fs.get(s.id) || []).slice().sort((a, b) => (a.week_start || "").localeCompare(b.week_start || "")), had = new Set(films.map((f) => f.picked_by)), n = new Map();
+  let from = films.length;
+  while (from && films[from - 1].week_start > S.data.today && !ratedBy(films[from - 1].id).size && who.includes(films[from - 1].picked_by)) from--;
+  const open = picksOf(s) ? picksLeft(s) : who.filter((id) => !had.has(id)), np = nextPick(s);
+  const src = films.slice(from).map((f) => ({ m: f.picked_by, t: f.title, on: true })).concat(open.map((m) => {
+    const k = n.get(m) || 0, a = aheadOf(s.id, m, k);
+    n.set(m, k + 1);
+    return { m, t: a ? a.t : "" };
+  }));
+  return { src, who, fest: false, lock: films.slice(0, from).map((_, i) => i), fixed: from, week: films[from] ? films[from].week_start : np ? np.week : weekOf(S.data.today) };
+}
+function ppRow(m, at) { return { k: ++PP.no, m: m || 0, at: at === undefined ? -1 : at }; }
+function ppFilms() {
+  const used = new Set(PP.rows.filter((r) => r.m && r.at >= 0).map((r) => r.at)), out = new Map(), dated = [];
+  PP.rows.forEach((r) => {
+    if (!r.m) return;
+    const at = r.at >= 0 ? r.at : PP.src.findIndex((x, i) => x.m === r.m && !used.has(i) && (!PP.fest || x.id));
+    if (at < 0) return;
+    used.add(at);
+    if (PP.src[at].t) out.set(r.k, PP.src[at].t);
+    if (PP.src[at].d) dated.push([r.k, PP.src[at].d]);
+  });
+  const days = dated.map((x) => x[1]).sort();
+  return { on: out, day: new Map(dated.map((x, i) => [x[0], days[i]])), lost: PP.src.filter((x, i) => x.t && !used.has(i)) };
+}
+function ppFill(kind) {
+  const o = PP.who, back = o.slice().reverse();
+  PP.rows = (kind === "one" ? o : kind === "two" ? o.concat(o) : kind === "pair" ? o.flatMap((m) => [m, m]) : o.concat(back)).map((m) => ppRow(m));
+  PP.sel = null;
+  ppDraw();
+  say(PP.rows.length + " Plätze gefüllt");
+}
+function ppDraw(focus) {
+  const el = PP.el, list = $("#ppL", el), was = new Map([...list.querySelectorAll(".ppc[data-k]")].map((n) => [n.dataset.k, n.getBoundingClientRect().top])), f = ppFilms(), num = new Map();
+  PP.rows.forEach((r) => { if (r.m) num.set(r.m, (num.get(r.m) || 0) + 1); });
+  let week = PP.week;
+  list.innerHTML = PP.rows.map((r, i) => {
+    const m = S.m.get(r.m), day = PP.fest ? f.day.get(r.k) : week, on = r.k === PP.sel, no = ppNo(i);
+    if (!PP.fest) week = weekStep(week, 1);
+    return '<div class="ppr' + (m ? "" : " free") + (on ? " pick" : "") + '" data-i="' + i + '"><span class="ppn"><b>' + no + '</b><span class="mute">' + (day ? fmtDay(day) : "") + '</span></span><button type="button" class="ppc" data-k="' + r.k + '" aria-pressed="' + on + '" aria-label="Platz ' + no + ", " + (day ? fmtDay(day) + ", " : "") + (m ? esc(m.name) : "frei") + '"><span class="ppg">' + GRIP + "</span>" + (m ? '<span class="mchip" style="--c:' + esc(m.color) + ";--ct:" + textOn(m.color) + '">' + esc(m.name) + '</span><span class="mute ppt">' + esc(f.on.get(r.k) || "") + "</span>" : '<span class="mute">frei</span>') + "</button></div>";
+  }).join("");
+  $("#ppW", el).innerHTML = PP.who.map((id) => { const m = S.m.get(id), n = num.get(id) || 0; return '<button type="button" class="mchip ppp" data-m="' + id + '" style="--c:' + esc(m.color) + ";--ct:" + textOn(m.color) + '" aria-label="' + esc(m.name) + ", " + n + (n === 1 ? " Pick" : " Picks") + '">' + esc(m.name) + "<i>" + n + "</i></button>"; }).join("");
+  const i = PP.rows.findIndex((r) => r.k === PP.sel), bar = $("#ppB", el), r = PP.rows[i];
+  bar.classList.toggle("in", i >= 0);
+  bar.inert = i < 0;
+  if (r) {
+    $("#ppS", el).textContent = "Platz " + ppNo(i) + (r.m ? ", " + S.m.get(r.m).name : ", frei");
+    bar.querySelector('[data-pp="up"]').disabled = !i;
+    bar.querySelector('[data-pp="down"]').disabled = i === PP.rows.length - 1;
+    bar.querySelector('[data-pp="clear"]').disabled = !r.m;
+  }
+  const full = PP.rows.filter((x) => x.m).length;
+  $("#ppG", el).disabled = (!full && !(PP.fest ? PP.fixed : PP.run)) || full > 100;
+  $("#ppZ", el).textContent = full + (full === 1 ? " Pick" : " Picks") + (PP.rows.length > full ? ", " + (PP.rows.length - full) + " frei" : "");
+  if (!fxOff()) list.querySelectorAll(".ppc[data-k]").forEach((n) => { const y = was.get(n.dataset.k), d = y === undefined ? 0 : y - n.getBoundingClientRect().top; if (y === undefined && was.size) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 }); else if (d) n.animate([{ transform: "translateY(" + d + "px)" }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+  if (focus) { const n = list.querySelector('[data-k="' + focus + '"]'); if (n) n.focus({ preventScroll: true }); }
+  PP.keep.set(PP.s.id, { key: JSON.stringify(PP.src), rows: PP.rows });
+}
+function ppShow(k) {
+  const n = $("#ppL", PP.el).querySelector('[data-k="' + k + '"]');
+  if (!n) return;
+  const r = n.getBoundingClientRect(), side = $(".ppw", PP.el), hi = innerWidth < 800 ? side.getBoundingClientRect().bottom + 8 : 40, low = $(".ppf", PP.el).getBoundingClientRect().top - 12, v = r.top < hi ? r.top - hi : r.bottom > low ? r.bottom - low : 0;
+  if (v) PP.el.scrollBy({ top: v, behavior: fxOff() ? "auto" : "smooth" });
+}
+function ppPut(m) {
+  let i = PP.rows.findIndex((r) => r.k === PP.sel);
+  const chosen = i >= 0;
+  if (i < 0) i = PP.rows.findIndex((r) => !r.m);
+  if (i < 0) { PP.rows.push(ppRow()); i = PP.rows.length - 1; }
+  PP.rows[i] = ppRow(m);
+  const next = chosen ? PP.rows.slice(i + 1).find((r) => !r.m) : null, k = PP.rows[i].k;
+  PP.sel = next ? next.k : null;
+  ppDraw();
+  ppShow(k);
+  say(S.m.get(m).name + ", Platz " + ppNo(i));
+}
+function ppMove(d, focus) {
+  const i = PP.rows.findIndex((r) => r.k === PP.sel), j = i + d;
+  if (i < 0 || j < 0 || j >= PP.rows.length) return;
+  [PP.rows[i], PP.rows[j]] = [PP.rows[j], PP.rows[i]];
+  ppDraw(focus ? PP.sel : 0);
+  ppShow(PP.sel);
+  say("Platz " + ppNo(j));
+}
+function ppTool(k) {
+  const i = PP.rows.findIndex((r) => r.k === PP.sel);
+  if (k === "add") { const r = ppRow(); PP.rows.push(r); PP.sel = null; ppDraw(); ppShow(r.k); return; }
+  if (i < 0) return;
+  if (k === "up" || k === "down") { ppMove(k === "up" ? -1 : 1); return; }
+  if (k === "clear") { PP.rows[i] = ppRow(); PP.sel = PP.rows[i].k; }
+  else if (k === "ins") { PP.rows.splice(i, 0, ppRow()); PP.sel = PP.rows[i].k; }
+  else if (k === "del") { PP.rows.splice(i, 1); PP.sel = null; }
+  else if (k === "end") PP.sel = null;
+  ppDraw();
+}
+function ppSpot(x, y) {
+  const g = PP.drag, box = $("#ppL", PP.el), l = [...box.children], b = box.getBoundingClientRect();
+  if (g.m && (x < b.left - 30 || x > b.right + 30 || y < b.top - 60 || y > b.bottom + 90)) return null;
+  if (innerWidth < 800 && g.m && y < $(".ppw", PP.el).getBoundingClientRect().bottom) return null;
+  if (!l.length) return { i: 0, on: false };
+  for (let i = 0; i < l.length; i++) {
+    const r = l[i].getBoundingClientRect();
+    if (y > r.bottom && i < l.length - 1) continue;
+    const q = (y - r.top) / r.height;
+    if (q > 1.2) return { i: l.length, on: false };
+    if (q < 0.24) return { i, on: false };
+    if (q > 0.76) return { i: i + 1, on: false };
+    return { i, on: true };
+  }
+  return null;
+}
+function ppLook(x, y) {
+  const g = PP.drag;
+  g.x = x;
+  g.y = y;
+  g.ghost.style.transform = "translate(" + (x - g.dx) + "px," + (y - g.dy) + "px)";
+  g.to = ppSpot(x, y);
+  const l = [...$("#ppL", PP.el).children], t = g.to;
+  l.forEach((n, i) => {
+    n.classList.toggle("on", !!t && t.on && t.i === i && i !== g.i);
+    n.classList.toggle("pre", !!t && !t.on && t.i === i && i !== g.i && i !== g.i + 1);
+    n.classList.toggle("post", !!t && !t.on && t.i === l.length && i === l.length - 1 && i !== g.i);
+  });
+}
+function ppRoll() {
+  const g = PP.drag;
+  if (!g) return;
+  const top = innerWidth < 800 ? $(".ppw", PP.el).getBoundingClientRect().bottom + 30 : 70, low = $(".ppf", PP.el).getBoundingClientRect().top - 40, over = !g.m || g.out, v = over && g.y < top ? -8 : g.y > low ? 8 : 0;
+  if (g.y > top + 20) g.out = true;
+  if (v) { PP.el.scrollBy(0, v); ppLook(g.x, g.y); }
+  g.raf = requestAnimationFrame(ppRoll);
+}
+function ppLift(n, x, y) {
+  const m = +n.dataset.m || 0, i = m ? -2 : +n.closest(".ppr").dataset.i, r = n.getBoundingClientRect(), ghost = n.cloneNode(true);
+  ghost.className += " ppghost";
+  ghost.style.width = r.width + "px";
+  ghost.removeAttribute("data-k");
+  PP.el.appendChild(ghost);
+  PP.drag = { m, i, ghost, dx: x - r.left, dy: y - r.top, x, y, to: null, raf: 0 };
+  PP.el.classList.add("ppd");
+  if (i >= 0) n.closest(".ppr").classList.add("held");
+  ppRoll();
+}
+function ppDrop(save) {
+  const g = PP.drag;
+  if (!g) return;
+  PP.drag = null;
+  cancelAnimationFrame(g.raf);
+  g.ghost.remove();
+  PP.el.classList.remove("ppd");
+  const t = save ? g.to : null;
+  if (t && g.m) { const r = ppRow(g.m); PP.rows.splice(t.i, t.on ? 1 : 0, r); PP.sel = null; }
+  else if (t && t.on && t.i !== g.i) [PP.rows[g.i], PP.rows[t.i]] = [PP.rows[t.i], PP.rows[g.i]];
+  else if (t && !t.on) { const [r] = PP.rows.splice(g.i, 1); PP.rows.splice(t.i > g.i ? t.i - 1 : t.i, 0, r); }
+  ppDraw();
+}
+function ppWire(el) {
+  let p = null, skip = 0;
+  const from = (e) => e.target.closest(".ppp,.ppc"), far = (x, y) => Math.hypot(x - p.x, y - p.y) > 6;
+  const tap = (n) => {
+    if (n.dataset.m) { ppPut(+n.dataset.m); return; }
+    const k = +n.dataset.k;
+    PP.sel = PP.sel === k ? null : k;
+    ppDraw(k);
+    if (PP.sel) ppShow(k);
+  };
+  el.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-pp],[data-ppf]"), n = from(e);
+    if (t) { if (t.dataset.pp) ppTool(t.dataset.pp); else ppFill(t.dataset.ppf); }
+    else if (n && Date.now() - skip > 350) tap(n);
+  });
+  el.addEventListener("pointerdown", (e) => {
+    const n = from(e);
+    if (!n || e.pointerType === "touch" || e.button) return;
+    p = { n, x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  el.addEventListener("dragstart", (e) => e.preventDefault());
+  const move = (e) => {
+    if (e.pointerType === "touch" || !p || p.touch) return;
+    if (!PP.drag && far(e.clientX, e.clientY)) ppLift(p.n, p.x, p.y);
+    if (PP.drag) { e.preventDefault(); ppLook(e.clientX, e.clientY); }
+  }, up = (e) => {
+    if (e.pointerType === "touch" || !p || p.touch) return;
+    if (PP.drag) { skip = Date.now(); ppDrop(e.type === "pointerup"); }
+    p = null;
+  }, key = (e) => {
+    if (stack[stack.length - 1] !== el) return;
+    if (PP.drag && e.key === "Escape") { e.stopPropagation(); ppDrop(false); p = null; return; }
+    const n = e.target.closest && e.target.closest(".ppc"), v = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+    if (n && v) { e.preventDefault(); PP.sel = +n.dataset.k; ppMove(v, true); }
+  };
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", up);
+  document.addEventListener("keydown", key, true);
+  el.done = () => { ppDrop(false); document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); document.removeEventListener("keydown", key, true); };
+  el.addEventListener("touchstart", (e) => {
+    const n = e.target.closest(".ppp,.ppg");
+    ppDrop(false);
+    p = null;
+    if (!n || e.touches.length !== 1) return;
+    if (e.cancelable) e.preventDefault();
+    p = { n: n.closest(".ppp,.ppc"), x: e.touches[0].clientX, y: e.touches[0].clientY, touch: true };
+  }, { passive: false });
+  el.addEventListener("touchmove", (e) => {
+    if (!p || !p.touch) return;
+    const t = e.touches[0];
+    if (e.cancelable) e.preventDefault();
+    if (!PP.drag && far(t.clientX, t.clientY)) ppLift(p.n, p.x, p.y);
+    if (PP.drag) ppLook(t.clientX, t.clientY);
+  }, { passive: false });
+  el.addEventListener("touchend", (e) => {
+    if (!p || !p.touch) return;
+    if (e.cancelable) e.preventDefault();
+    skip = Date.now();
+    if (PP.drag) ppDrop(true); else tap(p.n);
+    p = null;
+  }, { passive: false });
+  el.addEventListener("touchcancel", () => { if (p && p.touch) { ppDrop(false); p = null; } });
+}
+async function ppSave() {
+  const s = PP.s, el = PP.el, f = ppFilms(), was = PP.src.map((x) => (PP.fest ? [x.m, x.id] : x.m)), rows = PP.rows.filter((r) => r.m).map((r) => [r.m, r.at < 0 ? null : r.at]);
+  if (PP.fest && f.lost.length && !(await ask({ t: f.lost.length === 1 ? "Ein eingetragener Film hat keinen Platz" : f.lost.length + " eingetragene Filme haben keinen Platz", s: f.lost.map((x) => "„" + x.t + "“ von " + S.m.get(x.m).name).join(", ") + (f.lost.length === 1 ? " bleibt erhalten und rückt ans Ende." : " bleiben erhalten und rücken ans Ende."), y: "Speichern" }))) return;
+  if (!PP.fest && f.lost.length && !(await ask({ t: f.lost.length === 1 ? "Ein eingetragener Film geht verloren" : f.lost.length + " eingetragene Filme gehen verloren", s: f.lost.map((x) => "„" + x.t + "“ von " + S.m.get(x.m).name).join(", ") + (f.lost.length === 1 ? " hat" : " haben") + " keinen Platz mehr im Plan.", y: "Trotzdem speichern" }))) return;
+  $("#ppG", el).disabled = true;
+  const r = await mutate("season_picks", { season_id: s.id, was, rows }, "Pick-Plan gespeichert");
+  if (r) { PP.keep.delete(s.id); closeOverlay(el); } else if (el.isConnected) $("#ppG", el).disabled = false;
+}
+async function ppBack() {
+  const s = PP.s, el = PP.el;
+  if (!(await ask({ t: "Pick-Plan entfernen?", s: PP.fest ? "Freie Plätze fallen weg. Eingetragene Filme bleiben in ihrer Reihenfolge." : "Dann wählt wieder jede Person einmal, in der normalen Reihenfolge.", y: "Entfernen" }))) return;
+  const r = await mutate("season_picks", { season_id: s.id, was: PP.src.map((x) => (PP.fest ? [x.m, x.id] : x.m)), op: "drop" }, "Pick-Plan entfernt");
+  if (r) { PP.keep.delete(s.id); closeOverlay(el); }
+}
+function openPlan(s, fresh) {
+  if (!picksMay(s)) return;
+  const o = ppSource(s), run = !o.fest && picksRun(s), own = o.fest ? festOf(s) : picksOf(s), kept = PP.keep.get(s.id);
+  if (!o.who.length) { toast((fresh ? (o.fest ? "Event angelegt. " : "Staffel angelegt. ") : "") + "Der Pick-Plan geht, sobald Mitglieder dabei sind."); return; }
+  Object.assign(PP, { s, run, sel: null, drag: null, ...o });
+  PP.rows = kept && kept.key === JSON.stringify(o.src) && kept.rows.every((r) => !r.m || o.who.includes(r.m)) ? kept.rows : own ? o.src.map((x, i) => ppRow(x.m, i)) : o.fest ? o.src.map((x, i) => (x.id ? ppRow(x.m, i) : ppRow())) : o.who.map(() => ppRow());
+  const tools = [["up", "Nach oben"], ["down", "Nach unten"], ["ins", "Platz davor"], ["clear", "Leeren"], ["del", "Entfernen"]];
+  const el = openOverlay('<h2 style="margin-top:0">Pick-Plan ' + esc(s.name) + '</h2><div class="mute small">Personen ziehen oder antippen, auch mehrfach. Freie Plätze fallen beim Speichern weg.' + (own ? "" : o.fest ? "<br>Ohne Speichern stehen die Filme in der Reihenfolge, in der sie eingetragen werden." : "<br>Ohne Speichern gilt die normale Reihenfolge, jede Person einmal.") + '</div><div class="ppx"><div class="pps"><div id="ppW" class="ppw"></div>' + (run ? "" : '<div class="ppv"><span class="mute small">Schnell füllen</span>' + [["one", "Einmal reihum"], ["two", "Runde zweimal"], ["pair", "Jeder doppelt"], ["back", "Zweite Runde rückwärts"]].map((x) => '<button type="button" class="btn alt sm" data-ppf="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>") + '</div><div class="ppm">' + (o.fixed ? '<div class="mute small ppo">' + (o.fest ? ppHeld(o.lock) : o.fixed === 1 ? "Platz 1 steht fest." : "Platz 1 bis " + o.fixed + " stehen fest.") + "</div>" : "") + '<div id="ppL" class="ppl"></div><button type="button" class="btn alt sm" data-pp="add">Platz anhängen</button></div></div><div class="ppf"><div class="ppb" id="ppB"><div><div class="row"><b id="ppS"></b><button type="button" class="btn alt sm" data-pp="end">Fertig</button></div><div class="ppk">' + tools.map((x) => '<button type="button" class="btn alt sm" data-pp="' + x[0] + '">' + x[1] + "</button>").join("") + '</div></div></div><div class="row"><button type="button" class="btn" id="ppG">Speichern</button><span class="mute small" id="ppZ"></span><span class="spacer"></span>' + (own && !run ? '<button type="button" class="btn alt" id="ppR">Plan entfernen</button>' : "") + "</div></div>");
+  el.classList.add("ppo2");
+  if (o.fest && !o.src.some((x) => x.d)) el.classList.add("ppe");
+  PP.el = el;
+  ppWire(el);
+  $("#ppG", el).onclick = ppSave;
+  if ($("#ppR", el)) $("#ppR", el).onclick = ppBack;
+  ppDraw();
+}
 function randomColor() {
   const h = Math.floor(Math.random() * 360);
   const c = document.createElement("canvas").getContext("2d");
@@ -7754,7 +8312,7 @@ function addonCard() {
 
 const filmCard = (x, i) => '<button data-i="' + i + '"><div class="poster' + (x.poster ? " ld vis" : "") + '" style="border-radius:0">' + (x.poster ? '<img src="' + IMG + "w185" + x.poster + '" alt="' + esc(x.title) + '">' : phHtml(x.title)) + '</div><div class="cap"><b>' + esc(x.title) + "</b>" + (x.year || "") + (x.type === "tv" ? " · Serie" : "") + "</div></button>";
 function weekWarn(season, f, wk, was) {
-  const days = f && f.week_start ? Math.round((Date.parse(f.week_end || addDays(f.week_start, 6)) - Date.parse(f.week_start)) / 86400000) : 6, end = addDays(wk, days), rest = weekFilms(season).filter((x) => x.week_start && (!f || x.id !== f.id)), to = (x) => x.week_end || addDays(x.week_start, 6), cm = mondayOf(S.data.today);
+  const days = f && f.week_start ? Math.round((Date.parse(f.week_end || addDays(f.week_start, 6)) - Date.parse(f.week_start)) / 86400000) : 6, end = f && f.week_start && filmEnd(f) !== weekNext(f.week_start) ? addDays(wk, days) : addDays(weekNext(wk), -1), rest = weekFilms(season).filter((x) => x.week_start && (!f || x.id !== f.id)), to = (x) => x.week_end || addDays(x.week_start, 6), cm = weekOf(S.data.today);
   const hit = rest.find((x) => x.week_start <= end && to(x) >= wk), last = rest.map(to).concat(addDays(was || S.data.today, -1)).sort().pop(), gap = Math.floor((Date.parse(wk) - Date.parse(last)) / 604800000), out = [];
   if (hit) out.push("In dieser Woche läuft schon „" + hit.title + "“" + (S.m.get(hit.picked_by) ? " von " + S.m.get(hit.picked_by).name : "") + ".");
   if (gap >= 4) out.push("Davor bleiben " + (gap > 103 ? Math.round(gap / 52) + " Jahre" : gap + " Wochen") + " ohne Film, und alle folgenden Picks rücken dahinter.");
@@ -7771,7 +8329,7 @@ function openPicker(opts) {
   h += '<div id="psel" style="margin-top:14px"></div><div id="pdup"></div>';
   h += '<div class="card" style="margin-top:14px"><div class="row"><label class="field" style="flex:1;min-width:160px;margin:0"><span>Titel (falls nicht gefunden)</span><input type="text" id="pt" value="' + esc(f ? f.title : pre ? pre.t : "") + '"></label><label class="field" style="width:90px;margin:0"><span>Jahr</span><input type="text" id="py" inputmode="numeric" value="' + esc((f || (pre && { year: pre.y }) || {}).year || "") + '"></label></div>';
   if (S.admin && !opts.ahead) {
-    h += '<div class="row" style="margin-top:10px"><label class="field" style="margin:0;min-width:150px"><span>Pick von</span><select id="pp"><option value="">–</option>' + fixedMembers(f && f.picked_by).filter((m) => m.active || (f && m.id === f.picked_by)).map((m) => '<option value="' + m.id + '"' + ((f ? f.picked_by : season.kind === "special" ? S.me.id : np && np.member && np.member.id) === m.id ? " selected" : "") + ">" + esc(m.name) + "</option>").join("") + '</select></label>' + (season.kind === "special" ? "" : '<label class="field" style="margin:0"><span>Woche ab (Montag)</span><input type="date" id="pw" value="' + esc(f ? f.week_start || "" : np ? np.week : "") + '"></label>') + "</div>";
+    h += '<div class="row" style="margin-top:10px"><label class="field" style="margin:0;min-width:150px"><span>Pick von</span><select id="pp"><option value="">–</option>' + fixedMembers(f && f.picked_by).filter((m) => m.active || (f && m.id === f.picked_by)).map((m) => '<option value="' + m.id + '"' + ((f ? f.picked_by : season.kind === "special" ? (opts.at ? opts.at.m : S.me.id) : np && np.member && np.member.id) === m.id ? " selected" : "") + ">" + esc(m.name) + "</option>").join("") + '</select></label>' + (season.kind === "special" ? "" : '<label class="field" style="margin:0"><span>Woche ab (' + DAYS[ruleAt((f ? f.week_start : np && np.week) || S.data.today).day] + ')</span><input type="date" id="pw" value="' + esc(f ? f.week_start || "" : np ? np.week : "") + '"></label>') + "</div>";
   }
   if (S.admin && f) h += '<div class="row" style="margin-top:10px"><label class="field" style="flex:1;min-width:200px;margin:0"><span>Originaltitel (Anzeige, bleibt beim TMDB-Abgleich erhalten, leer = TMDB-Wert)</span><input type="text" id="pot" value="' + esc(f.original_title || "") + '"></label></div>';
   h += '</div><div class="row" style="margin-top:14px"><button class="btn" id="pgo">' + (f || pre ? "Speichern" : "Eintragen") + "</button></div>";
@@ -7859,8 +8417,8 @@ function openPicker(opts) {
     const wk = payload.week_start, was = f ? f.week_start || "" : np ? np.week : "";
     const warn = wk && wk !== was && season.kind !== "special" ? weekWarn(season, f, wk, was) : "";
     if (warn && !(await ask({ t: "Wirklich ab " + fmtFull(wk) + "?", s: warn, y: f ? "Trotzdem speichern" : "Trotzdem eintragen" }))) return;
-    const wd = wk && wk !== was ? new Date(wk + "T12:00:00Z").getUTCDay() : 1;
-    if (wd !== 1 && !(await ask({ t: "Der " + fmtFull(wk) + " ist ein " + ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"][wd] + ".", s: "Die folgenden Wochen beginnen dann auch an diesem Wochentag.", y: "Trotzdem speichern" }))) return;
+    const odd = wk && wk !== was && weekOf(wk) !== wk;
+    if (odd && !(await ask({ t: "Der " + fmtFull(wk) + " ist ein " + DAYS[dayOfWeek(wk)] + ".", s: "Die folgenden Wochen beginnen dann auch an diesem Wochentag.", y: "Trotzdem speichern" }))) return;
     $("#pgo", el).disabled = true;
     let r, tf = false;
     if (f) {
@@ -7869,10 +8427,10 @@ function openPicker(opts) {
       if (r && S.admin && $("#pot", el) && $("#pot", el).value.trim() !== (f.original_title || "")) r = await mutate("set_original_title", { id: f.id, value: $("#pot", el).value.trim() }, "Originaltitel gespeichert");
     }
     else if (opts.ahead) {
-      r = await mutate("add_film", { season_id: season.id, ...payload, ahead: true, poster: (st.pick && st.pick.poster) || "", ...(np.member.id === S.me.id ? {} : { picked_by: np.member.id, replace: !!pre }) });
+      r = await mutate("add_film", { season_id: season.id, ...payload, ahead: true, ...(np.n ? { n: np.n } : {}), poster: (st.pick && st.pick.poster) || "", ...(np.member.id === S.me.id ? {} : { picked_by: np.member.id, replace: !!pre }) });
       if (r) toast(r.ahead ? "Eingetragen. " + aheadHint(np.member) : "Film eingetragen");
     }
-    else r = await mutate("add_film", { season_id: season.id, ...payload }, "Film eingetragen");
+    else r = await mutate("add_film", { season_id: season.id, ...payload, ...(opts.at && (!S.admin || payload.picked_by === opts.at.m) ? { slot: opts.at.k } : {}) }, "Film eingetragen");
     if (tf || (r && r.tmdb_failed)) toast("Gespeichert, aber TMDB hat nicht geantwortet. Bitte die Verknüpfung später noch einmal setzen.");
     if (r) { closeOverlay(el); stack.forEach((o) => { if (o.dataset.film) fillFilm(o, +o.dataset.film); }); } else $("#pgo", el).disabled = false;
   };
@@ -8033,7 +8591,7 @@ async function runRestore(file, out) {
   } catch (e) { out.innerHTML = '<div class="err">Die Datei ist kein gültiges Backup.</div>'; return; }
   if (!Array.isArray(dump.members) || !Array.isArray(dump.films) || !Array.isArray(dump.seasons)) { out.innerHTML = '<div class="err">Das ist keine Weekly-Sicherung.</div>'; return; }
   out.innerHTML = '<div class="progress"><i id="rbar"></i></div><div class="small mute" id="rtxt">Starte …</div>';
-  const parts = [["members", dump.members], ["seasons", dump.seasons], ["season_members", dump.seasonMembers || []], ["films", dump.films], ["ratings", dump.ratings || []], ["member_subs", dump.subs || []], ["feed", dump.feed || []], ["season_span", dump.spans || []], ["pick_ahead", dump.ahead || []], ["push_subs", dump.pushSubs || []], ["audit_log", dump.auditLog || []], ["rating_log", dump.ratingLog || []], ["settings", dump.settings || []]];
+  const parts = [["members", dump.members], ["seasons", dump.seasons], ["season_members", dump.seasonMembers || []], ["films", dump.films], ["ratings", dump.ratings || []], ["member_subs", dump.subs || []], ["feed", dump.feed || []], ["season_span", dump.spans || []], ["pick_ahead", dump.ahead || []], ["pick_more", dump.aheadMore || []], ["push_subs", dump.pushSubs || []], ["audit_log", dump.auditLog || []], ["rating_log", dump.ratingLog || []], ["settings", dump.settings || []]];
   const total = parts.reduce((a, p) => a + p[1].length, 0) || 1;
   let done = 0;
   try {
@@ -8291,14 +8849,14 @@ const H = {
       el.scrollTop = 0;
     } catch (e) { toast(errText(e)); } finally { delete el.dataset.wait; }
   },
-  addfilm: (t) => openPicker({ season: +t.dataset.season }),
+  addfilm: (t) => openPicker({ season: +t.dataset.season, at: t.dataset.k ? { m: +t.dataset.m, k: +t.dataset.k } : null }),
   addahead: (t) => {
-    const id = +t.dataset.season, mid = +t.dataset.m, o = openSlots(S.sn.get(id)).find((x) => x.m.id === mid);
-    if (o) openPicker({ season: id, ahead: true, slot: { member: o.m, week: o.week, end: o.end }, pre: o.pre, q: o.pre ? o.pre.t : "" });
+    const id = +t.dataset.season, mid = +t.dataset.m, o = openSlots(S.sn.get(id)).find((x) => x.m.id === mid && x.n === (+t.dataset.k || 0));
+    if (o) openPicker({ season: id, ahead: true, slot: { n: o.n, member: o.m, week: o.week, end: o.end }, pre: o.pre, q: o.pre ? o.pre.t : "" });
   },
   dropahead: (t) => {
-    const id = +t.dataset.season, mid = +t.dataset.m, rest = (l) => l && l.filter((a) => a.s !== id || a.m !== mid);
-    undoable({ msg: "Film entfernt.", action: "ahead_drop", payload: { season_id: id, ...(mid === S.me.id ? {} : { member_id: mid }) }, apply: (d) => { d.my_ahead = rest(d.my_ahead); d.ahead = rest(d.ahead); } });
+    const id = +t.dataset.season, mid = +t.dataset.m, n = +t.dataset.k || 0, rest = (l) => l && l.filter((a) => a.s !== id || a.m !== mid || (a.n || 0) !== n);
+    undoable({ msg: "Film entfernt.", action: "ahead_drop", payload: { season_id: id, ...(n ? { n } : {}), ...(mid === S.me.id ? {} : { member_id: mid }) }, apply: (d) => { d.my_ahead = rest(d.my_ahead); d.ahead = rest(d.ahead); } });
   },
   editfilm: (t) => { const f = S.fm.get(+t.dataset.film); openPicker({ season: f.season_id, film: f }); },
   filmmerge: async (t) => {
@@ -8323,20 +8881,24 @@ const H = {
     const cur = CHANGES[0], old = CHANGES.slice(1);
     openOverlay('<h2 style="margin-top:0">Version ' + esc(cur.v) + '</h2><div class="mute small" style="margin:-4px 0 10px">' + esc(cur.d) + "</div>" + list(cur) + (old.length ? '<details><summary>Frühere Versionen</summary>' + old.map((c) => '<h3 style="margin:12px 0 6px">' + esc(c.v) + ' <span class="mute small">· ' + esc(c.d) + "</span></h3>" + list(c)).join("") + "</details>" : ""));
   },
+  meetrule: () => meetRule(),
+  meetonce: () => meetOnce(),
+  meetdrop: (t) => meetDrop(t.dataset.k || ""),
+  meetseen: (t) => meetSeen(t.closest(".mtn")),
   npause: (t) => {
     const season = S.sn.get(+t.dataset.season), np = nextPick(season), d = +t.dataset.d;
     if (!np) return;
-    const until = d > 0 ? addDays(np.week, 7) : np.week > np.base ? addDays(np.week, -7) : "";
+    const until = d > 0 ? weekNext(np.week) : np.week > np.base ? weekPrev(np.week) : "";
     const target = until > np.base ? until : "", key = String(season.id);
     const set = (x) => { x.pauses = x.pauses || {}; if (target) x.pauses[key] = target; else delete x.pauses[key]; };
-    const wks = Math.round((Date.parse(until || np.base) - Date.parse(np.base)) / 604800000);
+    const wks = weekCount(np.base, until || np.base);
     undoable({ msg: (d > 0 ? "Woche pausiert" : "Pause " + (target ? "verkürzt" : "aufgehoben")) + ". Nächster Pick ab " + fmtDay(target || np.base) + (d > 0 && wks > 1 ? " (" + wks + " Wochen Pause)" : ""), action: "season_pause", payload: { season_id: season.id, until: target }, apply: set });
   },
   fshift: (t) => {
-    const f = S.fm.get(+t.dataset.film), back = t.dataset.mode === "shorten", dir = back ? -7 : 7;
+    const f = S.fm.get(+t.dataset.film), back = t.dataset.mode === "shorten", step = back ? weekPrev : weekNext;
     if (!f || !f.week_start) return;
-    const last = (x) => x.week_end || addDays(x.week_start, 6), to = new Map([[f.id, [f.week_start, addDays(last(f), dir)]]]);
-    (S.fs.get(f.season_id) || []).forEach((x) => { if (x.id !== f.id && x.week_start > f.week_start) to.set(x.id, [addDays(x.week_start, dir), addDays(last(x), dir)]); });
+    const till = (x) => addDays(step(filmEnd(x)), -1), to = new Map([[f.id, [f.week_start, till(f)]]]);
+    (S.fs.get(f.season_id) || []).forEach((x) => { if (x.id !== f.id && x.week_start > f.week_start) to.set(x.id, [step(x.week_start), till(x)]); });
     undoable({
       msg: f.title + (back ? " läuft doch keine Woche länger." : " läuft jetzt eine Woche länger."), action: "film_shift", payload: { id: f.id, mode: back ? "shorten" : "extend" },
       apply: (d) => { d.films.forEach((x) => { const w = to.get(x.id); if (w) { x.week_start = w[0]; x.week_end = w[1]; } }); }
@@ -8451,7 +9013,7 @@ const H = {
     if (hint.bad) { newSeasonHint(); toast(hint.bad); return; }
     if (hint.warn && !(await ask({ t: "Zwei Staffeln gleichzeitig?", s: hint.warn, y: "Trotzdem anlegen" }))) return;
     const r = await mutate("season_add", { name, kind: special ? "special" : "season", start_date: $("#ssStart").value || null, copy_from: prev ? prev.id : null }, special ? "Event angelegt" : "Staffel angelegt");
-    if (r) { S.adminSeason = r.id; render(); }
+    if (r) { S.adminSeason = r.id; render(); openPlan(S.sn.get(r.id), true); }
   },
   sedit: (t) => seasonForm(S.sn.get(+t.dataset.season)),
   sdel: (t) => {
@@ -8541,8 +9103,10 @@ const H = {
     if (UNDO.list.some((u) => u.key === "n:" + f.id && !u.sent)) return;
     undoable({ key: "n:" + f.id, msg: "Discord-Erinnerung an " + (n === 1 ? "eine Person" : n + " Personen") + " geht gleich raus.", action: "nudge", payload: { film_id: f.id }, apply: () => {} });
   },
+  pickplan: (t) => openPlan(S.sn.get(+t.dataset.season)),
   swapnext: (t) => {
     const season = S.sn.get(+t.dataset.season);
+    if (picksOf(season)) { openPlan(season); return; }
     const np = nextPick(season);
     if (!np || !np.member) return;
     const order = S.sm.get(season.id) || [];
@@ -8603,8 +9167,8 @@ const H = {
 function lastAdmin(m) { return m.role === "admin" && m.active && S.data.members.filter((x) => x.active && x.role === "admin").length === 1; }
 function pullFilms(d, sid, id) {
   d.films.filter((f) => f.season_id === sid && f.picked_by === id && f.week_start > d.today && !d.ratings.some((r) => r[0] === f.id)).sort((a, b) => b.week_start.localeCompare(a.week_start)).forEach((f) => {
-    const n = Math.round((Date.parse(f.week_end || addDays(f.week_start, 6)) - Date.parse(f.week_start)) / 86400000) + 1;
-    d.films = d.films.filter((y) => y.id !== f.id).map((y) => y.season_id === sid && y.week_start > f.week_start ? { ...y, week_start: addDays(y.week_start, -n), week_end: addDays(y.week_end || addDays(y.week_start, 6), -n) } : y);
+    const n = dayCount(f.week_start, filmEnd(f)), k = weekCount(f.week_start, filmEnd(f)), far = plan().rules.some((r) => r.from !== r.was && r.from > f.week_start), back = (x) => { if (!far) return addDays(x, -n); for (let i = 0; i < k; i++) x = weekPrev(x); return x; };
+    d.films = d.films.filter((y) => y.id !== f.id).map((y) => y.season_id === sid && y.week_start > f.week_start ? { ...y, week_start: back(y.week_start), week_end: addDays(back(filmEnd(y)), -1) } : y);
     if (d.ahead) d.ahead = d.ahead.filter((y) => y.s !== sid || y.m !== id).concat({ s: sid, m: id, t: f.title, y: f.year, i: f.tmdb_id, k: f.media_type, p: f.poster });
   });
 }
